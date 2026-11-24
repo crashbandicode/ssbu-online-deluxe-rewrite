@@ -389,28 +389,30 @@ pub(crate) fn timing_bar_span(line: &str) -> Option<(usize, usize)> {
     None
 }
 
-/// The timing bar's cell pitch: the widest of its characters' advances. The
-/// window's font is proportional, so `#` and `-` differ; at one pitch the
-/// bar's width and the text after it do not move with its fill.
+/// Every character a timing bar can hold.
 #[cfg(any(target_os = "switch", test))]
-fn timing_bar_pitch(widths: &[f32]) -> f32 {
-    widths.iter().copied().fold(0.0, f32::max)
+pub(crate) const TIMING_BAR_GLYPHS: [&str; 4] = ["[", "#", "-", "]"];
+
+/// The timing bar's cell pitch: the widest advance among
+/// [`TIMING_BAR_GLYPHS`] in the window's font, whichever of them the bar
+/// holds now. The font is proportional, so `#` and `-` differ; at one pitch
+/// the bar's width and the text after it do not move with its fill.
+#[cfg(any(target_os = "switch", test))]
+pub(crate) fn timing_bar_pitch(advances: [f32; 4]) -> f32 {
+    advances.into_iter().fold(0.0, f32::max)
 }
 
 /// Where cell `index` of the timing bar starts, from the bar's left edge: its
-/// character centred in a cell of the bar's pitch. `widths` are the advances
-/// of the bar's characters in the window's font.
+/// character, `width` wide, centred in a cell of `pitch`.
 #[cfg(any(target_os = "switch", test))]
-pub(crate) fn timing_bar_cell_x(widths: &[f32], index: usize) -> f32 {
-    let pitch = timing_bar_pitch(widths);
-    let width = widths.get(index).copied().unwrap_or(pitch);
+pub(crate) fn timing_bar_cell_x(index: usize, pitch: f32, width: f32) -> f32 {
     index as f32 * pitch + (pitch - width) * 0.5
 }
 
 /// The width the timing bar takes in its line.
 #[cfg(any(target_os = "switch", test))]
-pub(crate) fn timing_bar_width(widths: &[f32]) -> f32 {
-    widths.len() as f32 * timing_bar_pitch(widths)
+pub(crate) fn timing_bar_width(pitch: f32) -> f32 {
+    TIMING_BAR_CELLS as f32 * pitch
 }
 
 #[cfg(any(target_os = "switch", test))]
@@ -1807,7 +1809,10 @@ mod tests {
             b'-' => 0.380,
             _ => 0.370,
         };
-        let pitch = 0.611_f32;
+        // The pitch comes from all four characters, not from those in the bar:
+        // an empty bar holds no `#`.
+        let pitch = timing_bar_pitch(TIMING_BAR_GLYPHS.map(|glyph| advance(glyph.as_bytes()[0])));
+        assert_eq!(pitch, 0.611);
         let slack = 1e-4_f32;
         for filled in 0..=10_usize {
             let latest = if filled == 0 { 1.0 } else { 3.5 * filled as f32 };
@@ -1822,13 +1827,13 @@ mod tests {
             let widths: Vec<f32> = bar.bytes().map(advance).collect();
             assert_eq!(widths.len(), TIMING_BAR_CELLS);
             for (index, width) in widths.iter().enumerate() {
-                let x = timing_bar_cell_x(&widths, index);
+                let x = timing_bar_cell_x(index, pitch, *width);
                 assert!(
                     x >= index as f32 * pitch - slack && x + width <= (index + 1) as f32 * pitch + slack,
                     "fill {filled}: cell {index} at {x}, pitch {pitch}"
                 );
             }
-            let width = timing_bar_width(&widths);
+            let width = timing_bar_width(pitch);
             assert!(
                 (width - TIMING_BAR_CELLS as f32 * pitch).abs() <= slack,
                 "fill {filled}: bar width {width}"

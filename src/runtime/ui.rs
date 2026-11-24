@@ -1013,17 +1013,18 @@ unsafe fn paint_line(value: &str, color: Option<Vec4>) {
         igSameLine(0.0, 0.0);
     }
     let bar = &value[start..end];
-    let mut widths = [0.0_f32; crate::menu::TIMING_BAR_CELLS];
-    for (index, width) in widths.iter_mut().enumerate() {
-        *width = cells::text_width(&bar[index..index + 1]);
-    }
+    let pitch = crate::menu::timing_bar_pitch(
+        crate::menu::TIMING_BAR_GLYPHS.map(|glyph| cells::text_width(glyph)),
+    );
     let left = igGetCursorPosX();
-    for index in 0..widths.len() {
-        igSetCursorPosX(left + crate::menu::timing_bar_cell_x(&widths, index));
-        text(&bar[index..index + 1]);
+    for index in 0..bar.len() {
+        let glyph = &bar[index..index + 1];
+        let x = crate::menu::timing_bar_cell_x(index, pitch, cells::text_width(glyph));
+        igSetCursorPosX(left + x);
+        text(glyph);
         igSameLine(0.0, 0.0);
     }
-    igSetCursorPosX(left + crate::menu::timing_bar_width(&widths));
+    igSetCursorPosX(left + crate::menu::timing_bar_width(pitch));
     if end < value.len() {
         text(&value[end..]);
     } else {
