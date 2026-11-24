@@ -364,6 +364,44 @@ pub(crate) fn compact_timing_bar(milliseconds: Option<f32>) -> crate::fixed::Fix
     bar
 }
 
+/// Characters of a timing bar with data: `[`, ten segments, `]`.
+#[cfg(any(target_os = "switch", test))]
+pub(crate) const TIMING_BAR_CELLS: usize = 12;
+
+/// The byte range of the last timing bar in `line` (`compact_timing_bar` with
+/// data), or `None`: `[no data]` and text without a bar draw as plain text.
+#[cfg(any(target_os = "switch", test))]
+pub(crate) fn timing_bar_span(line: &str) -> Option<(usize, usize)> {
+    let bytes = line.as_bytes();
+    let mut end = bytes.len();
+    while end >= TIMING_BAR_CELLS {
+        let start = end - TIMING_BAR_CELLS;
+        if bytes[start] == b'['
+            && bytes[end - 1] == b']'
+            && bytes[start + 1..end - 1]
+                .iter()
+                .all(|cell| matches!(cell, b'#' | b'-'))
+        {
+            return Some((start, end));
+        }
+        end -= 1;
+    }
+    None
+}
+
+/// Where cell `index` of the timing bar starts, from the bar's left edge.
+/// `widths` are the advances of the bar's characters in the window's font.
+#[cfg(any(target_os = "switch", test))]
+pub(crate) fn timing_bar_cell_x(widths: &[f32], index: usize) -> f32 {
+    widths.iter().take(index).sum()
+}
+
+/// The width the timing bar takes in its line.
+#[cfg(any(target_os = "switch", test))]
+pub(crate) fn timing_bar_width(widths: &[f32]) -> f32 {
+    widths.iter().sum()
+}
+
 #[cfg(any(target_os = "switch", test))]
 pub(crate) fn compact_timing_line(
     average_ms: Option<f32>,
@@ -1746,6 +1784,48 @@ mod tests {
         assert!(measured.contains("FT:16.67ms"));
         assert!(measured.contains("AVG:16.67ms"));
         assert!(measured.ends_with("[#####-----]"));
+    }
+
+    #[test]
+    fn the_timing_bar_cells_sit_at_one_pitch() {
+        // The console standard font's advances for the bar's characters, in em:
+        // `#` and `-` differ, so text drawing would move everything after the bar
+        // whenever its fill changes.
+        let advance = |cell: u8| match cell {
+            b'#' => 0.611_f32,
+            b'-' => 0.380,
+            _ => 0.370,
+        };
+        let pitch = 0.611_f32;
+        let slack = 1e-4_f32;
+        for filled in 0..=10_usize {
+            let latest = if filled == 0 { 1.0 } else { 3.5 * filled as f32 };
+            let bar = compact_timing_bar(Some(latest));
+            assert_eq!(bar.bytes().filter(|cell| *cell == b'#').count(), filled);
+            let line = format!(
+                "Opp: [x] | 22 ms   {}   100%",
+                compact_timing_line(Some(16.67), Some(latest))
+            );
+            let (start, end) = timing_bar_span(&line).expect("a bar with data");
+            assert_eq!(&line[start..end], bar.as_str());
+            let widths: Vec<f32> = bar.bytes().map(advance).collect();
+            assert_eq!(widths.len(), TIMING_BAR_CELLS);
+            for (index, width) in widths.iter().enumerate() {
+                let x = timing_bar_cell_x(&widths, index);
+                assert!(
+                    x >= index as f32 * pitch - slack && x + width <= (index + 1) as f32 * pitch + slack,
+                    "fill {filled}: cell {index} at {x}, pitch {pitch}"
+                );
+            }
+            let width = timing_bar_width(&widths);
+            assert!(
+                (width - TIMING_BAR_CELLS as f32 * pitch).abs() <= slack,
+                "fill {filled}: bar width {width}"
+            );
+        }
+        assert_eq!(timing_bar_span("FPS:---  FT:---  [no data]"), None);
+        assert_eq!(timing_bar_span("FT:16.67ms  [#####-----"), None);
+        assert_eq!(timing_bar_span("[##########] [#####-----]   100%"), Some((13, 25)));
     }
 
     #[test]
