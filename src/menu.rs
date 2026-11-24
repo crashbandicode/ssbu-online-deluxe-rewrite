@@ -389,17 +389,28 @@ pub(crate) fn timing_bar_span(line: &str) -> Option<(usize, usize)> {
     None
 }
 
-/// Where cell `index` of the timing bar starts, from the bar's left edge.
-/// `widths` are the advances of the bar's characters in the window's font.
+/// The timing bar's cell pitch: the widest of its characters' advances. The
+/// window's font is proportional, so `#` and `-` differ; at one pitch the
+/// bar's width and the text after it do not move with its fill.
+#[cfg(any(target_os = "switch", test))]
+fn timing_bar_pitch(widths: &[f32]) -> f32 {
+    widths.iter().copied().fold(0.0, f32::max)
+}
+
+/// Where cell `index` of the timing bar starts, from the bar's left edge: its
+/// character centred in a cell of the bar's pitch. `widths` are the advances
+/// of the bar's characters in the window's font.
 #[cfg(any(target_os = "switch", test))]
 pub(crate) fn timing_bar_cell_x(widths: &[f32], index: usize) -> f32 {
-    widths.iter().take(index).sum()
+    let pitch = timing_bar_pitch(widths);
+    let width = widths.get(index).copied().unwrap_or(pitch);
+    index as f32 * pitch + (pitch - width) * 0.5
 }
 
 /// The width the timing bar takes in its line.
 #[cfg(any(target_os = "switch", test))]
 pub(crate) fn timing_bar_width(widths: &[f32]) -> f32 {
-    widths.iter().sum()
+    widths.len() as f32 * timing_bar_pitch(widths)
 }
 
 #[cfg(any(target_os = "switch", test))]
