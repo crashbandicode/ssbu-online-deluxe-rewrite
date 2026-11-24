@@ -207,9 +207,9 @@ pub unsafe extern "C" fn ssbu_online_deluxe_overlay_state_v1(out: *mut DeluxeOve
 
 ## Your own windows through the imgui-smash host
 
-Deluxe statically links `libimgui_smash.a`, built from
-[intpa/imgui-smash](https://git.syntaxbyexample.com/intpa/imgui-smash) `main`
-at `f9844e9`, the archive of that repository's standalone 1.1.0 ([ImGui dependencies](IMGUI_DEPENDENCY.md)).
+Deluxe statically links `libimgui_smash.a`, built from a local
+[intpa/imgui-smash](https://git.syntaxbyexample.com/intpa/imgui-smash) commit
+`f6fe1fa` not yet on Forgejo ([ImGui dependencies](IMGUI_DEPENDENCY.md)).
 When a compatible standalone `libimgui_smash.nro` is installed, Deluxe reuses
 that host instead, with that host's font (1.1.0's is the built-in one; v1.0.1's
 is ASCII only, so names outside ASCII show `?`); a standalone whose exports or ImGui version don't

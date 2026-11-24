@@ -8,8 +8,8 @@ use std::{
 /// Pinned imgui-smash static archive (see docs/IMGUI_DEPENDENCY.md). The
 /// preparation script verifies this digest when it places the file; build.rs
 /// only re-checks the sidecar and size so no hashing code is needed here.
-const IMGUI_SMASH_SHA256: &str = "c1e4471b354565ab97b2c8d5b5698a70f774a991c540fce7fc12511fb42c0d88";
-const IMGUI_SMASH_SIZE: u64 = 14_820_452;
+const IMGUI_SMASH_SHA256: &str = "5605e032189bc48be27feb7321aac5169a44edec131e621e23520c54a85616d7";
+const IMGUI_SMASH_SIZE: u64 = 14_838_316;
 const IMGUI_SMASH_DIR: &str = "target/native/imgui";
 const IMGUI_SMASH_LIB: &str = "libimgui_smash.a";
 
