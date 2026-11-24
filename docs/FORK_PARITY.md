@@ -334,7 +334,7 @@ vsync, render opts). It is not part of the rewrite crate.
 | `libssbu_pia_manager` NRO | Separate plugin. Its `0x45` beacon is what other clients read as `is_modded`. Stealth patches that binary (`net/pia/manager_stealth.rs`) |
 | `libnx_over.nro` plus `sd:/atmosphere/contents/00FF0000A11CE0FF` | Console overclock. Missing service shows error 70 (`render/mod.rs:54-66`) |
 | `ssbusync_*` symbols | `mark_arena_mode_for_ssbusync` (`net/mod.rs:330-334`) and the per-frame enforcer (`:358-361`) |
-| imgui-smash | Fork loads it through `imgui-api`. The rewrite statically links an archive built from the local `intpa/imgui-smash` commit `f6fe1fa` (not yet on Forgejo), based on `f9844e9` with the console shared fonts as its only fonts. With a compatible standalone host loaded, the rewrite draws in that host's context with its backend and font; an incompatible one is refused and the window stays off. Source/build and earlier Eden acceptance details are in `docs/IMGUI_DEPENDENCY.md` |
+| imgui-smash | Fork loads it through `imgui-api`. The rewrite statically links an archive built from the local `intpa/imgui-smash` commit `bbb01cb` (not yet on Forgejo), based on `f9844e9` with the console shared fonts as its only fonts. With a compatible standalone host loaded, the rewrite draws in that host's context with its backend and font; an incompatible one is refused and the window stays off. Source/build and earlier Eden acceptance details are in `docs/IMGUI_DEPENDENCY.md` |
 
 The rows above describe what the original fork called. This crate implements
 the sync and peer-manager behavior in its own source and does not link
@@ -615,8 +615,8 @@ SsbuSync, and PIA-manager plugins stay out of this stack. Smashline is not a
 dependency of this NRO. Other mods may still need their own plugins. Do not
 remove those blindly.
 
-The menu statically links `libimgui_smash.a` (archive `5605e032…`), built from
-the local imgui-smash fork commit `f6fe1fa` and its pinned Dear ImGui
+The menu statically links `libimgui_smash.a` (archive `fb5efaea…`), built from
+the local imgui-smash fork commit `bbb01cb` and its pinned Dear ImGui
 submodule; the former checked-in renderer patch is fork commit `ae77450`
 (`patches/imgui-smash/archive-pin.json`). A standalone ImGui host is
 discovered by exports and ABI, not by filename. With a compatible one loaded,

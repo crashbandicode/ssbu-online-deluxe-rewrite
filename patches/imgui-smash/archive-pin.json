@@ -1,8 +1,8 @@
 {
   "status": "ready",
-  "sha256": "5605e032189bc48be27feb7321aac5169a44edec131e621e23520c54a85616d7",
-  "size": 14838316,
-  "note": "Built from the local fork commit f6fe1fa on system-font-only, not yet on Forgejo. Over f9844e9: the embedded JetBrains Mono is gone and the console shared fonts are the only fonts (the first valid one is the 18 px base, capitals keep their share of the line from the font cap height and line box, further fonts share its em); no frame is started while no shared font is valid; a refused dynamic glyph draws again after the next rebuild. The submodule and paged-index patch are unchanged. Two clean builds using this repository's prepare_imgui.py commands with the pinned Docker image produced identical bytes. Previous pin: c1e4471b354565ab97b2c8d5b5698a70f774a991c540fce7fc12511fb42c0d88, 14820452 bytes (fork main f9844e9, 0.10.5-0.10.8); older pins are listed in docs/IMGUI_DEPENDENCY.md.",
+  "sha256": "fb5efaea3167c36dd96f5ad4bd4c3788739edbf724d941736d3f2ad5823b5b31",
+  "size": 14864796,
+  "note": "Built from the local fork commit bbb01cb on system-font-only, not yet on Forgejo. Over f9844e9: the embedded JetBrains Mono is gone and the console shared fonts are the only fonts (the first valid one is the 18 px base, capitals keep their share of the line from the font cap height and line box, further fonts share its em); no frame is started until a shared font covers printable ASCII, and fonts that load later join the live font; a refused dynamic glyph draws again after the next rebuild. The submodule and paged-index patch are unchanged. Two clean builds using this repository's prepare_imgui.py commands with the pinned Docker image produced identical bytes. Previous pin: c1e4471b354565ab97b2c8d5b5698a70f774a991c540fce7fc12511fb42c0d88, 14820452 bytes (fork main f9844e9, 0.10.5-0.10.8); older pins are listed in docs/IMGUI_DEPENDENCY.md.",
   "deterministic_archive": {
     "cmake": "3.31.6",
     "observed_link_rule": "aarch64-none-elf-gcc-ar qcD <archive> <objects>; aarch64-none-elf-gcc-ranlib -D <archive>",
@@ -14,7 +14,7 @@
   "source": {
     "repo": "https://git.syntaxbyexample.com/intpa/imgui-smash",
     "branch": "system-font-only",
-    "commit": "f6fe1fa78bde5be43dabf79019416aa45c969742",
+    "commit": "bbb01cb2d82cbd030c3ed834cbce2d51b0e492f8",
     "upstream_repo": "https://github.com/Coolsonickirby/imgui-smash",
     "upstream_commit": "bb47b205ed0be2fb864269ee2d37fc886b81221e",
     "submodule_repo": "https://github.com/ocornut/imgui",

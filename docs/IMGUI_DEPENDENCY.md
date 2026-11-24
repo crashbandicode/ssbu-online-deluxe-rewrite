@@ -25,9 +25,9 @@ fork, not yet on Forgejo. The compiled archive stays in the ignored
 
 | Item | Value |
 |---|---|
-| Static archive | `libimgui_smash.a`, 14,838,316 bytes |
-| SHA-256 | `5605e032189bc48be27feb7321aac5169a44edec131e621e23520c54a85616d7` |
-| Source | `https://git.syntaxbyexample.com/intpa/imgui-smash`, local `system-font-only` commit `f6fe1fa78bde5be43dabf79019416aa45c969742` (not yet on Forgejo) |
+| Static archive | `libimgui_smash.a`, 14,864,796 bytes |
+| SHA-256 | `fb5efaea3167c36dd96f5ad4bd4c3788739edbf724d941736d3f2ad5823b5b31` |
+| Source | `https://git.syntaxbyexample.com/intpa/imgui-smash`, local `system-font-only` commit `bbb01cb2d82cbd030c3ed834cbce2d51b0e492f8` (not yet on Forgejo) |
 | Upstream | `Coolsonickirby/imgui-smash` at `bb47b205ed0be2fb864269ee2d37fc886b81221e`, the fork's base |
 | ImGui submodule | `2b415e642b002f4312ac02f6bfa955960f8bd3b6` (unchanged in the tree; the fork's CMake applies `imgui-smash/patches/imgui/0001-paged-codepoint-index.patch`, `09e7b2fd…`, to a copy) |
 | Historical patch | `patches/imgui-smash/renderer-bb47.patch` (`4e138e35…`), now fork commit `ae77450`; no longer applied by the tool |
@@ -154,7 +154,7 @@ costs (`ClearTexData()` 256 KiB, R8 atlas 384 KiB, gc-sections for the
 Skyline link, fewer slots) are listed in the tangent evidence
 `imgui-fork-1014/REPORT.md`.
 
-### Fork `system-font-only` `f6fe1fa` (2026-11-24, 0.10.9 candidate)
+### Fork `system-font-only` `bbb01cb` (2026-11-24, 0.10.9 candidate)
 
 Characters from the console's shared fonts (everything but ASCII, accented
 Latin included) were drawn 1.32 times bigger than the ASCII beside them. ASCII
@@ -164,8 +164,9 @@ font size.
 
 | Commit | Change |
 |---|---|
-| `6ae89ba` | The embedded font, its files and its licence text are removed. The first valid shared font is the 18 px base and the others merge into it at its em. Font size still means line height: the glyphs are scaled so capitals keep the share of the line they had (730/1320), from the font's own cap height and line box, and the font's line box is centred in the line. With no valid shared font the host adds no font, starts no frame and checks again about every 60 host frames |
+| `6ae89ba` | The embedded font, its files and its licence text are removed. The first valid shared font is the 18 px base and the others merge into it at its em. Font size still means line height: the glyphs are scaled so capitals keep the share of the line they had (730/1320), from the font's own cap height and line box, and the font's line box is centred in the line. With no valid shared font the host adds no font and starts no frame |
 | `f6fe1fa` | A dynamic glyph the fill guard refused is no longer left marked "not found" by a rebuild, so it draws at the next one. It showed only when the fallback glyph is U+FFFD, which the console's standard font does not have |
+| `bbb01cb` | Drawing waits for a shared font that covers printable ASCII, so a symbol-only font that loads first no longer becomes the base. Fonts that load later join the live font between frames; the host checks every 60 host frames until all six font types are loaded. Found in review |
 
 Text in the window is now proportional. At 18 px a capital is 9.87 px tall
 (9.95 px before) and the digits share one advance. The 18 px bake, the static
