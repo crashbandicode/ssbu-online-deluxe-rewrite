@@ -19,6 +19,12 @@ embedded JetBrains Mono is gone.
     depends on how full it is.
 - **If no shared font that can show text is loaded yet,** the window is not
   drawn until one is. Fonts that load later are added as they arrive.
+- **The standard font is the base whenever it is loaded,** also when a
+  regional font arrived first, so Latin text always comes from it.
+- **The system's font calls left the render path.** Each one is a request to
+  a system service. One low-priority worker thread now makes them, and ends
+  when all six font types are loaded. 0.10.3 to 0.10.8 made them once in the
+  game's submit hook.
 - **A refused glyph draws after the next atlas rebuild.** It could stay a
   fallback glyph when the fallback is U+FFFD; the console's standard font has
   none, so this did not show there.
@@ -26,8 +32,8 @@ embedded JetBrains Mono is gone.
   standalone 1.3.0 links the same archive as this build.
 
 The embedded font was 13,694 bytes of read-only data and a 17,896-byte copy
-on the heap. The archive is `fb5efaea…` (14,864,796 bytes), from the local
-imgui-smash commit `bbb01cb`, not yet on Forgejo.
+on the heap. The archive is `5f895b8b…` (15,121,360 bytes), from the local
+imgui-smash commit `8afc0d1`, not yet on Forgejo.
 
 Tests: `the_timing_bar_cells_sit_at_one_pitch` here; in the fork's host tests
 `test_the_shared_fonts_are_the_only_sources`,
@@ -37,7 +43,12 @@ Tests: `the_timing_bar_cells_sit_at_one_pitch` here; in the fork's host tests
 `test_the_text_keeps_its_place_in_the_line`,
 `test_every_source_gets_the_first_sources_em`,
 `test_a_refused_glyph_draws_after_the_rebuild_with_either_fallback`,
-`test_symbol_only_does_not_make_the_overlay_ready` and
-`test_late_shared_face_joins_the_live_font_once`.
+`test_symbol_only_does_not_make_the_overlay_ready`,
+`test_late_shared_face_joins_the_live_font_once`,
+`test_the_base_is_chosen_by_font_order_not_arrival`,
+`test_the_render_path_makes_no_platform_call`,
+`test_fonts_arrive_through_the_mask`,
+`test_the_worker_ends_when_all_six_are_loaded` and
+`test_no_worker_means_no_overlay_and_no_fallback`.
 
 See [ImGui dependencies](IMGUI_DEPENDENCY.md) and [Build](BUILD.md).

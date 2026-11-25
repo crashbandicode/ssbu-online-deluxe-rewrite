@@ -17,10 +17,10 @@ TOOL = CANDIDATE / "tools" / "prepare_imgui.py"
 PATCH = CANDIDATE / "patches" / "imgui-smash" / "renderer-bb47.patch"
 # The historical patch stays in the tree for provenance; the pin no longer applies it.
 EXPECTED_PATCH = "4e138e351334732670ca250c859e44b53e1fa54eb59e447f2385281063b2871d"
-EXPECTED_ARCHIVE = "fb5efaea3167c36dd96f5ad4bd4c3788739edbf724d941736d3f2ad5823b5b31"
-EXPECTED_SIZE = 14864796
+EXPECTED_ARCHIVE = "5f895b8b406a559a0315cc23a359b4804958265511d3abc0dbe6cd85ddbac305"
+EXPECTED_SIZE = 15121360
 EXPECTED_REPO = "https://git.syntaxbyexample.com/intpa/imgui-smash"
-EXPECTED_COMMIT = "bbb01cb2d82cbd030c3ed834cbce2d51b0e492f8"
+EXPECTED_COMMIT = "8afc0d1a43600e9172c874dc1af9e8bcff3080f7"
 
 
 def sha256_of(path: Path) -> str:

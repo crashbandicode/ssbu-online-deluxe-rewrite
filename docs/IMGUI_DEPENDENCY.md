@@ -19,15 +19,15 @@ carries the former local renderer patch as a commit plus the memory trims and
 font work below. That work was done on the fork's `deluxe`,
 `unicode-shared-font` and `sparse-codepoint-index` branches. All three were
 merged into the fork's `main` on 2026-11-13 and deleted; the commits keep
-their hashes. The 0.10.9 pin is a local `system-font-only` commit on that
+their hashes. The 0.10.9 pin is a local `release-1.3.0` commit on that
 fork, not yet on Forgejo. The compiled archive stays in the ignored
 `target/native/imgui/` directory.
 
 | Item | Value |
 |---|---|
-| Static archive | `libimgui_smash.a`, 14,864,796 bytes |
-| SHA-256 | `fb5efaea3167c36dd96f5ad4bd4c3788739edbf724d941736d3f2ad5823b5b31` |
-| Source | `https://git.syntaxbyexample.com/intpa/imgui-smash`, local `system-font-only` commit `bbb01cb2d82cbd030c3ed834cbce2d51b0e492f8` (not yet on Forgejo) |
+| Static archive | `libimgui_smash.a`, 15,121,360 bytes |
+| SHA-256 | `5f895b8b406a559a0315cc23a359b4804958265511d3abc0dbe6cd85ddbac305` |
+| Source | `https://git.syntaxbyexample.com/intpa/imgui-smash`, local `release-1.3.0` commit `8afc0d1a43600e9172c874dc1af9e8bcff3080f7` (not yet on Forgejo) |
 | Upstream | `Coolsonickirby/imgui-smash` at `bb47b205ed0be2fb864269ee2d37fc886b81221e`, the fork's base |
 | ImGui submodule | `2b415e642b002f4312ac02f6bfa955960f8bd3b6` (unchanged in the tree; the fork's CMake applies `imgui-smash/patches/imgui/0001-paged-codepoint-index.patch`, `09e7b2fd…`, to a copy) |
 | Historical patch | `patches/imgui-smash/renderer-bb47.patch` (`4e138e35…`), now fork commit `ae77450`; no longer applied by the tool |
@@ -154,7 +154,7 @@ costs (`ClearTexData()` 256 KiB, R8 atlas 384 KiB, gc-sections for the
 Skyline link, fewer slots) are listed in the tangent evidence
 `imgui-fork-1014/REPORT.md`.
 
-### Fork `system-font-only` `bbb01cb` (2026-11-24, 0.10.9 candidate)
+### Fork `release-1.3.0` `8afc0d1` (2026-11-24, 0.10.9 candidate)
 
 Characters from the console's shared fonts (everything but ASCII, accented
 Latin included) were drawn 1.32 times bigger than the ASCII beside them. ASCII
@@ -166,7 +166,9 @@ font size.
 |---|---|
 | `6ae89ba` | The embedded font, its files and its licence text are removed. The first valid shared font is the 18 px base and the others merge into it at its em. Font size still means line height: the glyphs are scaled so capitals keep the share of the line they had (730/1320), from the font's own cap height and line box, and the font's line box is centred in the line. With no valid shared font the host adds no font and starts no frame |
 | `f6fe1fa` | A dynamic glyph the fill guard refused is no longer left marked "not found" by a rebuild, so it draws at the next one. It showed only when the fallback glyph is U+FFFD, which the console's standard font does not have |
-| `bbb01cb` | Drawing waits for a shared font that covers printable ASCII, so a symbol-only font that loads first no longer becomes the base. Fonts that load later join the live font between frames; the host checks every 60 host frames until all six font types are loaded. Found in review |
+| `bbb01cb` | Drawing waits for a shared font that covers printable ASCII, so a symbol-only font that loads first no longer becomes the base. Fonts that load later join the live font between frames. Found in review |
+| `b8e30b5` | The font's sources stay in query order: a font that loads after one that follows it builds the font again once, so the standard font is the base whenever it is loaded |
+| `c6c7881` | Every `nn::pl` font call is an IPC to `pl:u`. One worker thread makes all of them (lowest priority, the system's default core, a 16 KiB stack from the host allocator) and publishes the loaded fonts through atomics; it ends when all six font types are loaded. The render path makes no such call. If the thread cannot be created the window stays off |
 
 Text in the window is now proportional. At 18 px a capital is 9.87 px tall
 (9.95 px before) and the digits share one advance. The 18 px bake, the static
