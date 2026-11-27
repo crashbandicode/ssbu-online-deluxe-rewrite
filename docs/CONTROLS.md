@@ -112,7 +112,7 @@ the icons and adds no row. The Performance **Clock** row appends the same state
 (`OC online: on`, `OC online: idle`, `OC always`, `OC online: no signal`,
 `OC online: unavailable`), wrapped onto a second line.
 
-![0.8.1: ZR+L3 switching to always, which removed the clock, and back to online, where the grey clock returns](media/oc-indicator.gif)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/bcfc21efe244d46c95e7876d512fdb36c08d845e" aria-label="0.8.1: ZR+L3 switching to always, which removed the clock, and back to online, where the grey clock returns" autoplay muted loop playsinline controls></video> [Open the clip](media/oc-indicator.mp4)
 
 Captured in Eden with 0.8.1 and the test-only Horizon-OC stand-in
 ([hoc-standin](../tools/hoc-standin/README.md)); offline, so the clock is grey.

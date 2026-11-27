@@ -119,7 +119,7 @@ same two console numbers.
    is not in that file) and the recorder's frame and drop counts into the run
    notes.
 
-The clips live under `docs/media/toggles-*.gif`; the run notes and the exact
+The clips live under `docs/media/toggles-*.mp4`; the run notes and the exact
 quota are in the evidence root beside the captures.
 
 ## Result of the 2026-10-16 clips (calibrated, 175 %)

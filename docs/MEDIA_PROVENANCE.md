@@ -5,7 +5,7 @@ builds, source intervals and transforms.
 
 ## Online match strip (0.10.8 candidate, 2026-11-16 UTC)
 
-**Eden LAN Online Quickplay.** The current `match-strip.gif`,
+**Eden LAN Online Quickplay.** The current `match-strip.mp4`,
 `match-settings-strip.png` and `match-strip-closeup.png` come from one real
 cross-PC LAN Online Quickplay match, Smash 13.0.5, with two Sephiroths.
 They replace only the canonical match-strip trio. The old
@@ -49,7 +49,7 @@ offline trio remains byte-identical under `*-v070-offline` filenames.
 
 | File | Size | Length | SHA-256 |
 | --- | --- | --- | --- |
-| [match-strip.gif](media/match-strip.gif) | 1280×720 | 3.50 s | `024e62dbbd3013b81d8420b9a673516dc824a821b9494d45cecd6c051e73cc52` |
+| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/c786cddfc3c15939d96808a2ecd09c5daae8aed2" aria-label="match-strip.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/match-strip.mp4) | 1280×720 | 3.50 s | `6eda06b6d1acdf14832e0236baf341f3ee69c34dc9d5990c8a61fc38feb06c48` |
 | [match-settings-strip.png](media/match-settings-strip.png) | 1280×720 | still | `0315ca5b992c745069870e6019843cc12ad1b9445d321cfbf77dcbe41648ab5c` |
 | [match-strip-closeup.png](media/match-strip-closeup.png) | 451×27 | still | `21dbae648123017e3e6deea2d51d821a3e61519e11a932d322d52853d3009bdc` |
 
@@ -89,7 +89,7 @@ and 100%; the dip still reads 91% (delay too low).
 
 | File | Length | SHA-256 |
 | --- | --- | --- |
-| [game-speed.gif](media/game-speed.gif) | 7.46 s | `1bc2112bd3eef29fb5363544a29e0299cc29121c63a2e4a22de0cd7c5bc5766c` |
+| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/165ffff3866d3792b5613a22f06c80cdeab74e49" aria-label="game-speed.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed.mp4) | 7.46 s | `be916ad8232ad1cb34cc40bb5974e89085fcdd99acfbbd46f4bc615805a48bf1` |
 | [game-speed-normal.png](media/game-speed-normal.png) | still | `0315ca5b992c745069870e6019843cc12ad1b9445d321cfbf77dcbe41648ab5c` |
 | [game-speed-dip.png](media/game-speed-dip.png) | still | `d2a6df8f87a8b7d233ddb8f5488b1a18cb64c736c6dde67fb71692cb6b232c18` |
 | [game-speed-recovered.png](media/game-speed-recovered.png) | still | `f0e932d45152b6398ade82a3ff8fb3efd5726033cd209147f20f38025874067e` |
@@ -176,14 +176,14 @@ from the Horizon-OC stand-in run described [below](#horizon-oc-indicator-media-0
 
 | File | Size | Length | Shows |
 | --- | --- | --- | --- |
-| [overlay-cycle.gif](media/overlay-cycle.gif) | 480×400 | 14 s | L+R+Down page cycle |
-| [settings-edit.gif](media/settings-edit.gif) | 480×200 | 10 s | ZR-guarded NetLatency edit (0.8.1, Training, with the OC clock) |
-| [privacy-shortcuts.gif](media/privacy-shortcuts.gif) | 480×200 | 10 s | ZR+X / ZR+Y on the You row (0.8.1, Training, with the OC clock); chords retired in 0.9.0, not re-recorded |
-| [oc-indicator.gif](media/oc-indicator.gif) | 480×200 | 10 s | ZR+L3 always/online, the OC clock (0.8.1); chord retired and `always` clock added in 0.9.0, not re-recorded |
+| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/1ca3eb336855e7e745e487078532c64d602a9567" aria-label="overlay-cycle.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/overlay-cycle.mp4) | 480×400 | 14 s | L+R+Down page cycle |
+| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/8b6512ecc1b040b3e505d59776f274cf0a640b40" aria-label="settings-edit.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/settings-edit.mp4) | 480×200 | 10 s | ZR-guarded NetLatency edit (0.8.1, Training, with the OC clock) |
+| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/781cc85fbb979ef87bfd59a28e33255e6591bc6f" aria-label="privacy-shortcuts.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/privacy-shortcuts.mp4) | 480×200 | 10 s | ZR+X / ZR+Y on the You row (0.8.1, Training, with the OC clock); chords retired in 0.9.0, not re-recorded |
+| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/bcfc21efe244d46c95e7876d512fdb36c08d845e" aria-label="oc-indicator.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/oc-indicator.mp4) | 480×200 | 10 s | ZR+L3 always/online, the OC clock (0.8.1); chord retired and `always` clock added in 0.9.0, not re-recorded |
 | [performance-window-oc.png](media/performance-window-oc.png) | 300×336 | | Performance close-up, Clock row with `OC online: idle` (0.8.1) |
-| [fx-control-edit.gif](media/fx-control-edit.gif) | 480×340 | 8 s | Companion fighter-row edit |
-| [training-strip.gif](media/training-strip.gif) | 1280×720 | 6 s | Training with Settings open |
-| [match-strip-v070-offline.gif](media/match-strip-v070-offline.gif) | 1280×720 | 6 s | Match with the Settings strip |
+| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/9667e8a682afba8bed145f5560d602603e048f4f" aria-label="fx-control-edit.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/fx-control-edit.mp4) | 480×340 | 8 s | Companion fighter-row edit |
+| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/0380716fafb5e274d3b509f58d8ff93978f6e408" aria-label="training-strip.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/training-strip.mp4) | 1280×720 | 6 s | Training with Settings open |
+| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/a487167ac11c3473f65aaa27468a0c6f079a236b" aria-label="match-strip-v070-offline.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/match-strip-v070-offline.mp4) | 1280×720 | 6 s | Match with the Settings strip |
 | [main-menu.png](media/main-menu.png) | 1280×720 | | Main menu, window hidden |
 | [settings-view.png](media/settings-view.png) | 1280×720 | | Settings page |
 | [settings-window.png](media/settings-window.png) | 380×154 | | Settings close-up |
@@ -208,7 +208,7 @@ from the Horizon-OC stand-in run described [below](#horizon-oc-indicator-media-0
 
 ## Horizon-OC indicator media (0.8.1 candidate, 2026-10-27)
 
-`settings-edit.gif`, `privacy-shortcuts.gif`, `oc-indicator.gif` and
+`settings-edit.mp4`, `privacy-shortcuts.mp4`, `oc-indicator.mp4` and
 `performance-window-oc.png` replace or extend the 0.7.0 set so the Horizon-OC
 clock is visible. Eden cannot run Horizon-OC, so the test-only
 [hoc-standin](../tools/hoc-standin/README.md) registered `hoc:clk` and answered
@@ -241,7 +241,7 @@ the operator's evidence directory `horizon-oc-game-aware-tangent-20261027/eden-m
 
 These are kept unchanged and are not part of the 0.7.0 UI session.
 
-- **Latency clips:** the four Sephiroth `latency-*.gif` clips belong to the
+- **Latency clips:** the four Sephiroth `latency-*.mp4` clips belong to the
   0.5.2 synthetic-input experiment in
   [Latency methodology](LATENCY_METHODOLOGY.md).
 - **Feature-toggle comparisons:** the six `toggles-*` images and GIFs keep their

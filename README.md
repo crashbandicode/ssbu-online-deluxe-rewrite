@@ -57,14 +57,14 @@ Training and used about 300 KiB less memory.
 Hold **L+R** and tap **D-pad Down** to step through the pages; after the last
 page the window hides.
 
-![L+R+Down cycling Settings, the FX Control companion's two pages, Performance and Window Options, then hiding the window](docs/media/overlay-cycle.gif)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/1ca3eb336855e7e745e487078532c64d602a9567" aria-label="L+R+Down cycling Settings, the FX Control companion&#x27;s two pages, Performance and Window Options, then hiding the window" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/overlay-cycle.mp4)
 
 ### Settings that need ZR
 
 Select a row with **Up/Down**, then hold **ZR** and press **Left/Right**. A
 plain D-pad press, a taunt or menu navigation never changes a setting.
 
-![Selecting NetLatency, then ZR+Right changing Auto to 0 and ZR+Left restoring Auto](docs/media/settings-edit.gif)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/8b6512ecc1b040b3e505d59776f274cf0a640b40" aria-label="Selecting NetLatency, then ZR+Right changing Auto to 0 and ZR+Left restoring Auto" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/settings-edit.mp4)
 
 ### Stealth, Streamer and OC on the You row
 
@@ -80,7 +80,7 @@ The eye closes and the TV turns green when they are on. This works in the
 window and in the match strip. ZR+X, ZR+Y and ZR+L3 were removed in 0.9.0;
 ZR+L3 had been triggering by accident in online matches.
 
-![0.7.0–0.8.1: ZR+X closing the Stealth eye and ZR+Y turning the Streamer TV green, then both switched off again](docs/media/privacy-shortcuts.gif)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/781cc85fbb979ef87bfd59a28e33255e6591bc6f" aria-label="0.7.0–0.8.1: ZR+X closing the Stealth eye and ZR+Y turning the Streamer TV green, then both switched off again" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/privacy-shortcuts.mp4)
 
 ### Horizon-OC only when online
 
@@ -94,7 +94,7 @@ The clock decides when Smash's saved Horizon-OC profile may apply.
 In online mode the profile stops 15 s after the last player disconnects unless
 one reconnects. Toggle the mode with L+R+X on the framed clock.
 
-![0.8.1: ZR+L3 switching to always, which removed the clock, and back to online, where the grey clock returns](docs/media/oc-indicator.gif)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/bcfc21efe244d46c95e7876d512fdb36c08d845e" aria-label="0.8.1: ZR+L3 switching to always, which removed the clock, and back to online, where the grey clock returns" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/oc-indicator.mp4)
 
 These three clips are from Eden with the test-only
 [hoc-standin](tools/hoc-standin/README.md) answering for Horizon-OC, offline,
@@ -107,7 +107,7 @@ In ordinary matches the window becomes a two-row strip at the top left.
 
 ![Online 0.10.8 match strip with You, Net, Profile, ping, buffer and Game 100%](docs/media/match-strip-closeup.png)
 
-![Real online game speed near 100%, a 92% peer throttle with the delay-too-low hint, then recovery](docs/media/game-speed.gif)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/165ffff3866d3792b5613a22f06c80cdeab74e49" aria-label="Real online game speed near 100%, a 92% peer throttle with the delay-too-low hint, then recovery" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/game-speed.mp4)
 
 *2026-11-16 UTC, 0.10.8-a4411607be20-1794789531 diagnostic observer;
 Eden LAN Online Quickplay. Three cuts from one pair: normal →
@@ -145,7 +145,7 @@ Other mods can add rows or a whole page through the exported API and
 - [TrainingRooms](https://git.syntaxbyexample.com/intpa/TrainingRoomsForUltimate)
   adds a **Replay capture** row to the shared **Plugins** page.
 
-![Stepping a Captain Falcon row in FX Control's page from On to Off to Reduced and back to On with ZR+Right](docs/media/fx-control-edit.gif)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/9667e8a682afba8bed145f5560d602603e048f4f" aria-label="Stepping a Captain Falcon row in FX Control&#x27;s page from On to Off to Reduced and back to On with ZR+Right" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/fx-control-edit.mp4)
 
 [Plugins](docs/PLUGINS.md) explains the API. Also in the NRO:
 [dispatcher backoff](docs/DISPATCHER_BACKOFF.md) and opt-in
@@ -188,8 +188,8 @@ Performance view open):
 
 | Scene | Both off (upstream behaviour) | Both on |
 | --- | --- | --- |
-| Character select, hand sweep | ![Character select, switches off](docs/media/toggles-css-off.gif) | ![Character select, switches on](docs/media/toggles-css-on.gif) |
-| Training, LessLag, Pyra Blazing End | ![Training, switches off](docs/media/toggles-effects-off.gif) | ![Training, switches on](docs/media/toggles-effects-on.gif) |
+| Character select, hand sweep | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/de4760145c0103ddb85ea0c729a103cced77d002" aria-label="Character select, switches off" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/toggles-css-off.mp4) | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/78609076e61c82c325394e141042f80c75ba7f51" aria-label="Character select, switches on" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/toggles-css-on.mp4) |
+| Training, LessLag, Pyra Blazing End | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/9a7b063b5337cefdd4eb3f7660d4d7584976bb82" aria-label="Training, switches off" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/toggles-effects-off.mp4) | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/119b99ccfdd7ce13074b28ac3f2aa71554d977fd" aria-label="Training, switches on" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/toggles-effects-on.mp4) |
 
 The console went from 49.9 to 59.85 fps on the hand sweep with the 0.4.0 fix.
 Emulator clips show the mechanism, not console numbers; the quota, the clip
@@ -243,7 +243,7 @@ normal-phase counts):
 
 | Vanilla: 6 frames | LessLag: 3 frames | LLUltra: 2 frames | LLUltra, late press: 3 frames |
 | --- | --- | --- | --- |
-| ![Vanilla input to crouch](docs/media/latency-vanilla.gif) | ![LessLag input to crouch](docs/media/latency-lesslag.gif) | ![LLUltra input to crouch](docs/media/latency-llultra.gif) | ![LLUltra input to crouch, input late in the frame](docs/media/latency-llultra-later.gif) |
+| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/ba71b7ab36c30320d8ace69488f999ad322fb14c" aria-label="Vanilla input to crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-vanilla.mp4) | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/aae9c2b4bd252c84c7ea45e123fcad23a937a6ca" aria-label="LessLag input to crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-lesslag.mp4) | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/211b76ffe9088e4f2c02ca8c62515ecada5d41e5" aria-label="LLUltra input to crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-llultra.mp4) | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/65447ae76114740622756a97983f5c7d94db97ee" aria-label="LLUltra input to crouch, input late in the frame" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-llultra-later.mp4) |
 
 These are emulator captures with synthetic input, not Switch input-to-photon
 measurements. Method, every trial and the caveats:

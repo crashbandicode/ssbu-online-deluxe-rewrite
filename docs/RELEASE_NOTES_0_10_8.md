@@ -24,7 +24,7 @@ absent in Training, waiting practice, offline play, CSS, countdown, GAME/KO and
 results. It uses the current match object's cumulative elapsed accumulator, so
 Sudden Death continues to measure advancing match time. Native banners are unchanged.
 
-![Game speed before, during and after a peer throttle](media/game-speed.gif)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/165ffff3866d3792b5613a22f06c80cdeab74e49" aria-label="Game speed before, during and after a peer throttle" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed.mp4)
 
 *2026-11-16 UTC; build 0.10.8-a4411607be20-1794789531 diagnostic observer;
 Eden LAN Online Quickplay. Three real-frame cuts: normal → peer 92% speed

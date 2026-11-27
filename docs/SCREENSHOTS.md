@@ -27,7 +27,7 @@ The window has a few pages, and one chord steps through them.
    0.10.5 (not released yet) only with `debug_view=on` in `config.ini`; it is
    off by default.
 
-![Cycling the window pages with L+R+Down](media/overlay-cycle.gif)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/1ca3eb336855e7e745e487078532c64d602a9567" aria-label="Cycling the window pages with L+R+Down" autoplay muted loop playsinline controls></video> [Open the clip](media/overlay-cycle.mp4)
 
 FX Control and Stages are pages of the companion plugin, not Deluxe; without a
 plugin the cycle is Settings → Performance → Window Options → hidden.
@@ -43,7 +43,7 @@ navigation cannot change a setting.
    returns to You (since 0.10.5 Up and Down move nothing while ZR, ZL, L or R
    is held).
 
-![Editing NetLatency with the ZR guard](media/settings-edit.gif)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/8b6512ecc1b040b3e505d59776f274cf0a640b40" aria-label="Editing NetLatency with the ZR guard" autoplay muted loop playsinline controls></video> [Open the clip](media/settings-edit.mp4)
 
 Inputs also reach the game: in this Training clip ZR shields and Up/Down taunt
 behind the window. The grey clock after the privacy icons and `ZR+L3 OC` in the
@@ -61,7 +61,7 @@ of them:
 3. Press **L+R+X** to toggle the framed mode. The eye closes for Stealth and
    the TV screen turns green for Streamer. Press it again to turn it off.
 
-![0.8.1: ZR+X and ZR+Y toggling the You-row privacy icons](media/privacy-shortcuts.gif)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/781cc85fbb979ef87bfd59a28e33255e6591bc6f" aria-label="0.8.1: ZR+X and ZR+Y toggling the You-row privacy icons" autoplay muted loop playsinline controls></video> [Open the clip](media/privacy-shortcuts.mp4)
 
 This offline clip is from 0.8.1, which used ZR+X / ZR+Y (retired in 0.9.0); it
 has not been re-recorded. It shows the saved icon states only. It does not test
@@ -78,7 +78,7 @@ third player mode.
 - In `always` it is white with a hub (since 0.9.0; 0.8.1 drew no clock in
   `always`).
 
-![0.8.1: switching the Horizon-OC mode with ZR+L3](media/oc-indicator.gif)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/bcfc21efe244d46c95e7876d512fdb36c08d845e" aria-label="0.8.1: switching the Horizon-OC mode with ZR+L3" autoplay muted loop playsinline controls></video> [Open the clip](media/oc-indicator.mp4)
 
 The clip is from 0.8.1, which switched the mode with ZR+L3 and showed no clock
 in `always`.
@@ -103,7 +103,7 @@ A plugin NRO can add its own page, edited with the same ZR guard.
 3. Hold **ZR** and tap **Right** for each step: On → Off → Reduced → On. The All row
    reads `Unavailable` while fighter settings differ.
 
-![Editing a companion fighter setting](media/fx-control-edit.gif)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/9667e8a682afba8bed145f5560d602603e048f4f" aria-label="Editing a companion fighter setting" autoplay muted loop playsinline controls></video> [Open the clip](media/fx-control-edit.mp4)
 
 This shows the menu edits, not their gameplay effects. See [Plugins](PLUGINS.md).
 
@@ -129,7 +129,7 @@ below retain their original labels and do not demonstrate online Game speed.
 
 ## Live online Game speed
 
-![Live online Game speed: normal, delay dip, recovered](media/game-speed.gif)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/165ffff3866d3792b5613a22f06c80cdeab74e49" aria-label="Live online Game speed: normal, delay dip, recovered" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed.mp4)
 
 2026-11-16 UTC · build `0.10.8-a4411607be20-1794789531` ·
 Eden LAN Online Quickplay. The real paired match shows normal speed,
@@ -163,14 +163,14 @@ actions and intervening waits are omitted. Capture timing is preserved.
 
 | | |
 | --- | --- |
-| ![Training with the Settings window](media/training-strip.gif) <br> Six seconds of Training; the window stays vertical. | ![Regular character select after Training](media/smash-css-after-training.png) <br> The next ordinary character select also reads `You: LessLag \| Auto`. |
+| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/0380716fafb5e274d3b509f58d8ff93978f6e408" aria-label="Training with the Settings window" autoplay muted loop playsinline controls></video> [Open the clip](media/training-strip.mp4) <br> Six seconds of Training; the window stays vertical. | ![Regular character select after Training](media/smash-css-after-training.png) <br> The next ordinary character select also reads `You: LessLag \| Auto`. |
 | ![Debug view during Training](media/debug-training.png) <br> Debug in Training (Steve against CPU Kazuya) moves to the right. | ![Training Debug close-up](media/debug-window-training.png) <br> Source-pixel crop of that Debug window. |
 
 ### Match
 
 | | |
 | --- | --- |
-| ![Online match with the Settings strip](media/match-settings-strip.png) <br> Real paired Quickplay: two Sephiroths, Opp summary and `Game 100%`. | ![Online match with the Settings strip, animated](media/match-strip.gif) <br> 3.50 seconds at the measured capture cadence, 1280 pixels wide. 2026-11-16 UTC, build `0.10.8-a4411607be20-1794789531`; Eden LAN Online Quickplay. |
+| ![Online match with the Settings strip](media/match-settings-strip.png) <br> Real paired Quickplay: two Sephiroths, Opp summary and `Game 100%`. | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/c786cddfc3c15939d96808a2ecd09c5daae8aed2" aria-label="Online match with the Settings strip, animated" autoplay muted loop playsinline controls></video> [Open the clip](media/match-strip.mp4) <br> 3.50 seconds at the measured capture cadence, 1280 pixels wide. 2026-11-16 UTC, build `0.10.8-a4411607be20-1794789531`; Eden LAN Online Quickplay. |
 | ![Match with the Performance strip](media/match-performance.png) <br> Performance uses the compact strip too. | ![Debug table over the pause menu](media/match-debug.png) <br> Debug stays a vertical table; L+R+Plus also opens the game's pause menu. |
 | ![No Contest after quitting](media/results-quit.png) <br> Results after Quit and Yes: No Contest, not a completed match. | |
 
@@ -178,7 +178,7 @@ actions and intervening waits are omitted. Capture timing is preserved.
 
 | | |
 | --- | --- |
-| ![Archived offline Settings strip](media/match-settings-strip-v070-offline.png) <br> 2026-10-24: Pyra against CPU Mario on Hollow Bastion, manual LessLag. | ![Archived offline match strip, animated](media/match-strip-v070-offline.gif) <br> Original six-second offline clip. |
+| ![Archived offline Settings strip](media/match-settings-strip-v070-offline.png) <br> 2026-10-24: Pyra against CPU Mario on Hollow Bastion, manual LessLag. | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/a487167ac11c3473f65aaa27468a0c6f079a236b" aria-label="Archived offline match strip, animated" autoplay muted loop playsinline controls></video> [Open the clip](media/match-strip-v070-offline.mp4) <br> Original six-second offline clip. |
 | ![Archived offline strip close-up](media/match-strip-closeup-v070-offline.png) <br> Original source-pixel close-up, without an online peer. | |
 
 Older measurement clips and diagrams keep their original scope; see

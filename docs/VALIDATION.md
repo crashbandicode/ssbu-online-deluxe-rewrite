@@ -102,7 +102,7 @@ PIDs absent. A timed-out shutdown required forced SIGKILL; it is not described
 as graceful. Prior setup failures/host-contended windows stay excluded from
 calibration; no threshold absorbed them.
 
-The new [game-speed GIF](media/game-speed.gif), normal/dip/recovered stills and
+The new <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/165ffff3866d3792b5613a22f06c80cdeab74e49" aria-label="game-speed GIF" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed.mp4), normal/dip/recovered stills and
 refreshed match-strip trio use real retained frames from that same pair.
 Captures requested 10 fps but actually took 8.2–8.4 s per 30 frames.
 The new cut respects source timestamps and omits setup intervals, rather than
@@ -5834,7 +5834,7 @@ Training with Blazing End vs Terry 52 → 59 fps, Backoff `Off (ini)` →
 found the recorder's 640 px GIFs too compressed to read, so the four scenes
 were recorded once more at 1280 px (same quota, same build, Pyra vs Terry;
 73 frames each, none dropped; `hd-toggles-*.gif` in the kit) and the
-published `docs/media/toggles-*.gif` are composed from those by
+published `docs/media/toggles-*.mp4` are composed from those by
 `compose_gifs.py`: Lanczos downscale to 640 px, the Performance panel pasted
 at 2× from the full-resolution frame, one palette per clip. Evidence
 root: `toggle-gifs-1016/` (NOTES.md, CALIBRATION.md, q-renderer-*.txt,
@@ -6075,9 +6075,9 @@ latency. At the stop the unit recorded SIGBUS at the external
 shutdown log), the known shutdown behaviour. Evidence outside Git:
 `latency-052-1015/` (NOTES.md, per-trial analysis, 480 images, traces with
 partial-copy verification, staging receipt); annotated GIFs
-`docs/media/latency-{vanilla,lesslag,llultra}.gif` (normal-phase trial 1 of
+`docs/media/latency-{vanilla,lesslag,llultra}.mp4` (normal-phase trial 1 of
 each, frame counter from the first image after the injection to the crouch)
-and, added 2026-10-16 on the operator's request, `latency-llultra-later.gif`
+and, added 2026-10-16 on the operator's request, `latency-llultra-later.mp4`
 (LLUltra delayed-phase trial 2, `R` = 3: the case where LLUltra saves 3
 frames rather than 4, with a plain-language note in the README).
 

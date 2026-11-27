@@ -106,7 +106,7 @@ The new GIF uses three retained cuts at their actual capture cadence, showing
 normal speed, the 92% peer throttle's delay hint, and recovery. Setup intervals
 between cuts are omitted. Footage comes from Eden LAN Online Quickplay.
 
-![Online game speed near 100%, then a throttle dip with delay hint, then recovery](media/game-speed.gif)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/165ffff3866d3792b5613a22f06c80cdeab74e49" aria-label="Online game speed near 100%, then a throttle dip with delay hint, then recovery" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed.mp4)
 
 ## Diagnostic trace
 

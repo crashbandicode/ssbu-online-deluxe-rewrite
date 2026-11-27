@@ -334,11 +334,11 @@ time stall that present-at-flush targets and are not Switch input-to-photon
 measurements.
 
 Each included trial's native images are annotated in
-[latency-vanilla.gif](media/latency-vanilla.gif),
-[latency-lesslag.gif](media/latency-lesslag.gif) and
-[latency-llultra.gif](media/latency-llultra.gif) (normal-phase trial 1 of each;
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/ba71b7ab36c30320d8ace69488f999ad322fb14c" aria-label="latency-vanilla.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-vanilla.mp4),
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/aae9c2b4bd252c84c7ea45e123fcad23a937a6ca" aria-label="latency-lesslag.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-lesslag.mp4) and
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/211b76ffe9088e4f2c02ca8c62515ecada5d41e5" aria-label="latency-llultra.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-llultra.mp4) (normal-phase trial 1 of each;
 the counter starts at the first image after the injection and reaches `R` on the
-first crouch image). [latency-llultra-later.gif](media/latency-llultra-later.gif)
+first crouch image). <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/65447ae76114740622756a97983f5c7d94db97ee" aria-label="latency-llultra-later.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-llultra-later.mp4)
 is the LLUltra delayed-phase trial 2 (`R` = 3, `M` = 2, `D` = 1, API-covered):
 the Down marker lights on the same image as in the normal phase, the crouch
 appears one image later, so the saving against Vanilla is 3 frames instead of
