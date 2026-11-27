@@ -29,7 +29,7 @@ This NRO implements all three parts itself (`src/render_policy.rs`, `src/runtime
 
 | File in `skyline/plugins/` | Action | Why |
 | --- | --- | --- |
-| `libssbu_online_deluxe*.nro` (the fork, any filename variant such as `(nuevo)`) | **Remove** | Replaced by this NRO. On its own, without the PIA manager, it crashed at launch on the operator's Switch (2026-10-15, [Validation](VALIDATION.md#050--2026-10-14-character-fx-split-into-ssbu-fx-control-plugin-own-pages)). |
+| Original Online Deluxe fork NRO (including filename variants such as `(nuevo)`) | **Remove** | Replaced by the rewrite. Keep `libssbu_online_deluxe_rewrite.nro`. |
 | `libssbusync.nro` | **Remove** | Replaced. If it's loaded, Deluxe switches off **all** its hooks (see the symptom check below). |
 | `libssbu_pia_manager.nro` | **Remove** | Replaced by the built-in handshake and RTT reading. |
 | `libnx_over.nro` | Not needed | The fork's overclock companion. Deluxe does no overclocking. Keep it only if another mod needs it. |
@@ -71,7 +71,7 @@ Replace any other character-FX plugin rather than running two.
 - When it's loaded, Deluxe doesn't start its own ImGui. If its exports and ImGui version (1.92.7 WIP, 19263) match,
   Deluxe draws in that plugin's ImGui; if they don't, Deluxe's window stays off. The check uses the exports, not the
   filename (`src/imgui_host.rs`, `src/runtime/overlay_host.rs`).
-- Drawing in the standalone copy means its font and its renderer. imgui-smash 1.1.0 is current: it is built from the
+- Drawing in the standalone copy means its font and its renderer. imgui-smash 1.1.0 is built from the
   source Deluxe 0.10.4 links plus two fixes (a bounded swapchain texture table, and L3 + R3 gamepad navigation off
   by default), and since 0.10.5 Deluxe links exactly its archive, so its fonts are the built-in ones. It is still
   optional. v1.0.1 and earlier have only an ASCII font, so opponent names outside ASCII show `?`.
