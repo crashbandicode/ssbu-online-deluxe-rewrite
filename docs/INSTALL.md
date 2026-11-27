@@ -12,12 +12,9 @@ which carries the NRO and its `manifest.json` (SHA-256, build id, module id). Sk
 **That one NRO is all Deluxe needs.** Its menu has ImGui built in, so you don't need `libimgui_smash.nro` for
 Deluxe (see [ImGui](#imgui) below).
 
-**Tested on:**
-- **0.10.4 on the operator's Switch, 2026-11-10:** firmware 23.0.1 and Atmosphère 1.12.1. The plugin's own install
-  and event logs on the SD card record build `0.10.4-21c0009d228c-1794336309`.
-- **Earlier builds:** Eden and Erista Switch, firmware 23.0.1, Atmosphère 1.12.1, Skyline beta `2eb226f`
-  ([operator report, 2026-10-25](VALIDATION.md#operator-report--eden-and-erista-switch--2026-10-25)).
-- **Not yet:** firmware 23.5.0 / Atmosphère 1.12.2.
+**0.10.8** ran online on Switch firmware 23.5.0 with Atmosphère 1.12.2. See [release requirements and platform tests](RELEASE_NOTES_0_10_8.md).
+
+**Update.** Replace the NRO above and keep your settings. **Uninstall.** Close Smash and delete that NRO.
 
 ## What to remove, what to keep
 

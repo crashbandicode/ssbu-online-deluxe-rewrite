@@ -7,7 +7,7 @@ The operator played online on their **Switch** on 2026-11-18 with the
 release NRO installed and reported no crashes or desync.
 
 **Tested on:** Super Smash Bros. Ultimate 13.0.5 · Switch firmware 23.5.0 · Atmosphère 1.12.2
-[Validation](docs/VALIDATION.md#0108--online-play-on-switch--2026-11-18).
+[Release requirements and platform tests](docs/RELEASE_NOTES_0_10_8.md).
 
 A Rust/Skyline rebuild of Online Deluxe for **Super Smash Bros. Ultimate
 13.0.5**, shipped as **one NRO**: lower-latency rendering, a small in-game
@@ -22,33 +22,14 @@ battles, including Sudden Death, and stays out of Training and offline play.
 
 ![The Player Info Settings window: the You row with eye and TV icons, NetLatency and NetProfile](docs/media/settings-window.png)
 
-**[Previous release 0.10.7 — download NRO and manifest](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/releases/tag/v0.10.7)**
-(untested on hardware): no game hook waits on another thread, and no
-per-frame hook allocates (the window and the game's banner text use
-fixed-capacity buffers).
-[0.10.6](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/releases/tag/v0.10.6)
-(untested on hardware) keeps game hooks from waiting on other plugins.
-Shortcuts no longer collide with TrainingRooms' (no row moves while ZL, ZR, R
-or L is held, and the Debug view needs `debug_view=on`), and offline Training
-reads as offline.
-[0.10.4](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/releases/tag/v0.10.4)
-draws opponent names in any language, with the console's own fonts. 0.10.2
-treats an Elite Smash or Quickplay stage as online from its stage load.
-0.10.0 let Window Options show or hide each plugin's own page on its own (one
-row per page, such as FX Control, CPU Pilot or Stages + Counterpick). 0.9.0
-put the player modes on the You line (ZR+Left/Right picks Stealth, Streamer
-or the overclock clock, L+R+X toggles it), treated waiting-room practice as
-Training and used about 300 KiB less memory.
-[Status and version history](docs/STATUS.md).
+## Install
 
-> **Install only this NRO.** It replaces the original Online Deluxe fork,
-> SsbuSync and the PIA manager, so remove all three. If SsbuSync is still
-> loaded, Deluxe switches its hooks off.
-> ImGui is built in, so Deluxe doesn't need `libimgui_smash.nro`. Remove it
-> unless another mod needs it: while it's loaded, Deluxe draws with it.
-> imgui-smash 1.1.0 has the built-in ImGui's fonts; with older versions names
-> outside ASCII show `?`.
-> [Install guide](docs/INSTALL.md)
+1. Close Smash. In the Skyline plugins folder, remove the original Online Deluxe, `libssbusync.nro` and `libssbu_pia_manager.nro`. Keep shared plugins used by other mods.
+2. Copy `libssbu_online_deluxe_rewrite.nro` to `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/libssbu_online_deluxe_rewrite.nro`. Keep `manifest.json` and `SHA256SUMS.txt` on your computer.
+
+**Update.** Replace the same NRO and keep your settings. **Uninstall.** Remove the rewrite NRO.
+
+[Install guide](docs/INSTALL.md) · [Earlier releases](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/releases)
 
 ## What it does
 

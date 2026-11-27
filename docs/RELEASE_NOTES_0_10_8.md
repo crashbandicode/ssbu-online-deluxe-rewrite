@@ -1,52 +1,50 @@
 # Online Deluxe 0.10.8
 
-The operator tested the release NRO online on their Switch on 2026-11-18
-and reported no crashes or desync.
+Online Deluxe 0.10.8 (2026-11-18) for Smash players using Skyline on Switch or Eden.
 
-**Tested on:** Super Smash Bros. Ultimate 13.0.5 · Switch firmware 23.5.0 · Atmosphère 1.12.2
-[Download v0.10.8](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/releases/tag/v0.10.8).
+## What you need
 
-The Settings match strip now shows **Game 100%** beside ping and buffer during
-networked battles. When native elapsed match time advances more slowly than real
-time, the percentage drops live. A one-second window keeps it readable.
+| Thing | Upstream | Our fork | What the fork changes |
+| --- | --- | --- | --- |
+| Switch firmware | [23.5.0](https://en-americas-support.nintendo.com/app/answers/detail/a_id/22525) | — | — |
+| Atmosphère | [1.12.2](https://github.com/Atmosphere-NX/Atmosphere/releases/latest) | [RO cleanup](https://git.syntaxbyexample.com/intpa/atmosphere-ro-cleanup-p1) (optional) | Cleans up after a module fails to load. |
+| Super Smash Bros. Ultimate | 13.0.5 | — | — |
+| Skyline | [beta](https://github.com/skyline-dev/skyline/releases/latest) | [Skyline fork](https://git.syntaxbyexample.com/intpa/skyline) (optional) | Protects the logging queue when multiple threads write messages. |
 
-- Sustained below 97% for two seconds: **delay too low**.
-- No observed advancement for at least 100 ms: **lag spikes**, held for two seconds.
-- At least 99% for one second clears the sustained hint; a spike takes priority.
+## Install
 
-These are timing hints, not a peer or network diagnosis. Host/emulator slowdown
-can produce the same readings. The readout starts at **Game --** while warming
-up or when native current-object validation fails. A frozen display updates when
-rendering resumes.
+1. Close Smash. In the Skyline plugins folder, remove the original Online Deluxe, `libssbusync.nro` and `libssbu_pia_manager.nro`. Keep shared plugins used by other mods.
+2. Download [`libssbu_online_deluxe_rewrite.nro`](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/releases/download/v0.10.8/libssbu_online_deluxe_rewrite.nro) and copy it to `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/libssbu_online_deluxe_rewrite.nro`.
+3. Keep `manifest.json` and `SHA256SUMS.txt` on your computer for download verification.
 
-Eligibility covers Quickplay, Elite Smash, Arena and local wireless. The fact is
-absent in Training, waiting practice, offline play, CSS, countdown, GAME/KO and
-results. It uses the current match object's cumulative elapsed accumulator, so
-Sudden Death continues to measure advancing match time. Native banners are unchanged.
+**Update.** Replace the rewrite NRO at the same path. Keep `sd:/ultimate/ssbu_online_deluxe_rewrite/` for your settings.
+
+**Uninstall.** Close Smash and remove `libssbu_online_deluxe_rewrite.nro` from the Skyline plugins folder.
+
+## What changed
+
+| Feature | Change | Guide |
+| --- | --- | --- |
+| Game speed beside ping and buffer | Network battles show how quickly match time advances, including Sudden Death. | [Details](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/src/tag/v0.10.8/docs/GAME_SPEED.md) |
+| Slowdown hints | “Delay too low” marks sustained slowdown. “Lag spikes” marks a pause. | [Details](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/src/tag/v0.10.8/docs/GAME_SPEED.md) |
+| Online play with Deluxe installed | The operator played online on Switch without crashes or desync. | [Details](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/src/tag/v0.10.8/docs/GAME_SPEED.md) |
+
+## Tested on
+
+| Feature | Hardware | Eden |
+| --- | --- | --- |
+| Game speed beside ping and buffer | no | yes |
+| Slowdown hints | no | yes |
+| Online play with Deluxe installed | yes | yes |
+
+“No” means the release records no test of that feature on that platform.
 
 <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/165ffff3866d3792b5613a22f06c80cdeab74e49" aria-label="Game speed before, during and after a peer throttle" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed.mp4)
 
-*2026-11-16 UTC; build 0.10.8-a4411607be20-1794789531 diagnostic observer;
-Eden LAN Online Quickplay. Three real-frame cuts: normal → peer 92% speed
-limit → restored 100%; setup intervals omitted. Actual variable cadence,
-27 frames / 7.46 s; no 10 fps capture claim.*
+*Game speed falls and recovers in Eden Quickplay.*
 
-The new GIF/stills and match-strip trio replace only the affected online surface;
-dated older menu captures remain explicitly historical. [Media provenance](MEDIA_PROVENANCE.md).
+## Known limits
 
-Validation includes paired normal/92%/80% calibration and recovery, native
-hitlag, advancing Sudden Death, peer waits and a fresh later match.
-The primary cancelled the redundant separate Sudden Death stall run because it
-uses the identical normal-time stall mechanism. An explicit rematch-yes route
-was not separately run; the observed new-match reset is retained.
-Host gates passed 424 tests, zero clippy warnings, no-default-features and
-production/diagnostic Skyline builds. NRO and header resident delta: **+4096 B**
-over v0.10.7, with a **368 B** fixed speed model.
+- Slowdown can come from either system. Arena, Elite Smash, local wireless and explicit rematches remain unverified. [Guide](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/src/tag/v0.10.8/docs/GAME_SPEED.md).
 
-[Measurement and limitations](GAME_SPEED.md) · [Validation record](VALIDATION.md) ·
-[Build and release](BUILD.md) · [Install](INSTALL.md)
-
-Arena, Elite Smash, local wireless, the full negative-control and long-string
-runtime matrices, and an explicit rematch-yes route remain unverified.
-The release manifest records the production commit, build ID and hashes.
-The media captions identify the earlier Eden diagnostic build.
+[Earlier releases](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/releases)
