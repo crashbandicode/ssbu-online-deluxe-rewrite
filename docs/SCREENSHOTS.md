@@ -8,7 +8,10 @@ timing; it is not an FPS benchmark.
 
 Five offline clips show Deluxe 0.10.8 in 1280×720 crops. Overlay cycle and FX Control
 show the upper-left corner of the main menu. NetLatency, privacy shortcuts and the
-OC indicator show the upper-right corner in Training, with Player 1 outside the frame.
+OC indicator show the upper-right corner in Training; Player 1 stands at its left
+edge, mostly outside the frame. The remaining offline stills and the Training clip
+are older captures, most from 0.7.0 on 2026-10-24, with demonstration settings
+(manual LessLag, `platform=emulator`, `vanilla_plus=false`).
 The Performance clock still comes from the 0.8.1-candidate session. The original
 offline match-strip trio is preserved below. Builds, encoding and scope are
 in [Media provenance](MEDIA_PROVENANCE.md); every control is in
@@ -44,9 +47,10 @@ navigation cannot change a setting.
 <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/cf51fc31f25f7d325bcdd763a5b8d617f6fa8f42" aria-label="Editing NetLatency with the ZR guard" autoplay muted loop playsinline controls></video> [Open the clip](media/settings-edit.mp4)
 
 Inputs also reach the game: in Training ZR shields and Up/Down taunt. The clip
-shows the upper right of the screen at its own pixels, so Player 1 is out of
-frame. The grey clock after the privacy icons is there because the Horizon-OC
-stand-in is loaded (see below); the clip is from the 0.10.8 release.
+shows the upper right of the screen at its own pixels; Player 1 stands at its
+left edge, mostly outside the frame. The grey clock after the privacy icons is
+there because the Horizon-OC stand-in is loaded (see below); the clip is from
+the 0.10.8 release.
 
 ## Stealth, Streamer and OC
 

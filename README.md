@@ -133,7 +133,8 @@ Other mods can add rows or a whole page through the exported API and
 
 *The overlay cycle and FX Control edits show the upper-left 1280×720 of the main menu
 in Deluxe 0.10.8 with FX Control 0.3.1. The three Training settings clips show the
-upper-right 1280×720, with Player 1 outside the frame. More in
+upper-right 1280×720; Player 1 stands at its left edge, mostly outside the frame.
+These are offline Eden captures: they show the menu, not Switch performance. More in
 [Screenshots](docs/SCREENSHOTS.md); sources in
 [Media provenance](docs/MEDIA_PROVENANCE.md).*
 
