@@ -171,7 +171,7 @@ directory `deluxe-media-refresh-1024/`.
 ## Historical offline assets
 
 These examples are shown in [Screenshots](SCREENSHOTS.md). The clips marked 0.10.8
-(`overlay-cycle.mp4`, `settings-edit.mp4`, `privacy-shortcuts.mp4`, `oc-indicator.mp4`, `fx-control-edit.mp4`) were re-shot on 2026-11-28
+(`overlay-cycle.mp4`, `settings-edit.mp4`, `privacy-shortcuts.mp4`, `oc-indicator.mp4`, `fx-control-edit.mp4`, `training-strip.mp4`) were re-shot on 2026-11-28
 ([below](#re-shot-clips-0108-release-2026-11-28)); `performance-window-oc.png` comes
 from the Horizon-OC stand-in run described [below](#horizon-oc-indicator-media-081-candidate-2026-10-27).
 
@@ -183,7 +183,7 @@ from the Horizon-OC stand-in run described [below](#horizon-oc-indicator-media-0
 | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/53c7961fce22484fcd30027af651cb05f0d0eef2" aria-label="oc-indicator.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/oc-indicator.mp4) | 1280×720 | 14 s | L+R+X on the framed clock: always (white) and online (grey) (0.10.8, Training) |
 | [performance-window-oc.png](media/performance-window-oc.png) | 300×336 | | Performance close-up, Clock row with `OC online: idle` (0.8.1) |
 | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/f4c35348b2c251117c00f4cefe6ced4be20be067" aria-label="fx-control-edit.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/fx-control-edit.mp4) | 1280×720 | 7 s | Companion fighter-row edit (0.10.8 with FX Control 0.3.1, main menu) |
-| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/0380716fafb5e274d3b509f58d8ff93978f6e408" aria-label="training-strip.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/training-strip.mp4) | 1280×720 | 6 s | Training with Settings open |
+| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/f2f7673d64ea33b2130a6db235ab7edddf7962bd" aria-label="training-strip.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/training-strip.mp4) | 1280×720 | 6 s | Training with Settings open (0.10.8, whole screen, with two card mods in frame) |
 | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/a487167ac11c3473f65aaa27468a0c6f079a236b" aria-label="match-strip-v070-offline.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/match-strip-v070-offline.mp4) | 1280×720 | 6 s | Match with the Settings strip |
 | [main-menu.png](media/main-menu.png) | 1280×720 | | Main menu, window hidden |
 | [settings-view.png](media/settings-view.png) | 1280×720 | | Settings page |
@@ -217,9 +217,9 @@ Each is one continuous take; no UI is redrawn or composited.
   `SHA256SUMS.txt`), hashed again in the run's own plugin folder before filming.
 - **Emulator:** Eden, the operator's test build `20261117-d34ddcc9b733`, AppImage SHA-256 `e8dcc67326bdee93f1246e2696a5de36619aa4e5b618ab4329bcaec8af5d95bc`, muted,
   fullscreen at 1x on a private 1920×1080 display. Emulator observations, not a Switch benchmark.
-- **Runs:** two boots on one Ubuntu PC on 2026-11-28, Smash 13.0.5: `filmx2-a-rc16-yoga-1` (Training, 11:05 to 11:28 UTC) and `filmx2-b-rc16-yoga-1` (main menu only, 11:29 to 11:42 UTC).
-- **Other plugins loaded:** the operator's test lineup of that day: TrainingRooms 0.2.0-rc.16 (SHA-256 `4202036615033fcc3d80a4a252d6b269ded2677cbe2812442bfeab71fdf0d177`), ARCropolis v4.1.1-patched.4, a test bridge and 17 other plugins, without `libnro_hook`. TrainingRooms' own display panel was switched off for the Training takes.
-- **Horizon-OC:** both boots load the test-only
+- **Runs:** three boots on one Ubuntu PC on 2026-11-28, Smash 13.0.5: `filmx2-a-rc16-yoga-1` (Training, 11:05 to 11:28 UTC), `filmx2-b-rc16-yoga-1` (main menu only, 11:29 to 11:42 UTC) and, for `training-strip.mp4`, `filmx2-c-rc16-yoga-1` (Training, 22:19 to 22:27 UTC).
+- **Other plugins loaded:** the operator's test lineup of that day: TrainingRooms 0.2.0-rc.16 (SHA-256 `4202036615033fcc3d80a4a252d6b269ded2677cbe2812442bfeab71fdf0d177`), ARCropolis v4.1.1-patched.4, a test bridge and 17 other plugins, without `libnro_hook`. TrainingRooms' own display panel was switched off for the Training takes. The third boot loads the operator's full card set instead: the same TrainingRooms and ARCropolis, Smash Gamepad Overlay 0.5.0 (SHA-256 `426b010844f51097bcc9160fd35a9d54179c4b2a20f58cf92b67b23f7f6c1fe0`), the test bridge and 16 other plugins, with the card's seven ARCropolis mod folders (585 files) switched on.
+- **Horizon-OC:** all three boots load the test-only
   [hoc-standin](../tools/hoc-standin/README.md) (SHA-256
   `d0a3855eb07f056348d5cb7290c9bfe7a72b376d68d2902c0c08c9b030142b99`, built from this repository at
   `7415d81`) with `hoc_oc=online`, so the grey clock is drawn; no clock was changed.
@@ -228,9 +228,12 @@ Each is one continuous take; no UI is redrawn or composited.
   the same inputs behind the window: ZR opens and closes its Dashboard, which dims the menu.
 - **Capture:** the whole display at 60 frames/s (MJPEG), inputs replayed from timed macros with the
   test bridge off. What Deluxe did in each take is read from its own `events.log` and `config.ini`.
-- **Frame:** Deluxe's window is about 380 pixels wide on the 1080p display, so each clip below is a
+- **Frame:** Deluxe's window is about 380 pixels wide on the 1080p display, so five clips below are a
   1280×720 window of the film at its own pixels (no scaling): the upper right in Training, the upper
-  left on the main menu.
+  left on the main menu. `training-strip.mp4` is the whole display reduced to 1280×720 (Lanczos).
+- **Card mods in frame:** `training-strip.mp4` shows two things that are not Deluxe. Its stage is
+  the Cosmic Destination mod in place of Final Destination, and the Smash Gamepad Overlay plugin draws
+  the controller at the bottom centre.
 - **Encoding:** H.264, yuv420p, 60 frames/s, CRF 23, no audio, fast start.
 - **Frame rate:** distinct frames in each second of the film, and the film's length against the
   capture's (1.00 means no frame was late).
@@ -242,6 +245,7 @@ Each is one continuous take; no UI is redrawn or composited.
 | `privacy-shortcuts.mp4` | 13.00 s | L+R+X (Stealth off), ZR+Right, L+R+X twice (Streamer on, off), ZR+Left, L+R+X (Stealth on) | `x2-05-you-modes` of `filmx2-a-rc16-yoga-1`, 1.0–14.0 s | upper right | 60; 1.002 | `7e2799c0e6b11b3aecda3e514b755a3456ee4ea1826096a923e45c80d77ed091` |
 | `oc-indicator.mp4` | 14.00 s | ZR+Right twice to the clock, L+R+X (always), L+R+X (online), ZR+Left twice | `x2-06-oc-clock` of `filmx2-a-rc16-yoga-1`, 1.0–15.0 s | upper right | 57 to 60; 1.002 | `579e4edbbded6077da1cd49128fddc65e72446981b1a84fea26fbffd928cf059` |
 | `fx-control-edit.mp4` | 7.00 s | ZR+Right three times on Captain Falcon: Off, Reduced, On | `x2-04-fx-control-edit` of `filmx2-b-rc16-yoga-1`, 0.5–7.5 s | upper left | 60; 1.001 | `18b579e706d6188b8b5748ea1542634609a8a47fdfa056be0d62cf8fc0b8e18d` |
+| `training-strip.mp4` | 6.00 s | none on Deluxe: Settings stays open while Player 1 walks right, jabs twice and walks left | `x2-01-training-strip` of `filmx2-c-rc16-yoga-1`, 1.0–7.0 s | whole screen, reduced | 59 to 60 (60 in the cut); 1.004 | `295ccfb226fdd703fdb0711826948c8b61069d56b17f84f286e41dbc130b3615` |
 
 Raw takes, receipts and review frames are kept outside the repository in the operator's evidence folder `phase23/refilm/film-x2/`.
 

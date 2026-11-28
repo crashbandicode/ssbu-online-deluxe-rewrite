@@ -6,10 +6,11 @@ captured on **2026-11-16 UTC**, using build
 **Eden**. The animation retains the measured capture
 timing; it is not an FPS benchmark.
 
-Five offline clips show Deluxe 0.10.8 in 1280×720 crops. Overlay cycle and FX Control
+Six offline clips show Deluxe 0.10.8. The Training clip is the whole screen reduced to
+1280×720; the other five are 1280×720 crops. Overlay cycle and FX Control
 show the upper-left corner of the main menu. NetLatency, privacy shortcuts and the
 OC indicator show the upper-right corner in Training; Player 1 stands at its left
-edge, mostly outside the frame. The remaining offline stills and the Training clip
+edge, mostly outside the frame. The remaining offline stills
 are older captures, most from 0.7.0 on 2026-10-24, with demonstration settings
 (manual LessLag, `platform=emulator`, `vanilla_plus=false`).
 The Performance clock still comes from the 0.8.1-candidate session. The original
@@ -163,7 +164,7 @@ actions and intervening waits are omitted. Capture timing is preserved.
 
 | | |
 | --- | --- |
-| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/0380716fafb5e274d3b509f58d8ff93978f6e408" aria-label="Training with the Settings window" autoplay muted loop playsinline controls></video> [Open the clip](media/training-strip.mp4) <br> Six seconds of Training; the window stays vertical. | ![Regular character select after Training](media/smash-css-after-training.png) <br> The next ordinary character select also reads `You: LessLag \| Auto`. |
+| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/f2f7673d64ea33b2130a6db235ab7edddf7962bd" aria-label="Training with the Settings window" autoplay muted loop playsinline controls></video> [Open the clip](media/training-strip.mp4) <br> Six seconds of Training on the 0.10.8 release, with NetProfile on Auto; the window stays vertical. Two things in the frame are not Deluxe: the nebula stage is the Cosmic Destination mod in place of Final Destination, and the controller at the bottom is the Smash Gamepad Overlay plugin. | ![Regular character select after Training](media/smash-css-after-training.png) <br> In the older 0.7.0 capture, the next ordinary character select also reads `You: LessLag \| Auto`. |
 | ![Debug view during Training](media/debug-training.png) <br> Debug in Training (Steve against CPU Kazuya) moves to the right. | ![Training Debug close-up](media/debug-window-training.png) <br> Source-pixel crop of that Debug window. |
 
 ### Match
