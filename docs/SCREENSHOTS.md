@@ -6,12 +6,10 @@ captured on **2026-11-16 UTC**, using build
 **Eden**. The animation retains the measured capture
 timing; it is not an FPS benchmark.
 
-The other examples remain historical offline captures: most from 0.7.0 on
-2026-10-24 with the separate
-[FX Control](https://git.syntaxbyexample.com/intpa/ssbu-fx-control) companion,
-and the ZR, privacy and Horizon-OC clips and Clock close-up from a
-0.8.1-candidate session on 2026-10-27. Those used demonstration settings
-(manual LessLag, `platform=emulator`, `vanilla_plus=false`). The original
+Five offline clips show Deluxe 0.10.8 in 1280×720 crops. Overlay cycle and FX Control
+show the upper-left corner of the main menu. NetLatency, privacy shortcuts and the
+OC indicator show the upper-right corner in Training, with Player 1 outside the frame.
+The Performance clock still comes from the 0.8.1-candidate session. The original
 offline match-strip trio is preserved below. Builds, encoding and scope are
 in [Media provenance](MEDIA_PROVENANCE.md); every control is in
 [Controls](CONTROLS.md).

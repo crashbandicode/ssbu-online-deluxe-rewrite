@@ -131,10 +131,9 @@ Other mods can add rows or a whole page through the exported API and
 [dispatcher backoff](docs/DISPATCHER_BACKOFF.md) and opt-in
 [timing captures](docs/CAPTURES.md).
 
-*The older menu examples above are offline Eden captures of 0.7.0 with manual LessLag,
-`vanilla_plus=false` and the optional FX Control companion. They show the menu,
-not Switch performance or FX's gameplay effects. The 0.10.8 match-strip and
-game-speed examples are the dated online exceptions above. More in
+*The overlay cycle and FX Control edits show the upper-left 1280×720 of the main menu
+in Deluxe 0.10.8 with FX Control 0.3.1. The three Training settings clips show the
+upper-right 1280×720, with Player 1 outside the frame. More in
 [Screenshots](docs/SCREENSHOTS.md); sources in
 [Media provenance](docs/MEDIA_PROVENANCE.md).*
 
