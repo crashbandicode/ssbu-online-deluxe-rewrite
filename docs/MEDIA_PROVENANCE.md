@@ -170,18 +170,19 @@ directory `deluxe-media-refresh-1024/`.
 
 ## Historical offline assets
 
-These retained examples are shown in [Screenshots](SCREENSHOTS.md). The four
-marked 0.8.1 come
+These examples are shown in [Screenshots](SCREENSHOTS.md). The clips marked 0.10.8
+(`overlay-cycle.mp4`, `settings-edit.mp4`, `privacy-shortcuts.mp4`, `oc-indicator.mp4`, `fx-control-edit.mp4`) were re-shot on 2026-11-28
+([below](#re-shot-clips-0108-release-2026-11-28)); `performance-window-oc.png` comes
 from the Horizon-OC stand-in run described [below](#horizon-oc-indicator-media-081-candidate-2026-10-27).
 
 | File | Size | Length | Shows |
 | --- | --- | --- | --- |
-| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/1ca3eb336855e7e745e487078532c64d602a9567" aria-label="overlay-cycle.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/overlay-cycle.mp4) | 480×400 | 14 s | L+R+Down page cycle |
-| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/8b6512ecc1b040b3e505d59776f274cf0a640b40" aria-label="settings-edit.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/settings-edit.mp4) | 480×200 | 10 s | ZR-guarded NetLatency edit (0.8.1, Training, with the OC clock) |
-| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/781cc85fbb979ef87bfd59a28e33255e6591bc6f" aria-label="privacy-shortcuts.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/privacy-shortcuts.mp4) | 480×200 | 10 s | ZR+X / ZR+Y on the You row (0.8.1, Training, with the OC clock); chords retired in 0.9.0, not re-recorded |
-| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/bcfc21efe244d46c95e7876d512fdb36c08d845e" aria-label="oc-indicator.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/oc-indicator.mp4) | 480×200 | 10 s | ZR+L3 always/online, the OC clock (0.8.1); chord retired and `always` clock added in 0.9.0, not re-recorded |
+| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/c918493de1911c233d0a1837780bf344a518d11b" aria-label="overlay-cycle.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/overlay-cycle.mp4) | 1280×720 | 11.5 s | L+R+Down page cycle (0.10.8, main menu) |
+| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/cf51fc31f25f7d325bcdd763a5b8d617f6fa8f42" aria-label="settings-edit.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/settings-edit.mp4) | 1280×720 | 9.5 s | ZR-guarded NetLatency edit (0.10.8, Training, with the OC clock) |
+| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/d162d2d44b6a12910d9a55c3b639f47f75ebbf24" aria-label="privacy-shortcuts.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/privacy-shortcuts.mp4) | 1280×720 | 13 s | L+R+X on the framed You-row icon: Stealth and Streamer (0.10.8, Training, with the OC clock) |
+| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/53c7961fce22484fcd30027af651cb05f0d0eef2" aria-label="oc-indicator.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/oc-indicator.mp4) | 1280×720 | 14 s | L+R+X on the framed clock: always (white) and online (grey) (0.10.8, Training) |
 | [performance-window-oc.png](media/performance-window-oc.png) | 300×336 | | Performance close-up, Clock row with `OC online: idle` (0.8.1) |
-| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/9667e8a682afba8bed145f5560d602603e048f4f" aria-label="fx-control-edit.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/fx-control-edit.mp4) | 480×340 | 8 s | Companion fighter-row edit |
+| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/f4c35348b2c251117c00f4cefe6ced4be20be067" aria-label="fx-control-edit.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/fx-control-edit.mp4) | 1280×720 | 7 s | Companion fighter-row edit (0.10.8 with FX Control 0.3.1, main menu) |
 | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/0380716fafb5e274d3b509f58d8ff93978f6e408" aria-label="training-strip.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/training-strip.mp4) | 1280×720 | 6 s | Training with Settings open |
 | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/a487167ac11c3473f65aaa27468a0c6f079a236b" aria-label="match-strip-v070-offline.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/match-strip-v070-offline.mp4) | 1280×720 | 6 s | Match with the Settings strip |
 | [main-menu.png](media/main-menu.png) | 1280×720 | | Main menu, window hidden |
@@ -206,11 +207,51 @@ from the Horizon-OC stand-in run described [below](#horizon-oc-indicator-media-0
 | [results-quit.png](media/results-quit.png) | 1280×720 | | No Contest after Quit |
 | [smash-css-after-match.png](media/smash-css-after-match.png) | 1280×720 | | CSS after the match, `You: Vanilla* \| Auto` |
 
+## Re-shot clips (0.10.8 release, 2026-11-28)
+
+These clips replace earlier GIF conversions with films of the published 0.10.8 release.
+Each is one continuous take; no UI is redrawn or composited.
+
+- **Build:** release NRO, build `0.10.8-e7720fd64c92-1794800172`, SHA-256
+  `30cb25ddea78b2f14ec4da0c4a0306fb314eed7a4cafc3a29d17beca72770c33` (equal to the release's
+  `SHA256SUMS.txt`), hashed again in the run's own plugin folder before filming.
+- **Emulator:** Eden, the operator's test build `20261117-d34ddcc9b733`, AppImage SHA-256 `e8dcc67326bdee93f1246e2696a5de36619aa4e5b618ab4329bcaec8af5d95bc`, muted,
+  fullscreen at 1x on a private 1920×1080 display. Emulator observations, not a Switch benchmark.
+- **Runs:** two boots on one Ubuntu PC on 2026-11-28, Smash 13.0.5: `filmx2-a-rc16-yoga-1` (Training, 11:05 to 11:28 UTC) and `filmx2-b-rc16-yoga-1` (main menu only, 11:29 to 11:42 UTC).
+- **Other plugins loaded:** the operator's test lineup of that day: TrainingRooms 0.2.0-rc.16 (SHA-256 `4202036615033fcc3d80a4a252d6b269ded2677cbe2812442bfeab71fdf0d177`), ARCropolis v4.1.1-patched.4, a test bridge and 17 other plugins, without `libnro_hook`. TrainingRooms' own display panel was switched off for the Training takes.
+- **Horizon-OC:** both boots load the test-only
+  [hoc-standin](../tools/hoc-standin/README.md) (SHA-256
+  `d0a3855eb07f056348d5cb7290c9bfe7a72b376d68d2902c0c08c9b030142b99`, built from this repository at
+  `7415d81`) with `hoc_oc=online`, so the grey clock is drawn; no clock was changed.
+- **Companion:** the two main-menu clips load FX Control 0.3.1 (SHA-256
+  `08370081a6d5e4a5e413ad1f5b6abeed962c2b76ce105b97a4658b7cf872bf4b`). The game's own menu reacts to
+  the same inputs behind the window: ZR opens and closes its Dashboard, which dims the menu.
+- **Capture:** the whole display at 60 frames/s (MJPEG), inputs replayed from timed macros with the
+  test bridge off. What Deluxe did in each take is read from its own `events.log` and `config.ini`.
+- **Frame:** Deluxe's window is about 380 pixels wide on the 1080p display, so each clip below is a
+  1280×720 window of the film at its own pixels (no scaling): the upper right in Training, the upper
+  left on the main menu.
+- **Encoding:** H.264, yuv420p, 60 frames/s, CRF 23, no audio, fast start.
+- **Frame rate:** distinct frames in each second of the film, and the film's length against the
+  capture's (1.00 means no frame was late).
+
+| File | Length | Inputs in the take | Source | Frame | Distinct frames per second; length ratio | SHA-256 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `overlay-cycle.mp4` | 11.50 s | L+R+Down from hidden through Settings, FX Control, Stages, Performance, Window Options, hidden | `x2-03-overlay-cycle` of `filmx2-b-rc16-yoga-1`, 0.5–12.0 s | upper left | 60; 1.000 | `24521faa1be7abb6c6869aea2df156395423187ecf5df6ea52e040a3a01cb73b` |
+| `settings-edit.mp4` | 9.50 s | Down to NetLatency, ZR+Right (Auto to 0), ZR+Left (Auto), Up to You | `x2-02-settings-edit` of `filmx2-a-rc16-yoga-1`, 1.0–10.5 s | upper right | 60 in the cut; 1.003 | `975467c0a61f6e56d584bf1776c1aa085e76f86df83b3b1bef100937233bae1c` |
+| `privacy-shortcuts.mp4` | 13.00 s | L+R+X (Stealth off), ZR+Right, L+R+X twice (Streamer on, off), ZR+Left, L+R+X (Stealth on) | `x2-05-you-modes` of `filmx2-a-rc16-yoga-1`, 1.0–14.0 s | upper right | 60; 1.002 | `7e2799c0e6b11b3aecda3e514b755a3456ee4ea1826096a923e45c80d77ed091` |
+| `oc-indicator.mp4` | 14.00 s | ZR+Right twice to the clock, L+R+X (always), L+R+X (online), ZR+Left twice | `x2-06-oc-clock` of `filmx2-a-rc16-yoga-1`, 1.0–15.0 s | upper right | 57 to 60; 1.002 | `579e4edbbded6077da1cd49128fddc65e72446981b1a84fea26fbffd928cf059` |
+| `fx-control-edit.mp4` | 7.00 s | ZR+Right three times on Captain Falcon: Off, Reduced, On | `x2-04-fx-control-edit` of `filmx2-b-rc16-yoga-1`, 0.5–7.5 s | upper left | 60; 1.001 | `18b579e706d6188b8b5748ea1542634609a8a47fdfa056be0d62cf8fc0b8e18d` |
+
+Raw takes, receipts and review frames are kept outside the repository in the operator's evidence folder `phase23/refilm/film-x2/`.
+
 ## Horizon-OC indicator media (0.8.1 candidate, 2026-10-27)
 
 `settings-edit.mp4`, `privacy-shortcuts.mp4`, `oc-indicator.mp4` and
 `performance-window-oc.png` replace or extend the 0.7.0 set so the Horizon-OC
-clock is visible. Eden cannot run Horizon-OC, so the test-only
+clock is visible. The three clips were re-shot on the 0.10.8 release on 2026-11-28
+([above](#re-shot-clips-0108-release-2026-11-28)); this section is the provenance of the
+PNG and of the earlier clips. Eden cannot run Horizon-OC, so the test-only
 [hoc-standin](../tools/hoc-standin/README.md) registered `hoc:clk` and answered
 protocol v1; Deluxe's client, gate and drawing are real, no clock was changed,
 and the Clock row's MHz is the emulator host's CPU.

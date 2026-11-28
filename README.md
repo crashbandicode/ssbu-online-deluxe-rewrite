@@ -38,14 +38,14 @@ battles, including Sudden Death, and stays out of Training and offline play.
 Hold **L+R** and tap **D-pad Down** to step through the pages; after the last
 page the window hides.
 
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/1ca3eb336855e7e745e487078532c64d602a9567" aria-label="L+R+Down cycling Settings, the FX Control companion&#x27;s two pages, Performance and Window Options, then hiding the window" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/overlay-cycle.mp4)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/c918493de1911c233d0a1837780bf344a518d11b" aria-label="L+R+Down cycling Settings, the FX Control companion&#x27;s two pages, Performance and Window Options, then hiding the window" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/overlay-cycle.mp4)
 
 ### Settings that need ZR
 
 Select a row with **Up/Down**, then hold **ZR** and press **Left/Right**. A
 plain D-pad press, a taunt or menu navigation never changes a setting.
 
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/8b6512ecc1b040b3e505d59776f274cf0a640b40" aria-label="Selecting NetLatency, then ZR+Right changing Auto to 0 and ZR+Left restoring Auto" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/settings-edit.mp4)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/cf51fc31f25f7d325bcdd763a5b8d617f6fa8f42" aria-label="Selecting NetLatency, then ZR+Right changing Auto to 0 and ZR+Left restoring Auto" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/settings-edit.mp4)
 
 ### Stealth, Streamer and OC on the You row
 
@@ -61,7 +61,7 @@ The eye closes and the TV turns green when they are on. This works in the
 window and in the match strip. ZR+X, ZR+Y and ZR+L3 were removed in 0.9.0;
 ZR+L3 had been triggering by accident in online matches.
 
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/781cc85fbb979ef87bfd59a28e33255e6591bc6f" aria-label="0.7.0–0.8.1: ZR+X closing the Stealth eye and ZR+Y turning the Streamer TV green, then both switched off again" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/privacy-shortcuts.mp4)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/d162d2d44b6a12910d9a55c3b639f47f75ebbf24" aria-label="L+R+X opening the Stealth eye, ZR+Right framing the TV, L+R+X turning Streamer on and off, then ZR+Left and L+R+X closing the eye again" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/privacy-shortcuts.mp4)
 
 ### Horizon-OC only when online
 
@@ -75,12 +75,11 @@ The clock decides when Smash's saved Horizon-OC profile may apply.
 In online mode the profile stops 15 s after the last player disconnects unless
 one reconnects. Toggle the mode with L+R+X on the framed clock.
 
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/bcfc21efe244d46c95e7876d512fdb36c08d845e" aria-label="0.8.1: ZR+L3 switching to always, which removed the clock, and back to online, where the grey clock returns" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/oc-indicator.mp4)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/53c7961fce22484fcd30027af651cb05f0d0eef2" aria-label="L+R+X on the framed clock switching to always, where the clock turns white, and back to online, where it is grey" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/oc-indicator.mp4)
 
-These three clips are from Eden with the test-only
+These three clips are from Eden with the 0.10.8 release and the test-only
 [hoc-standin](tools/hoc-standin/README.md) answering for Horizon-OC, offline,
-so the clock stays grey; no clock was changed. The two You-row clips show the
-retired 0.8.1 chords and have not been re-recorded for 0.9.0.
+so in online mode the clock stays grey; no clock was changed.
 
 ### A compact strip in matches
 
@@ -126,7 +125,7 @@ Other mods can add rows or a whole page through the exported API and
 - [TrainingRooms](https://git.syntaxbyexample.com/intpa/TrainingRoomsForUltimate)
   adds a **Replay capture** row to the shared **Plugins** page.
 
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/9667e8a682afba8bed145f5560d602603e048f4f" aria-label="Stepping a Captain Falcon row in FX Control&#x27;s page from On to Off to Reduced and back to On with ZR+Right" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/fx-control-edit.mp4)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/f4c35348b2c251117c00f4cefe6ced4be20be067" aria-label="Stepping a Captain Falcon row in FX Control&#x27;s page from On to Off to Reduced and back to On with ZR+Right" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/fx-control-edit.mp4)
 
 [Plugins](docs/PLUGINS.md) explains the API. Also in the NRO:
 [dispatcher backoff](docs/DISPATCHER_BACKOFF.md) and opt-in

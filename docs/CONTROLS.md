@@ -112,12 +112,11 @@ the icons and adds no row. The Performance **Clock** row appends the same state
 (`OC online: on`, `OC online: idle`, `OC always`, `OC online: no signal`,
 `OC online: unavailable`), wrapped onto a second line.
 
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/bcfc21efe244d46c95e7876d512fdb36c08d845e" aria-label="0.8.1: ZR+L3 switching to always, which removed the clock, and back to online, where the grey clock returns" autoplay muted loop playsinline controls></video> [Open the clip](media/oc-indicator.mp4)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/53c7961fce22484fcd30027af651cb05f0d0eef2" aria-label="L+R+X on the framed clock switching to always, where the clock turns white, and back to online, where it is grey" autoplay muted loop playsinline controls></video> [Open the clip](media/oc-indicator.mp4)
 
-Captured in Eden with 0.8.1 and the test-only Horizon-OC stand-in
-([hoc-standin](../tools/hoc-standin/README.md)); offline, so the clock is grey.
-That build used ZR+L3. Since 0.9.0 the clock stays white in `always`, and
-L+R+X on the framed clock switches the mode. The GIF has not been re-recorded.
+Captured in Eden with the 0.10.8 release and the test-only Horizon-OC stand-in
+([hoc-standin](../tools/hoc-standin/README.md)); offline, so in `online` the clock
+is grey. L+R+X on the framed clock switches the mode; in `always` it is white.
 
 ![Stealth eye and Streamer TV states, redrawn from the source geometry](privacy-indicators.svg)
 

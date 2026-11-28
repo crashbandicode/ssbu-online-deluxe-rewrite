@@ -27,7 +27,7 @@ The window has a few pages, and one chord steps through them.
    0.10.5 (not released yet) only with `debug_view=on` in `config.ini`; it is
    off by default.
 
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/1ca3eb336855e7e745e487078532c64d602a9567" aria-label="Cycling the window pages with L+R+Down" autoplay muted loop playsinline controls></video> [Open the clip](media/overlay-cycle.mp4)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/c918493de1911c233d0a1837780bf344a518d11b" aria-label="Cycling the window pages with L+R+Down" autoplay muted loop playsinline controls></video> [Open the clip](media/overlay-cycle.mp4)
 
 FX Control and Stages are pages of the companion plugin, not Deluxe; without a
 plugin the cycle is Settings → Performance → Window Options → hidden.
@@ -43,12 +43,12 @@ navigation cannot change a setting.
    returns to You (since 0.10.5 Up and Down move nothing while ZR, ZL, L or R
    is held).
 
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/8b6512ecc1b040b3e505d59776f274cf0a640b40" aria-label="Editing NetLatency with the ZR guard" autoplay muted loop playsinline controls></video> [Open the clip](media/settings-edit.mp4)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/cf51fc31f25f7d325bcdd763a5b8d617f6fa8f42" aria-label="Editing NetLatency with the ZR guard" autoplay muted loop playsinline controls></video> [Open the clip](media/settings-edit.mp4)
 
-Inputs also reach the game: in this Training clip ZR shields and Up/Down taunt
-behind the window. The grey clock after the privacy icons and `ZR+L3 OC` in the
-hint line are there because the Horizon-OC stand-in is loaded (see below); the
-clip is from 0.8.1, and the 0.9.0 hint line no longer names ZR+L3.
+Inputs also reach the game: in Training ZR shields and Up/Down taunt. The clip
+shows the upper right of the screen at its own pixels, so Player 1 is out of
+frame. The grey clock after the privacy icons is there because the Horizon-OC
+stand-in is loaded (see below); the clip is from the 0.10.8 release.
 
 ## Stealth, Streamer and OC
 
@@ -61,11 +61,10 @@ of them:
 3. Press **L+R+X** to toggle the framed mode. The eye closes for Stealth and
    the TV screen turns green for Streamer. Press it again to turn it off.
 
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/781cc85fbb979ef87bfd59a28e33255e6591bc6f" aria-label="0.8.1: ZR+X and ZR+Y toggling the You-row privacy icons" autoplay muted loop playsinline controls></video> [Open the clip](media/privacy-shortcuts.mp4)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/d162d2d44b6a12910d9a55c3b639f47f75ebbf24" aria-label="L+R+X toggling the framed You-row icon: Stealth off, Streamer on and off, Stealth on" autoplay muted loop playsinline controls></video> [Open the clip](media/privacy-shortcuts.mp4)
 
-This offline clip is from 0.8.1, which used ZR+X / ZR+Y (retired in 0.9.0); it
-has not been re-recorded. It shows the saved icon states only. It does not test
-network suppression or reconnect behavior.
+This offline Training clip is from the 0.10.8 release. It shows the saved icon
+states only. It does not test network suppression or reconnect behavior.
 
 ## Horizon-OC only when online
 
@@ -78,10 +77,9 @@ third player mode.
 - In `always` it is white with a hub (since 0.9.0; 0.8.1 drew no clock in
   `always`).
 
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/bcfc21efe244d46c95e7876d512fdb36c08d845e" aria-label="0.8.1: switching the Horizon-OC mode with ZR+L3" autoplay muted loop playsinline controls></video> [Open the clip](media/oc-indicator.mp4)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/53c7961fce22484fcd30027af651cb05f0d0eef2" aria-label="Switching the Horizon-OC mode with L+R+X on the framed clock" autoplay muted loop playsinline controls></video> [Open the clip](media/oc-indicator.mp4)
 
-The clip is from 0.8.1, which switched the mode with ZR+L3 and showed no clock
-in `always`.
+The clip is from the 0.10.8 release, offline in Training.
 
 The Performance page's **Clock** row ends with the same state, wrapped to a
 second line:
@@ -103,7 +101,7 @@ A plugin NRO can add its own page, edited with the same ZR guard.
 3. Hold **ZR** and tap **Right** for each step: On → Off → Reduced → On. The All row
    reads `Unavailable` while fighter settings differ.
 
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/9667e8a682afba8bed145f5560d602603e048f4f" aria-label="Editing a companion fighter setting" autoplay muted loop playsinline controls></video> [Open the clip](media/fx-control-edit.mp4)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/f4c35348b2c251117c00f4cefe6ced4be20be067" aria-label="Editing a companion fighter setting" autoplay muted loop playsinline controls></video> [Open the clip](media/fx-control-edit.mp4)
 
 This shows the menu edits, not their gameplay effects. See [Plugins](PLUGINS.md).
 
