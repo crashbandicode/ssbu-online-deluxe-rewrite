@@ -141,7 +141,7 @@ left of the screen at its own pixels. The strip leaves `Game 100%` within the
 first second, shows `(delay too low)` from about 3.5 s, reads 92% at its
 lowest, and is back at `Game 100%` without the hint in the last second. The
 three stills below are from the 2026-11-16 diagnostic-build run
-([provenance](MEDIA_PROVENANCE.md#game-speed-dip-and-recovery-same-0108-candidate)).
+([provenance](MEDIA_PROVENANCE.md#game-speed-observer)).
 
 | Normal | Dip | Recovered |
 | --- | --- | --- |

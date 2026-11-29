@@ -61,6 +61,8 @@ operator's evidence directory
 `source/`, `trim_encode.py`, `review-final/`). The initial full-source encode
 and its review are retained separately; the final trim is authoritative.
 
+<a id="game-speed-observer"></a>
+
 ## Game-speed dip and recovery (same 0.10.8 candidate)
 
 **Eden LAN Online Quickplay.** These additive assets (the clip is kept as
