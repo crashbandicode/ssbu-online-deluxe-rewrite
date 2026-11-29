@@ -134,8 +134,9 @@ Online Quickplay battle; no UI is redrawn or composited. The clips of the
   to second 9; 94 % and 95 % at seconds 10 and 11; `(delay too low)` from
   second 12 to 22, with readings from 92 % to 97 % and 100 % at seconds 15
   and 17; `Game 100%` with the hint at second 22 and without it from second
-  23. The release build logs no speed value, so these readings are from the
-  picture only.
+  23. Between the sampled frames the field also reads 91 %, as
+  `game-speed.mp4` shows about 9.7 s in. The release build logs no speed
+  value, so these readings are from the picture only.
 - **Capture:** the whole display at 60 frames/s. The film is 33.000 s long
   for a 33 s take (1,980 frames). Its seconds hold 55 to 60 distinct frames;
   the 55 is the first second, which neither clip uses. Eden's own game FPS on
