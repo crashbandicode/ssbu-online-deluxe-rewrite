@@ -294,7 +294,7 @@ These are kept unchanged and are not part of the 0.7.0 UI session.
   comparison scope in [Emulator method](EMULATOR_METHOD.md). The four current
   `toggles-*.mp4` clips were re-shot on the 0.10.8 release on 2026-11-29; their
   runs, quota, numbers and hashes are in
-  [Emulator method](EMULATOR_METHOD.md#re-shot-clips-0108-2026-11-29).
+  [Emulator method](EMULATOR_METHOD.md#re-shot-clips-2026-11-29).
 - **Diagrams:** the ten SVGs are conceptual illustrations, used in the
   [README](../README.md), [Controls](CONTROLS.md), [Rendering](RENDERING.md)
   and [LessLag and LLUltra](LESSLAG_LLULTRA.md).

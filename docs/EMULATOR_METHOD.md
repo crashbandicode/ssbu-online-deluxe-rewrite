@@ -126,7 +126,7 @@ These clips are kept as `docs/media/toggles-*-v053.mp4`
 [Training, on](media/toggles-effects-on-v053.mp4)); the run notes and the exact
 quota are in the evidence root beside the captures. The current
 `toggles-*.mp4` clips are the
-[2026-11-29 re-shoot](#re-shot-clips-0108-2026-11-29) on 0.10.8, at a quota of 160 %.
+[2026-11-29 re-shoot](#re-shot-clips-2026-11-29) on 0.10.8, at a quota of 160 %.
 
 ## Result of the 2026-10-16 clips (calibrated, 175 %)
 
@@ -149,7 +149,7 @@ Caveat for every emulator run: the **Clock** row and the `# clock=` header
 read the host CPU (about 4.2 GHz here, reported as `oc`); they mean
 something only on the console.
 
-## Re-shot clips (0.10.8, 2026-11-29)
+## Re-shot clips (2026-11-29)
 
 The four `toggles-*.mp4` clips in the README were filmed again with the
 published 0.10.8 release on 2026-11-29 (times in UTC). They replace the
