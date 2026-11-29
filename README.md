@@ -87,13 +87,14 @@ In ordinary matches the window becomes a two-row strip at the top left.
 
 ![Online 0.10.8 match strip with You, Net, Profile, ping, buffer and Game 100%](docs/media/match-strip-closeup.png)
 
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/165ffff3866d3792b5613a22f06c80cdeab74e49" aria-label="Real online game speed near 100%, a 92% peer throttle with the delay-too-low hint, then recovery" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/game-speed.mp4)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/ff8c0e8a5e88b6524f97072b8476d5bc9521350d" aria-label="Real online game speed near 100%, a 92% peer throttle with the delay-too-low hint, then recovery" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/game-speed.mp4)
 
-*2026-11-16 UTC, 0.10.8-a4411607be20-1794789531 diagnostic observer;
-Eden LAN Online Quickplay. Three cuts from one pair: normal →
-peer speed limit lowered to 92% → restored to 100%. Setup intervals are omitted;
-7.46 s at the actual variable capture cadence (about 3.6 frames/s).*
-[Media provenance](docs/MEDIA_PROVENANCE.md).
+*2026-11-29 UTC, 0.10.8 release (build 0.10.8-e7720fd64c92-1794800172);
+Eden LAN Online Quickplay. One continuous 15 s film at 60 frames/s, the upper
+left of the screen at its own pixels: normal → peer speed limit lowered to
+92% → restored to 100%. The release build logs no speed value; the
+percentages are what the strip shows.*
+[Media provenance](docs/MEDIA_PROVENANCE.md#re-shot-online-clips-2026-11-29).
 
 On character select, the fork's status line keeps your profile and input
 buffer, plus the opponent's settings and coloured ping while their station is

@@ -102,7 +102,7 @@ PIDs absent. A timed-out shutdown required forced SIGKILL; it is not described
 as graceful. Prior setup failures/host-contended windows stay excluded from
 calibration; no threshold absorbed them.
 
-The new <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/165ffff3866d3792b5613a22f06c80cdeab74e49" aria-label="game-speed GIF" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed.mp4), normal/dip/recovered stills and
+The new <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/165ffff3866d3792b5613a22f06c80cdeab74e49" aria-label="game-speed GIF" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed-0108-observer.mp4), normal/dip/recovered stills and
 refreshed match-strip trio use real retained frames from that same pair.
 Captures requested 10 fps but actually took 8.2–8.4 s per 30 frames.
 The new cut respects source timestamps and omits setup intervals, rather than

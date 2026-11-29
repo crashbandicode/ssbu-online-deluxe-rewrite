@@ -1,10 +1,11 @@
 # Screenshots
 
-A short visual tour of the Deluxe window. The online match-strip and game-speed examples were
-captured on **2026-11-16 UTC**, using build
-`0.10.8-a4411607be20-1794789531` in a real paired LAN Online Quickplay match:
-**Eden**. The animation retains the measured capture
-timing; it is not an FPS benchmark.
+A short visual tour of the Deluxe window. The two online clips (match strip and game speed)
+were filmed on **2026-11-29 UTC** with the 0.10.8 release
+(`0.10.8-e7720fd64c92-1794800172`) in a real paired LAN Online Quickplay match in
+**Eden**, at 60 frames/s. The online stills were captured on 2026-11-16 UTC with the
+diagnostic build `0.10.8-a4411607be20-1794789531` in an earlier match of the same kind.
+None of this is an FPS benchmark.
 
 Six offline clips show Deluxe 0.10.8. The Training clip is the whole screen reduced to
 1280×720; the other five are 1280×720 crops. Overlay cycle and FX Control
@@ -130,13 +131,17 @@ below retain their original labels and do not demonstrate online Game speed.
 
 ## Live online Game speed
 
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/165ffff3866d3792b5613a22f06c80cdeab74e49" aria-label="Live online Game speed: normal, delay dip, recovered" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed.mp4)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/ff8c0e8a5e88b6524f97072b8476d5bc9521350d" aria-label="Live online Game speed: normal, delay dip, recovered" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed.mp4)
 
-2026-11-16 UTC · build `0.10.8-a4411607be20-1794789531` ·
+2026-11-29 UTC · 0.10.8 release, build `0.10.8-e7720fd64c92-1794800172` ·
 Eden LAN Online Quickplay. The real paired match shows normal speed,
 a dip while the other peer is limited to 92%, and recovery after restoring
-100%. These are three chronological cuts, 7.46 seconds in total; the setting
-actions and intervening waits are omitted. Capture timing is preserved.
+100%, in one continuous 15-second film at 60 frames/s. The clip is the upper
+left of the screen at its own pixels. The strip leaves `Game 100%` within the
+first second, shows `(delay too low)` from about 3.5 s, reads 92% at its
+lowest, and is back at `Game 100%` without the hint in the last second. The
+three stills below are from the 2026-11-16 diagnostic-build run
+([provenance](MEDIA_PROVENANCE.md#game-speed-dip-and-recovery-same-0108-candidate)).
 
 | Normal | Dip | Recovered |
 | --- | --- | --- |
@@ -171,7 +176,7 @@ actions and intervening waits are omitted. Capture timing is preserved.
 
 | | |
 | --- | --- |
-| ![Online match with the Settings strip](media/match-settings-strip.png) <br> Real paired Quickplay: two Sephiroths, Opp summary and `Game 100%`. | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/c786cddfc3c15939d96808a2ecd09c5daae8aed2" aria-label="Online match with the Settings strip, animated" autoplay muted loop playsinline controls></video> [Open the clip](media/match-strip.mp4) <br> 3.50 seconds at the measured capture cadence, 1280 pixels wide. 2026-11-16 UTC, build `0.10.8-a4411607be20-1794789531`; Eden LAN Online Quickplay. |
+| ![Online match with the Settings strip](media/match-settings-strip.png) <br> Real paired Quickplay: two Sephiroths, Opp summary and `Game 100%`. | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/4f50eff78914f45301097cf5a5fa34b1d1dc18f8" aria-label="Online match with the Settings strip, animated" autoplay muted loop playsinline controls></video> [Open the clip](media/match-strip.mp4) <br> 6 seconds at 60 frames/s, the whole screen reduced to 1280 pixels wide. 2026-11-29 UTC, 0.10.8 release (build `0.10.8-e7720fd64c92-1794800172`); Eden LAN Online Quickplay, two Sephiroths. The controller at the bottom centre is the Smash Gamepad Overlay plugin, not Deluxe. |
 | ![Match with the Performance strip](media/match-performance.png) <br> Performance uses the compact strip too. | ![Debug table over the pause menu](media/match-debug.png) <br> Debug stays a vertical table; L+R+Plus also opens the game's pause menu. |
 | ![No Contest after quitting](media/results-quit.png) <br> Results after Quit and Yes: No Contest, not a completed match. | |
 

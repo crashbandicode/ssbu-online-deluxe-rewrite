@@ -5,7 +5,8 @@ builds, source intervals and transforms.
 
 ## Online match strip (0.10.8 candidate, 2026-11-16 UTC)
 
-**Eden LAN Online Quickplay.** The current `match-strip.mp4`,
+**Eden LAN Online Quickplay.** `match-strip-0108-observer.mp4` (published as
+`match-strip.mp4` until the [2026-11-29 re-shoot](#re-shot-online-clips-2026-11-29)),
 `match-settings-strip.png` and `match-strip-closeup.png` come from one real
 cross-PC LAN Online Quickplay match, Smash 13.0.5, with two Sephiroths.
 They replace only the canonical match-strip trio. The old
@@ -49,7 +50,7 @@ offline trio remains byte-identical under `*-v070-offline` filenames.
 
 | File | Size | Length | SHA-256 |
 | --- | --- | --- | --- |
-| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/c786cddfc3c15939d96808a2ecd09c5daae8aed2" aria-label="match-strip.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/match-strip.mp4) | 1280×720 | 3.50 s | `6eda06b6d1acdf14832e0236baf341f3ee69c34dc9d5990c8a61fc38feb06c48` |
+| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/c786cddfc3c15939d96808a2ecd09c5daae8aed2" aria-label="match-strip-0108-observer.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/match-strip-0108-observer.mp4) | 1280×720 | 3.50 s | `6eda06b6d1acdf14832e0236baf341f3ee69c34dc9d5990c8a61fc38feb06c48` |
 | [match-settings-strip.png](media/match-settings-strip.png) | 1280×720 | still | `0315ca5b992c745069870e6019843cc12ad1b9445d321cfbf77dcbe41648ab5c` |
 | [match-strip-closeup.png](media/match-strip-closeup.png) | 451×27 | still | `21dbae648123017e3e6deea2d51d821a3e61519e11a932d322d52853d3009bdc` |
 
@@ -62,7 +63,8 @@ and its review are retained separately; the final trim is authoritative.
 
 ## Game-speed dip and recovery (same 0.10.8 candidate)
 
-**Eden LAN Online Quickplay.** These additive assets use the same
+**Eden LAN Online Quickplay.** These additive assets (the clip is kept as
+`game-speed-0108-observer.mp4` since the [2026-11-29 re-shoot](#re-shot-online-clips-2026-11-29)) use the same
 2026-11-16 UTC paired run, XPS A DIAG build
 `0.10.8-a4411607be20-1794789531` and Yoga B production peer identified
 above. B was limited to 92%, then restored to 100%. The root reviewer
@@ -89,10 +91,69 @@ and 100%; the dip still reads 91% (delay too low).
 
 | File | Length | SHA-256 |
 | --- | --- | --- |
-| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/165ffff3866d3792b5613a22f06c80cdeab74e49" aria-label="game-speed.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed.mp4) | 7.46 s | `be916ad8232ad1cb34cc40bb5974e89085fcdd99acfbbd46f4bc615805a48bf1` |
+| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/165ffff3866d3792b5613a22f06c80cdeab74e49" aria-label="game-speed-0108-observer.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed-0108-observer.mp4) | 7.46 s | `be916ad8232ad1cb34cc40bb5974e89085fcdd99acfbbd46f4bc615805a48bf1` |
 | [game-speed-normal.png](media/game-speed-normal.png) | still | `0315ca5b992c745069870e6019843cc12ad1b9445d321cfbf77dcbe41648ab5c` |
 | [game-speed-dip.png](media/game-speed-dip.png) | still | `d2a6df8f87a8b7d233ddb8f5488b1a18cb64c736c6dde67fb71692cb6b232c18` |
 | [game-speed-recovered.png](media/game-speed-recovered.png) | still | `f0e932d45152b6398ade82a3ff8fb3efd5726033cd209147f20f38025874067e` |
+
+## Re-shot online clips (2026-11-29)
+
+`match-strip.mp4` and `game-speed.mp4` were filmed again with the published
+0.10.8 release. Both are cut from one continuous 33-second film of a live LAN
+Online Quickplay battle; no UI is redrawn or composited. The clips of the
+2026-11-16 diagnostic-build run described above are kept byte for byte as
+`match-strip-0108-observer.mp4` and `game-speed-0108-observer.mp4`.
+
+- **Build:** release NRO, build `0.10.8-e7720fd64c92-1794800172`, SHA-256
+  `30cb25ddea78b2f14ec4da0c4a0306fb314eed7a4cafc3a29d17beca72770c33`, on both
+  consoles. The run pinned that file and the copy in its input folder hashes
+  to it. The profile's own plugin folder was removed with the run, so the
+  loaded file was not hashed again afterwards.
+- **Settings:** the shipped defaults with `platform=emulator` and
+  `stealth=false` on both consoles (`config.ini` SHA-256
+  `e2145a415625ed83a7660af1430fa73adfca57efbe0ab3f43a63960ac879fe36`).
+- **Emulator:** Eden release `4c932bff04`, AppImage SHA-256
+  `8693341198859f6ebd3abb860100139359c2283e5e27f57e944936b0a935e643`, muted,
+  fullscreen at 1x on a private 1920×1080 display. Two Eden instances on one
+  Ubuntu PC, joined through Eden's LAN play. Emulator observations, not a
+  Switch benchmark.
+- **Run:** `x3-xg-a-yoga-1` (the filmed console) and `x3-xg-b-yoga-1` (the
+  peer), Smash 13.0.5. The film was taken from about 03:15:46 to 03:16:19 UTC.
+  Two Sephiroths, on the same stage as the 2026-11-16 clips.
+- **Other plugins loaded:** on the filmed console the operator's full card
+  set of that day: TrainingRooms 0.2.0-rc.16, ARCropolis v4.1.1-patched.4 with
+  the card's seven mod folders switched on, Smash Gamepad Overlay 0.5.0, a
+  test bridge and 16 other plugins. The peer loads 17 plugins.
+- **What was done:** Deluxe's strip is open from the start. The peer's Eden
+  speed limit is 100 %, 92 % from film second 7.4 and 100 % again from 20.8,
+  read back from the emulator each time. Both fighters get walk, jab and
+  shield inputs throughout.
+- **What the strip shows,** read in one frame per film second: `Game 100%` up
+  to second 9; 94 % and 95 % at seconds 10 and 11; `(delay too low)` from
+  second 12 to 22, with readings from 92 % to 97 % and 100 % at seconds 15
+  and 17; `Game 100%` with the hint at second 22 and without it from second
+  23. The release build logs no speed value, so these readings are from the
+  picture only.
+- **Capture:** the whole display at 60 frames/s. The film is 33.000 s long
+  for a 33 s take (1,980 frames). Its seconds hold 55 to 60 distinct frames;
+  the 55 is the first second, which neither clip uses. Eden's own game FPS on
+  the filmed console read 59.97 to 60.10 right before and right after the
+  take, not during it.
+- **Not Deluxe, in frame:** the controller at the bottom centre of
+  `match-strip.mp4` is drawn by the Smash Gamepad Overlay plugin.
+  `game-speed.mp4` shows the upper left of the screen, where it is not in
+  frame. None of the card's stage or fighter mods is in frame.
+- **Encoding:** H.264, yuv420p, 60 frames/s, CRF 23, no audio, fast start.
+  The film is full range; the clips are converted to limited range.
+
+| File | Length | Film seconds | Frame | Distinct frames per film second | SHA-256 |
+| --- | --- | --- | --- | --- | --- |
+| `match-strip.mp4` | 6.00 s | 1.0–7.0 | whole screen, reduced to 1280×720 (Lanczos) | 59 60 60 60 60 60 | `fb05e0389da4c4ea98eaa9f70dcf153668b90dd152f2854de78b3f0e9aa3ace4` |
+| `game-speed.mp4` | 15.00 s | 9.0–24.0 | upper left 1280×720 at the film's own pixels | 60 in seconds 9 to 14, then 59, 57, and 60 in seconds 17 to 23 | `b635e5575a903c0666d40582d59c966ab71cf7bfe0a21582f06402f976a1e020` |
+
+The raw film, its receipts and the review frames are kept outside the
+repository in the operator's evidence folder `phase23/refilm/`
+(`shared/film-x3/takes/film-x2/` and `film-x2/review-online/`).
 
 <a id="capture-identity"></a>
 

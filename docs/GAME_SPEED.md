@@ -102,11 +102,14 @@ observed new-match reset; an explicit rematch-yes route was not run.
 SD stall: covered by the identical normal-time stall mechanism; not separately run (primary, 03:1xZ, proportional testing)
 
 See [VALIDATION.md](VALIDATION.md) and [media provenance](MEDIA_PROVENANCE.md).
-The new GIF uses three retained cuts at their actual capture cadence, showing
-normal speed, the 92% peer throttle's delay hint, and recovery. Setup intervals
-between cuts are omitted. Footage comes from Eden LAN Online Quickplay.
+The clip below is one continuous 15-second film of the 0.10.8 release at
+60 frames/s (2026-11-29 UTC, Eden LAN Online Quickplay): normal speed, the 92%
+peer throttle with its delay hint, and recovery. The release build logs no
+speed value, so the film shows the feature and measures nothing. The measured
+cuts of the 2026-11-16 observer run are kept as
+[game-speed-0108-observer.mp4](media/game-speed-0108-observer.mp4).
 
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/165ffff3866d3792b5613a22f06c80cdeab74e49" aria-label="Online game speed near 100%, then a throttle dip with delay hint, then recovery" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed.mp4)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/ff8c0e8a5e88b6524f97072b8476d5bc9521350d" aria-label="Online game speed near 100%, then a throttle dip with delay hint, then recovery" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed.mp4)
 
 ## Diagnostic trace
 
