@@ -334,9 +334,9 @@ time stall that present-at-flush targets and are not Switch input-to-photon
 measurements.
 
 Each included trial's native images are annotated in
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/ba71b7ab36c30320d8ace69488f999ad322fb14c" aria-label="latency-vanilla.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-vanilla.mp4),
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/aae9c2b4bd252c84c7ea45e123fcad23a937a6ca" aria-label="latency-lesslag.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-lesslag.mp4) and
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/211b76ffe9088e4f2c02ca8c62515ecada5d41e5" aria-label="latency-llultra.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-llultra.mp4) (normal-phase trial 1 of each;
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/ba71b7ab36c30320d8ace69488f999ad322fb14c" aria-label="latency-vanilla-v052.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-vanilla-v052.mp4),
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/aae9c2b4bd252c84c7ea45e123fcad23a937a6ca" aria-label="latency-lesslag-v052.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-lesslag-v052.mp4) and
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/211b76ffe9088e4f2c02ca8c62515ecada5d41e5" aria-label="latency-llultra-v052.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-llultra-v052.mp4) (normal-phase trial 1 of each;
 the counter starts at the first image after the injection and reaches `R` on the
 first crouch image). <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/65447ae76114740622756a97983f5c7d94db97ee" aria-label="latency-llultra-later.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-llultra-later.mp4)
 is the LLUltra delayed-phase trial 2 (`R` = 3, `M` = 2, `D` = 1, API-covered):
@@ -349,6 +349,123 @@ also holds the helper scripts. Deviations from the 0.5.0 run: a private copy of
 its profile was used instead of the original, and the 6 GiB cgroup cap (8 GiB
 before) reached its limit repeatedly (`memory.events max`) without an OOM kill
 or a visible frame-rate drop.
+
+<a id="films-0108"></a>
+
+## Screen films on the 0.10.8 release, 2026-11-29
+
+This pass did not repeat the image-sequence method above; the helper that took
+the consecutive native images was not available. Each trial is a five-second
+film of the emulator's whole screen at 60 frames/s, with the `INPUT_RECEIPT`
+marker in every frame. The marker was decoded in every film frame afterwards.
+
+**What these films measure:** `D` exactly, the presents from the first image
+whose marker shows the stick down to the first image that shows the crouch,
+counted by the marker's present serial. **`R` and `M` were not measured.** Both
+start at the moment the input is sent, which a screen film cannot show; the
+tables above stay the reference for `R` and `M`.
+
+NRO SHA-256 (release v0.10.8, build `0.10.8-e7720fd64c92-1794800172`):
+
+```text
+30cb25ddea78b2f14ec4da0c4a0306fb314eed7a4cafc3a29d17beca72770c33
+```
+
+- **Emulator:** Eden release `4c932bff04`, AppImage SHA-256
+  `8693341198859f6ebd3abb860100139359c2283e5e27f57e944936b0a935e643`, one
+  instance on an Ubuntu PC, muted, fullscreen on a private 1920×1080 display,
+  GDB stub on. Eden's own game FPS read 59 to 61 at two moments in each film.
+- **Scene:** Smash 13.0.5, Training, Sephiroth against a CPU Kazuya on the
+  Training stage.
+- **Other plugins:** the operator's full card set of that day, 22 plugin files
+  in all, among them TrainingRooms 0.2.0-rc.16, ARCropolis with the card's
+  seven mod folders switched on and Smash Gamepad Overlay 0.5.0. None of those
+  mods changes the Training stage or either fighter. The controller at the
+  bottom centre of the screen is the gamepad overlay, not Deluxe.
+- **Settings:** `platform=emulator`, `auto_profile=false`, `input_buffer=auto`.
+  Each profile was chosen in Deluxe's menu in the running game; plain Vanilla
+  is Vanilla with Vanilla+ switched off there (`vanilla_plus=false`).
+- **Input:** a synthetic stick-down sent through the test bridge one second
+  after the film starts (the cue), held for 60 frames. No physical
+  controller.
+- **Design:** one uninterrupted session, ten cells of three trials. The first
+  pass ran Vanilla+, plain Vanilla, LessLag, LLUltra, LLDoubles; the second ran
+  them in reverse. Both passes send the input the same way; the second is not
+  a delayed-input pass.
+- **Committed profile:** `renderer-status.txt` was copied before and after
+  every cell. `selected_profile`, the committed policy and
+  `engine_status=Active` agree in both copies of every cell. `early_presents`
+  rises by one per present in both Vanilla+ cells and by 0 in both plain
+  Vanilla cells.
+- **The films:** all 30 are 300 frames for a five-second take. 29 hold 57 to
+  60 distinct frames in every second; one (second pass, plain Vanilla,
+  trial 2) holds 52 and 54 in two seconds and is refused. The marker decoded
+  in all 9,000 frames. The first frame with the Down bit is film frame 65 to
+  68 in all 30 trials; the cue is at frame 60.
+
+A trial is refused when its film is under 55 distinct frames in a second, or
+when a serial step other than 1 falls between one frame before the cue and one
+frame after the first crouch frame. The rule was fixed before the results were
+tabulated. The first crouch frame is an automatic index (the fighter's head
+drops), checked by eye on every trial; both agree in all 30.
+
+| Profile | `D`, first pass | `D`, second pass | Refused |
+| --- | --- | --- | --- |
+| Vanilla+ | 2, 2, 2 | 2, 2 | 1 |
+| plain Vanilla | 3, 3 | 2, 2 | 2 |
+| LessLag | 0, 0, 1 | 0, 0, 0 | 0 |
+| LLUltra | 0, 0, 0 | 0, 0, 0 | 0 |
+| LLDoubles | 1, 1, 0 | 0, 0, 0 | 0 |
+
+The three refused trials each lack one present at the frame where the marker
+turns to Down; all three read 2. Four more trials (LLUltra and LLDoubles,
+trial 2 of each pass) have an odd serial step elsewhere in the film, outside
+that window; they are included, and their values equal the other trials of
+their cells. For comparison, the 0.5.2 table above has `D` = 3 and 2 for
+Vanilla (normal and delayed phase), 1 and 0 for LessLag, 0 and 0 to 1 for
+LLUltra, and 1 and 0 to 1 for LLDoubles.
+
+**An indication only:** film frames from the cue to the first crouch frame.
+The cue is timed against the start of the film, not against a frame, so every
+value includes a constant offset that was not measured. The offset looks
+steady (the Down frame is at 65 to 68 in all 30 trials). Refused trials are in
+brackets.
+
+| Profile | Cue to crouch, six trials | Fewer than plain Vanilla |
+| --- | --- | --- |
+| Vanilla+ | 9, 10, 10, (9), 10, 10 | 0 to 1 |
+| plain Vanilla | 10, (9), 10, 10, (9), 10 | — |
+| LessLag | 7, 7, 7, 7, 7, 7 | 3 |
+| LLUltra | 6, 6, 6, 6, 5, 6 | 4 to 5 |
+| LLDoubles | 8, 8, 8, 8, 8, 8 | 2 |
+
+The differences against plain Vanilla (3 for LessLag, 4 to 5 for LLUltra, 2 for
+LLDoubles) agree with the 0.5.2 savings in `R` (3, 4 and 2 in the normal
+phase). Vanilla+ and plain Vanilla differ by at most one frame in either
+count; these films do not resolve a difference between them. No LLUltra trial
+of this pass answered one image later, as the 0.5.2 delayed-phase trial in
+`latency-llultra-later.mp4` did.
+
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/a0dd819fc3efd0337d3251db81137a5e1a2f3363" aria-label="latency-vanilla.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-vanilla.mp4),
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/35db4f00b32390e276ee7962c2f9d5c3e2885776" aria-label="latency-lesslag.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-lesslag.mp4) and
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/2f8c5f45ad1eb5a554015ca548ec0ca2c9c72f35" aria-label="latency-llultra.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-llultra.mp4) show film
+frames 58 to 75 of one trial each, every frame held for half a second, the
+whole screen reduced to 1280×720. The three lines at the top left are drawn
+onto the clip afterwards from the count; they are not game UI.
+
+| Clip | Trial | First Down frame | First crouch frame | `D` | Cue to crouch | SHA-256 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `latency-vanilla.mp4` | plain Vanilla, first pass, trial 1 | 67 | 70 | 3 | 10 | `b22daea870b1d58fac651c4817bfb295f8ede23bd0c5cf2f7c66faf69e83281f` |
+| `latency-lesslag.mp4` | LessLag, first pass, trial 1 | 67 | 67 | 0 | 7 | `214735287943eba6cb45b629b3a0c52500092f96a6386fae811c4bc1f41618a0` |
+| `latency-llultra.mp4` | LLUltra, first pass, trial 1 | 66 | 66 | 0 | 6 | `ba96ef87da2c1fd0caf544b11be6a8bb461425813aa44b4bdf2a1ccfec4390bb` |
+
+These are emulator frames from synthetic input on one host. They are not
+Switch input-to-photon measurements, and at 60 frames/s one frame is nominally
+16.7 ms. The films, the per-frame marker values, the pose sheets and the
+scripts are retained outside Git in the operator's evidence folder
+`phase23/refilm/film-x2/latency/`. The 0.5.2 clips are kept byte for byte as
+`latency-vanilla-v052.mp4`, `latency-lesslag-v052.mp4` and
+`latency-llultra-v052.mp4`.
 
 ## Confirming on Switch
 
