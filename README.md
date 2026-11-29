@@ -170,12 +170,12 @@ LessLag, Performance view open). The clips show the 0.10.8 release, filmed on
 | Scene | Both off (upstream behaviour) | Both on |
 | --- | --- | --- |
 | Character select, hand sweep | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/792a07e07b1c7be24834c0defcaa679e63b4f43b" aria-label="Character select, switches off" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/toggles-css-off.mp4) | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/c0cbb96ee8390c1649d7336c6332f442950f6011" aria-label="Character select, switches on" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/toggles-css-on.mp4) |
-| Training, LessLag, Pyra Blazing End | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/a0f0357a75ff0251ae7da06e7e9bcb39fe6bbc30" aria-label="Training, switches off" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/toggles-effects-off.mp4) | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/83f5036f6331bdc9f2a64012dab9fba48ad85ee3" aria-label="Training, switches on" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/toggles-effects-on.mp4) |
+| Training, LessLag, Pyra Blazing End | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/1c10ad9c9957a5f8da5a98fe74f32119768eb683" aria-label="Training, switches off" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/toggles-effects-off.mp4) | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/83f5036f6331bdc9f2a64012dab9fba48ad85ee3" aria-label="Training, switches on" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/toggles-effects-on.mp4) |
 
 The console went from 49.9 to 59.85 fps on the hand sweep with the 0.4.0 fix.
 Emulator clips show the mechanism, not console numbers. In these clips the hand
 sweep runs at 45 to 51 frames a second with the switches off and at 60 with
-them on; Blazing End differs by a few frames at most (56 to 60 against 59 to
+them on; Blazing End differs by a few frames at most (56 to 59 against 59 to
 60). The controller at the bottom of the Training clips is the Smash Gamepad
 Overlay plugin, not Deluxe. The quota, both clip procedures and the measured
 values are in [Mimicking the Switch in Eden](docs/EMULATOR_METHOD.md) and the
