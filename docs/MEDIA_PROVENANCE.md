@@ -289,8 +289,12 @@ These are kept unchanged and are not part of the 0.7.0 UI session.
 - **Latency clips:** the four Sephiroth `latency-*.mp4` clips belong to the
   0.5.2 synthetic-input experiment in
   [Latency methodology](LATENCY_METHODOLOGY.md).
-- **Feature-toggle comparisons:** the six `toggles-*` images and GIFs keep their
-  original comparison scope in [Emulator method](EMULATOR_METHOD.md).
+- **Feature-toggle comparisons:** the two `toggles-css-perf-*.png` images and
+  the four 0.5.3 clips, now named `toggles-*-v053.mp4`, keep their original
+  comparison scope in [Emulator method](EMULATOR_METHOD.md). The four current
+  `toggles-*.mp4` clips were re-shot on the 0.10.8 release on 2026-11-29; their
+  runs, quota, numbers and hashes are in
+  [Emulator method](EMULATOR_METHOD.md#re-shot-clips-0108-2026-11-29).
 - **Diagrams:** the ten SVGs are conceptual illustrations, used in the
   [README](../README.md), [Controls](CONTROLS.md), [Rendering](RENDERING.md)
   and [LessLag and LLUltra](LESSLAG_LLULTRA.md).

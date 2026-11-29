@@ -5834,7 +5834,8 @@ Training with Blazing End vs Terry 52 → 59 fps, Backoff `Off (ini)` →
 found the recorder's 640 px GIFs too compressed to read, so the four scenes
 were recorded once more at 1280 px (same quota, same build, Pyra vs Terry;
 73 frames each, none dropped; `hd-toggles-*.gif` in the kit) and the
-published `docs/media/toggles-*.mp4` are composed from those by
+published `docs/media/toggles-*.mp4` (kept since 2026-11-29 as
+`toggles-*-v053.mp4`) are composed from those by
 `compose_gifs.py`: Lanczos downscale to 640 px, the Performance panel pasted
 at 2× from the full-resolution frame, one palette per clip. Evidence
 root: `toggle-gifs-1016/` (NOTES.md, CALIBRATION.md, q-renderer-*.txt,
