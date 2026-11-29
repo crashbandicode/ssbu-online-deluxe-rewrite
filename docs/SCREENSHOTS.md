@@ -138,8 +138,8 @@ Eden LAN Online Quickplay. The real paired match shows normal speed,
 a dip while the other peer is limited to 92%, and recovery after restoring
 100%, in one continuous 15-second film at 60 frames/s. The clip is the upper
 left of the screen at its own pixels. The strip leaves `Game 100%` within the
-first second, shows `(delay too low)` from about 3.5 s, reads 92% at its
-lowest, and is back at `Game 100%` without the hint in the last second. The
+first second. During the dip it shows `(delay too low)` and readings including
+92% and 91%. In the last second it shows `Game 100%` without the hint. The
 three stills below are from the 2026-11-16 diagnostic-build run
 ([provenance](MEDIA_PROVENANCE.md#game-speed-observer)).
 
