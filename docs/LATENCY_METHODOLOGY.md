@@ -420,15 +420,14 @@ drops), checked by eye on every trial; both agree in all 30.
 The three refused trials each lack one present at the frame where the marker
 turns to Down; all three read 2. Four more trials (LLUltra and LLDoubles,
 trial 2 of each pass) have an odd serial step elsewhere in the film, outside
-that window; they are included, and their values equal the other trials of
-their cells. For comparison, the 0.5.2 table above has `D` = 3 and 2 for
+that window and are included. For comparison, the 0.5.2 table above has `D` = 3 and 2 for
 Vanilla (normal and delayed phase), 1 and 0 for LessLag, 0 and 0 to 1 for
 LLUltra, and 1 and 0 to 1 for LLDoubles.
 
 **An indication only:** film frames from the cue to the first crouch frame.
-The cue is timed against the start of the film, not against a frame, so every
-value includes a constant offset that was not measured. The offset looks
-steady (the Down frame is at 65 to 68 in all 30 trials). Refused trials are in
+The cue is scheduled relative to the start of the film. The time from that cue
+to input injection is unknown. The first visible Down was at film frame 65 to 68
+across the 30 trials. Refused trials are in
 brackets.
 
 | Profile | Cue to crouch, six trials | Fewer than plain Vanilla |
@@ -439,9 +438,7 @@ brackets.
 | LLUltra | 6, 6, 6, 6, 5, 6 | 4 to 5 |
 | LLDoubles | 8, 8, 8, 8, 8, 8 | 2 |
 
-The differences against plain Vanilla (3 for LessLag, 4 to 5 for LLUltra, 2 for
-LLDoubles) agree with the 0.5.2 savings in `R` (3, 4 and 2 in the normal
-phase). Vanilla+ and plain Vanilla differ by at most one frame in either
+Vanilla+ and plain Vanilla differ by at most one frame in either
 count; these films do not resolve a difference between them. No LLUltra trial
 of this pass answered one image later, as the 0.5.2 delayed-phase trial in
 `latency-llultra-later.mp4` did.

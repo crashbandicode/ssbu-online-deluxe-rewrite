@@ -229,17 +229,17 @@ normal-phase counts):
 The first three clips below are 60 frames/s films of the 0.10.8 release
 (2026-11-29), each film frame held for half a second. A screen film cannot
 show the moment the input was sent, so they do not re-measure the counts
-above. What they measure is `D`: the images from the first one whose marker
-shows the stick down to the first one that shows the crouch. In these three
+above. Measuring `R` and `M` requires the input injection moment. `D` counts
+present intervals from the first visible Down marker to the first visible crouch. In these three
 trials `D` is 3 for plain Vanilla, 0 for LessLag and 0 for LLUltra. The crouch is
 10, 7 and 6 film frames after the test's cue; that is an indication only,
-because it includes a constant offset that was not measured. The fourth clip
+because the time from the cue to input injection is unknown. The fourth clip
 is the 0.5.2 capture.
 [What the films measure](docs/LATENCY_METHODOLOGY.md#films-0108).
 
 | Plain Vanilla, 0.10.8: `D` 3, cue + 10 | LessLag, 0.10.8: `D` 0, cue + 7 | LLUltra, 0.10.8: `D` 0, cue + 6 | LLUltra, late press, 0.5.2: 3 frames |
 | --- | --- | --- | --- |
-| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/a0dd819fc3efd0337d3251db81137a5e1a2f3363" aria-label="Vanilla input to crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-vanilla.mp4) | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/35db4f00b32390e276ee7962c2f9d5c3e2885776" aria-label="LessLag input to crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-lesslag.mp4) | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/2f8c5f45ad1eb5a554015ca548ec0ca2c9c72f35" aria-label="LLUltra input to crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-llultra.mp4) | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/65447ae76114740622756a97983f5c7d94db97ee" aria-label="LLUltra input to crouch, input late in the frame" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-llultra-later.mp4) |
+| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/a0dd819fc3efd0337d3251db81137a5e1a2f3363" aria-label="Vanilla first visible Down to first visible crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-vanilla.mp4) | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/35db4f00b32390e276ee7962c2f9d5c3e2885776" aria-label="LessLag first visible Down to first visible crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-lesslag.mp4) | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/2f8c5f45ad1eb5a554015ca548ec0ca2c9c72f35" aria-label="LLUltra first visible Down to first visible crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-llultra.mp4) | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/65447ae76114740622756a97983f5c7d94db97ee" aria-label="LLUltra input to crouch, input late in the frame" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-llultra-later.mp4) |
 
 These are emulator captures with synthetic input, not Switch input-to-photon
 measurements. Method, every trial and the caveats:
