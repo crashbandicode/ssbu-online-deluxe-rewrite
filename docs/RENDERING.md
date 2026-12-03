@@ -82,6 +82,9 @@ submits it and skips the game's later present of that index. It does not make
 frames faster to compute; it gives the display more time to show them on
 schedule.
 
+See the [present-at-flush timeline](media/present-at-flush-timeline.svg).
+Conceptual timing diagram, not a measured trace.
+
 The console trace behind it: the game presented a frame only after running the
 next frame's whole CPU update, 13.7 ms after submitting it, and in a two-image
 ring a present after the vsync costs the next acquire a full vsync. On the console the
