@@ -78,10 +78,13 @@ connection decisions and code 30 each change of the online context; see
 ## Present at the flush (0.4.0)
 
 Two-image LessLag presents the acquired image at the end of the flush that
-submits it and skips the game's later present of that index. The console trace
-behind it: the game presented a frame only after running the next frame's whole
-CPU update, 13.7 ms after submitting it, and in a two-image ring a present after
-the vsync costs the next acquire a full vsync. On the console the
+submits it and skips the game's later present of that index. It does not make
+frames faster to compute; it gives the display more time to show them on
+schedule.
+
+The console trace behind it: the game presented a frame only after running the
+next frame's whole CPU update, 13.7 ms after submitting it, and in a two-image
+ring a present after the vsync costs the next acquire a full vsync. On the console the
 character-select hand sweep went from 49.9 fps with 20 % of frames over 20 ms
 to 59.85 fps with 1.3 %; the two online matches captured ran at 59.7–59.9 fps.
 `renderer-status.txt` counts `early_presents`, `early_present_skips` and
