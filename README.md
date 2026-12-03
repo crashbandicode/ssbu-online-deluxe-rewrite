@@ -49,54 +49,52 @@ a taunt or menu navigation never changes a setting.
 
 ## Player Info and companion plugins
 
-- **Stealth, Streamer and OC.** On the **You** row, the Stealth eye closes and the Streamer TV turns green
-  when enabled. The frame and toggle work in the window and match strip. ZR+X, ZR+Y and ZR+L3 were removed
-  in 0.9.0. [Player modes and shortcut history](docs/CONTROLS.md#settings-page).
-- **Horizon-OC only when online.** With the game-aware Horizon-OC fork, choose when Smash's saved profile
-  may apply. **`always`** follows Horizon-OC's usual behavior (white clock). **`online`** shows green
-  while the profile is applied and grey while held back. In online mode the profile stops 15 s after the
-  last player disconnects unless one reconnects. [Clock states](docs/CONTROLS.md#settings-page).
-- **Compact match strip and live game speed.** In ordinary matches Player Info becomes a two-row strip at
-  the top left. Since 0.10.8, the **Settings** strip shows live game speed beside ping and input buffer, with brief
-  hints for sustained slowdown or observed freezes. It shows how quickly native elapsed match time advances in
-  networked battles, including Sudden Death, and stays out of Training and offline play.
-  [Release notes](docs/RELEASE_NOTES_0_10_8.md) · [How it is measured](docs/GAME_SPEED.md).
-- **Character-select status.** The fork's status line keeps your profile and input buffer, plus the
-  opponent's settings and coloured ping while their station is live.
-  [Native character-select and arena display](docs/NATIVE_DISPLAY.md).
+On the **You** row, use the [Stealth eye and Streamer TV](docs/CONTROLS.md#settings-page) or
+choose when Smash's saved profile applies with the game-aware fork's
+[Horizon-OC clock and online-only mode](docs/CONTROLS.md#settings-page).
 
-| Stealth and Streamer | Horizon-OC clock |
-| --- | --- |
-| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/d162d2d44b6a12910d9a55c3b639f47f75ebbf24" aria-label="L+R+X opening the Stealth eye, ZR+Right framing the TV, L+R+X turning Streamer on and off, then ZR+Left and L+R+X closing the eye again" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/privacy-shortcuts.mp4) | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/53c7961fce22484fcd30027af651cb05f0d0eef2" aria-label="L+R+X on the framed clock switching to always, where the clock turns white, and back to online, where it is grey" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/oc-indicator.mp4) |
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/d162d2d44b6a12910d9a55c3b639f47f75ebbf24" aria-label="L+R+X opening the Stealth eye, ZR+Right framing the TV, L+R+X turning Streamer on and off, then ZR+Left and L+R+X closing the eye again" autoplay muted loop playsinline controls></video>
 
-*Settings edit, privacy shortcuts and OC indicator are from offline Eden with the 0.10.8 release and the
-test-only [hoc-standin](tools/hoc-standin/README.md). The clock stays grey in online mode. No clock was
-changed.*
+*Stealth and Streamer · 2026-11-28 · 0.10.8*
+
+[Open the clip](docs/media/privacy-shortcuts.mp4)
+
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/53c7961fce22484fcd30027af651cb05f0d0eef2" aria-label="L+R+X on the framed clock switching to always, where the clock turns white, and back to online, where it is grey" autoplay muted loop playsinline controls></video>
+
+*Horizon-OC clock · 2026-11-28 · 0.10.8*
+
+[Open the clip](docs/media/oc-indicator.mp4)
+
+In ordinary matches, the compact **Settings** strip shows ping and input buffer, with
+[live game speed](docs/GAME_SPEED.md) in networked battles since [0.10.8](docs/RELEASE_NOTES_0_10_8.md).
 
 ![Online 0.10.8 match strip with You, Net, Profile, ping, buffer and Game 100%](docs/media/match-strip-closeup.png)
 
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/ff8c0e8a5e88b6524f97072b8476d5bc9521350d" aria-label="Real online game speed near 100%, a 92% peer throttle with the delay-too-low hint, then recovery" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/game-speed.mp4)
+*[Online match strip](docs/SCREENSHOTS.md).*
 
-*Eden LAN Online Quickplay, 2026-11-29 UTC, 0.10.8 release (build 0.10.8-e7720fd64c92-1794800172).
-Continuous 15 s film at 60 frames/s, upper left at source pixels. Normal → peer speed limit lowered to 92%
-→ restored to 100%. The release logs no speed value, so the readings are from the strip.*
-[Media provenance](docs/MEDIA_PROVENANCE.md#re-shot-online-clips-2026-11-29).
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/ff8c0e8a5e88b6524f97072b8476d5bc9521350d" aria-label="Real online game speed near 100%, a 92% peer throttle with the delay-too-low hint, then recovery" autoplay muted loop playsinline controls></video>
 
-Other mods can add rows or a whole page through the [exported API](docs/PLUGINS.md) and
-[Rust SDK](sdk/README.md).
+*[Game speed · 2026-11-29 UTC · 0.10.8](docs/MEDIA_PROVENANCE.md#re-shot-online-clips-2026-11-29)*
 
-| Separate plugin | What it adds |
-| --- | --- |
-| [FX Control](https://git.syntaxbyexample.com/intpa/ssbu-fx-control) | Turns down visual effects for ten fighters and eleven stages. Pages **FX Control** and **Stages**. |
-| [Legal Stages + Loser Counterpick](https://git.syntaxbyexample.com/intpa/elite-stages-counterpick) | **Stages + Counterpick** limits the stage pool to the ones you check. Its optional counterpick gives the loser their highest-ranked eligible stage in an accepted online 1v1 rematch under your Preferred Rules. |
-| CPU Pilot (ssbu-cpu-pilot) | **CPU Pilot** hands P1 to the game's own CPU and back. |
-| [TrainingRooms](https://git.syntaxbyexample.com/intpa/TrainingRoomsForUltimate) | Adds **Replay capture** to the shared **Plugins** page. |
+[Open the clip](docs/media/game-speed.mp4)
 
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/f4c35348b2c251117c00f4cefe6ced4be20be067" aria-label="Stepping a Captain Falcon row in FX Control&#x27;s page from On to Off to Reduced and back to On with ZR+Right" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/fx-control-edit.mp4)
+The [character-select display](docs/NATIVE_DISPLAY.md) keeps your profile and input buffer alongside
+the opponent's settings and coloured ping while their station is live.
 
-*The menu clips show offline Eden, Deluxe 0.10.8. The overlay cycle and FX Control edits use FX Control
-0.3.1. See [Screenshots](docs/SCREENSHOTS.md) for the 1280×720 crops and
-[Media provenance](docs/MEDIA_PROVENANCE.md) for the sources and Switch performance caveat.*
+The [exported API](docs/PLUGINS.md) and [Rust SDK](sdk/README.md) let other mods add rows or pages, as
+[FX Control](https://git.syntaxbyexample.com/intpa/ssbu-fx-control),
+[Legal Stages + Loser Counterpick](https://git.syntaxbyexample.com/intpa/elite-stages-counterpick),
+[CPU Pilot (ssbu-cpu-pilot)](docs/PLUGINS.md#companion-plugins), and
+[TrainingRooms](https://git.syntaxbyexample.com/intpa/TrainingRoomsForUltimate) do.
+
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/f4c35348b2c251117c00f4cefe6ced4be20be067" aria-label="Stepping a Captain Falcon row in FX Control&#x27;s page from On to Off to Reduced and back to On with ZR+Right" autoplay muted loop playsinline controls></video>
+
+*FX Control edit · 2026-11-28 · 0.10.8*
+
+[Open the clip](docs/media/fx-control-edit.mp4)
+
+These are [Eden emulator captures](docs/MEDIA_PROVENANCE.md), with a test-only
+[clock stand-in](tools/hoc-standin/README.md) for the Horizon-OC examples.
 
 ## Rendering profiles
 

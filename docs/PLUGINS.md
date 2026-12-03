@@ -96,11 +96,14 @@ there); since then it is set by an online stage, the online-latency mark, a
 Quickplay kept through the main menu, an arena or a local-wireless room, and a
 stage in the game's Training mode clears it.
 
+<a id="companion-plugins"></a>
+
 Plugins that put rows in Deluxe's window:
 
 - [FX Control](https://git.syntaxbyexample.com/intpa/ssbu-fx-control), the
   first plugin built this way. It is the character-FX feature that Deluxe
   carried until 0.5.0, now a separate NRO with two own pages through the SDK.
+  Turns down visual effects for ten fighters and eleven stages.
   **FX Control** has a scope row, an all-fighters row, one row per covered
   fighter and, under a header per fighter, a value row per move selecting its
   Reduced variant (every non-header row is a `RowLayout::Value`). **Stages**
@@ -108,6 +111,7 @@ Plugins that put rows in Deluxe's window:
   visuals. The fighter rows' Online scope reads `host_online_context()`.
 - CPU Pilot (ssbu-cpu-pilot): an own page, **CPU Pilot**, with the P1, Auto
   rematch and Auto save replay rows, through the SDK.
+  **CPU Pilot** hands P1 to the game's own CPU and back.
 - TrainingRooms
   ([TrainingRoomsForUltimate](https://git.syntaxbyexample.com/intpa/TrainingRoomsForUltimate)):
   one row, **Replay capture**, under its **Training Rooms** group on the shared
