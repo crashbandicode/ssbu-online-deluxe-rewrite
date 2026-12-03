@@ -105,37 +105,27 @@ Vanilla in menus, offline matches and Training. Where Auto picks Vanilla, the de
 Online singles get LessLag on console or LLUltra on emulator. Online matches with more than two fighters
 get LLDoubles. See the [profile table](#rendering-profiles) and [measured frames](#measured-input-delay).
 
-| Profile | Textures | Presentation | Console | Emulator |
-| --- | --- | --- | --- | --- |
-| Vanilla | 3 | TwoBehind; Vanilla+ (the default) presents at the flush | 1080p, DRS off | 1080p, DRS off |
-| LessLag | 2 | OneBehind, presents at the flush | 1080p, DRS on | 1080p, DRS off |
-| LLUltra | 2 | Immediate, earlier flush, presents at the flush | 576p, DRS on; `ultra_resolution` raises it to 720p or 1080p (0.7.0 menu labels: LLUltra+ / LLUltra++) | 1080p, DRS off |
-| LLDoubles | 3 | OneBehind, presents at the flush | 1080p, DRS on | 1080p, DRS on |
-
 [Rendering guide](docs/RENDERING.md) covers Auto's online detection, the cleanup hold (`Vanilla*`) and
 DRS.
 
 ### Measured input delay
 
-Three trials per cell on 0.5.2 counted frames from synthetic input to the first visible response in Eden.
-Earlier builds gave the same normal-phase counts. [Method and caveats](docs/LATENCY_METHODOLOGY.md) ·
-[Full results](docs/PERFORMANCE.md).
+Three trials per profile and phase on 0.5.2 counted frames from synthetic input to the first visible
+response in Eden. Earlier builds gave the same normal-phase counts.
+[Method and caveats](docs/LATENCY_METHODOLOGY.md) · [Full results](docs/PERFORMANCE.md).
 
-| Profile | Normal phase | Later phase | Frames saved vs Vanilla |
+| Profile | Rendering | Input delay | Clips |
 | --- | --- | --- | --- |
-| Vanilla | 6, 6, 6 | 6, 6, 6 | — |
-| LessLag | 3, 3, 3 | 3, 3, 3 | **3** |
-| LLUltra | 2, 2, 2 | 2, 3, 3 | **4** normal, **3–4** later |
-| LLDoubles | 4, 4, 4 | 4, 4, 5 | **2** normal, **1–2** later |
+| Vanilla | **Textures** 3<br>**Presentation** TwoBehind; Vanilla+ (the default) presents at the flush<br>**Console** 1080p, DRS off<br>**Emulator** 1080p, DRS off | **Normal phase** 6, 6, 6<br>**Later phase** 6, 6, 6<br>**Frames saved vs Vanilla** — | **Plain Vanilla, 0.10.8**<br>`D` 3, cue + 10<br><video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/a0dd819fc3efd0337d3251db81137a5e1a2f3363" aria-label="Vanilla first visible Down to first visible crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-vanilla.mp4) |
+| LessLag | **Textures** 2<br>**Presentation** OneBehind, presents at the flush<br>**Console** 1080p, DRS on<br>**Emulator** 1080p, DRS off | **Normal phase** 3, 3, 3<br>**Later phase** 3, 3, 3<br>**Frames saved vs Vanilla** **3** | **LessLag, 0.10.8**<br>`D` 0, cue + 7<br><video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/35db4f00b32390e276ee7962c2f9d5c3e2885776" aria-label="LessLag first visible Down to first visible crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-lesslag.mp4) |
+| LLUltra | **Textures** 2<br>**Presentation** Immediate, earlier flush, presents at the flush<br>**Console** 576p, DRS on; `ultra_resolution` raises it to 720p or 1080p (0.7.0 menu labels: LLUltra+ / LLUltra++)<br>**Emulator** 1080p, DRS off | **Normal phase** 2, 2, 2<br>**Later phase** 2, 3, 3<br>**Frames saved vs Vanilla** **4** normal, **3–4** later | **LLUltra, 0.10.8**<br>`D` 0, cue + 6<br><video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/2f8c5f45ad1eb5a554015ca548ec0ca2c9c72f35" aria-label="LLUltra first visible Down to first visible crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-llultra.mp4)<br><br>**LLUltra, late press, 0.5.2**<br>3 frames<br><video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/65447ae76114740622756a97983f5c7d94db97ee" aria-label="LLUltra input to crouch, input late in the frame" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-llultra-later.mp4) |
+| LLDoubles | **Textures** 3<br>**Presentation** OneBehind, presents at the flush<br>**Console** 1080p, DRS on<br>**Emulator** 1080p, DRS on | **Normal phase** 4, 4, 4<br>**Later phase** 4, 4, 5<br>**Frames saved vs Vanilla** **2** normal, **1–2** later | No clip. |
 
-*The first three clips are 60 frames/s films of the 0.10.8 release (2026-11-29), with each film frame held
-for half a second. They show `D`, the present intervals from the first visible Down marker to the first
-visible crouch. Cue offsets are indications only. The fourth clip is the 0.5.2 capture.*
+The first three clips are 60 frames/s films of the 0.10.8 release (2026-11-29), with each film frame
+held for half a second. `D` counts present intervals from the first visible Down marker to the first
+visible crouch. Cue offsets count film frames from the test cue to the first crouch and are indications
+only because the cue-to-injection time is unknown. The fourth clip is the 0.5.2 capture.
 [What the films measure](docs/LATENCY_METHODOLOGY.md#films-0108).
-
-| Plain Vanilla, 0.10.8: `D` 3, cue + 10 | LessLag, 0.10.8: `D` 0, cue + 7 | LLUltra, 0.10.8: `D` 0, cue + 6 | LLUltra, late press, 0.5.2: 3 frames |
-| --- | --- | --- | --- |
-| <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/a0dd819fc3efd0337d3251db81137a5e1a2f3363" aria-label="Vanilla first visible Down to first visible crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-vanilla.mp4) | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/35db4f00b32390e276ee7962c2f9d5c3e2885776" aria-label="LessLag first visible Down to first visible crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-lesslag.mp4) | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/2f8c5f45ad1eb5a554015ca548ec0ca2c9c72f35" aria-label="LLUltra first visible Down to first visible crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-llultra.mp4) | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/65447ae76114740622756a97983f5c7d94db97ee" aria-label="LLUltra input to crouch, input late in the frame" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-llultra-later.mp4) |
 
 These are emulator captures with synthetic input, not Switch input-to-photon measurements.
 
