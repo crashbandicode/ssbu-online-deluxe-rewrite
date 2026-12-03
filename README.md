@@ -142,7 +142,7 @@ Both optimizations are new in this rewrite and on by default.
 
 ![Dispatcher backoff, before and after](docs/media/dispatcher-backoff-before-after.svg)
 
-[**Present at the flush**](docs/RENDERING.md#present-at-the-flush-040) (`early_present`) queues the frame for display as soon as its commands are submitted, including in [Deluxe LessLag and LLUltra](docs/LESSLAG_LLULTRA.md).
+[**Present at the flush**](docs/RENDERING.md#present-at-the-flush-040) (`early_present`) queues the frame for display as soon as its commands are submitted. See also [how Deluxe LessLag and LLUltra work](docs/LESSLAG_LLULTRA.md).
 
 ![Presenting frame 99 before or after CPU work on frame 100](docs/media/present-at-flush-timeline.svg)
 
@@ -150,7 +150,7 @@ Both optimizations are new in this rewrite and on by default.
 
 On the console, the character-select hand sweep went from 49.9 to 59.85 fps with the 0.4.0 fix.
 
-The [2026-11-29 Eden emulator captures](docs/EMULATOR_METHOD.md) on 0.10.8 show the mechanism in LessLag during the hand sweep and Pyra’s Blazing End in Training, with the [console figure measured separately](docs/RENDERING.md#measured-results).
+The [2026-11-29 Eden emulator captures](docs/EMULATOR_METHOD.md) on 0.10.8 show the mechanism in LessLag during the hand sweep and Pyra's Blazing End in Training, with the [console figure measured separately](docs/RENDERING.md#measured-results).
 
 <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/792a07e07b1c7be24834c0defcaa679e63b4f43b" aria-label="Character select, switches off" autoplay muted loop playsinline controls></video>
 
@@ -175,7 +175,6 @@ The [2026-11-29 Eden emulator captures](docs/EMULATOR_METHOD.md) on 0.10.8 show 
 *Blazing End · switches on · 59 to 60 fps*
 
 [Open the clip](docs/media/toggles-effects-on.mp4)
-
 
 ## Developer guides
 
