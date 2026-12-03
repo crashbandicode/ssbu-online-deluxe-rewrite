@@ -155,6 +155,9 @@ something only on the console.
 The four `toggles-*.mp4` clips in the README were filmed again with the
 published 0.10.8 release on 2026-11-29 (times in UTC). They replace the
 2026-10-16 clips, which stay as `toggles-*-v053.mp4` with the results above.
+LessLag, Performance view open. The two comparison states are
+**Both off (upstream behaviour)** and **Both on**.
+
 This re-shoot differs from the procedure above in these points:
 
 - **Build:** release NRO, build `0.10.8-e7720fd64c92-1794800172`, SHA-256
