@@ -10,6 +10,7 @@ the CSS, 60 in matches, before 0.4.0's present-at-flush removed the stall; see
 [Rendering profiles](RENDERING.md)).
 
 This build adds one inline hook at the point where all six probes have failed.
+Locks and checks stay as they are.
 When the dispatcher is the main thread, every pending record is still blocked,
 the queues are empty and no fiber is ready to resume, the thread sleeps briefly
 before the game's own rescan. No job, counter, lock or ordering changes; the

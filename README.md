@@ -136,33 +136,46 @@ These are emulator captures with synthetic input, not Switch input-to-photon mea
 
 ## Optimizations added by this rewrite
 
-- **Dispatcher backoff** (`dispatcher_backoff`) gives other tasks CPU time when the main task finds no
-  work. Locks and checks stay as they are.
-  [How it works and the 2026-10-25 Switch report](docs/DISPATCHER_BACKOFF.md).
-- **Present at the flush** (`early_present`) queues the frame for display as soon as its commands are
-  submitted. Both switches default on and are new to the rewrite.
-  [How it works](docs/RENDERING.md#present-at-the-flush-040) ·
-  [How Deluxe LessLag and LLUltra work](docs/LESSLAG_LLULTRA.md).
+Both optimizations are new in this rewrite and on by default.
+
+[**Dispatcher backoff**](docs/DISPATCHER_BACKOFF.md) (`dispatcher_backoff`) gives other tasks CPU time when the main task finds no work.
 
 ![Dispatcher backoff, before and after](docs/media/dispatcher-backoff-before-after.svg)
 
+[**Present at the flush**](docs/RENDERING.md#present-at-the-flush-040) (`early_present`) queues the frame for display as soon as its commands are submitted, including in [Deluxe LessLag and LLUltra](docs/LESSLAG_LLULTRA.md).
+
 ![Presenting frame 99 before or after CPU work on frame 100](docs/media/present-at-flush-timeline.svg)
 
-Conceptual timing diagram, not a measured trace.
+*Conceptual timing diagram, not a measured trace.*
 
-*Eden A/B, 0.10.8 release, 2026-11-29. A 160 % CPU quota was chosen to reproduce the console's
-character-select dip. LessLag, Performance view open.*
+On the console, the character-select hand sweep went from 49.9 to 59.85 fps with the 0.4.0 fix.
 
-| Scene | Both off (upstream behaviour) | Both on |
-| --- | --- | --- |
-| Character select, hand sweep | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/792a07e07b1c7be24834c0defcaa679e63b4f43b" aria-label="Character select, switches off" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/toggles-css-off.mp4) | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/c0cbb96ee8390c1649d7336c6332f442950f6011" aria-label="Character select, switches on" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/toggles-css-on.mp4) |
-| Training, LessLag, Pyra Blazing End | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/1c10ad9c9957a5f8da5a98fe74f32119768eb683" aria-label="Training, switches off" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/toggles-effects-off.mp4) | <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/83f5036f6331bdc9f2a64012dab9fba48ad85ee3" aria-label="Training, switches on" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/toggles-effects-on.mp4) |
+The [2026-11-29 Eden emulator captures](docs/EMULATOR_METHOD.md) on 0.10.8 show the mechanism in LessLag during the hand sweep and Pyra’s Blazing End in Training, with the [console figure measured separately](docs/RENDERING.md#measured-results).
 
-The console went from 49.9 to 59.85 fps on the hand sweep with the 0.4.0 fix. In these Eden clips the hand
-sweep runs at 45 to 51 frames a second with both switches off and at 60 with them on. Blazing End differs
-by a few frames at most (56 to 59 against 59 to 60). The Training controller is the Smash Gamepad Overlay
-plugin. [Eden quota, clip procedures and measurements](docs/EMULATOR_METHOD.md) ·
-[Console results](docs/RENDERING.md#measured-results).
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/792a07e07b1c7be24834c0defcaa679e63b4f43b" aria-label="Character select, switches off" autoplay muted loop playsinline controls></video>
+
+*Hand sweep · switches off · 45 to 51 fps*
+
+[Open the clip](docs/media/toggles-css-off.mp4)
+
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/c0cbb96ee8390c1649d7336c6332f442950f6011" aria-label="Character select, switches on" autoplay muted loop playsinline controls></video>
+
+*Hand sweep · switches on · 60 fps*
+
+[Open the clip](docs/media/toggles-css-on.mp4)
+
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/1c10ad9c9957a5f8da5a98fe74f32119768eb683" aria-label="Training, switches off" autoplay muted loop playsinline controls></video>
+
+*Blazing End · switches off · 56 to 59 fps*
+
+[Open the clip](docs/media/toggles-effects-off.mp4)
+
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/83f5036f6331bdc9f2a64012dab9fba48ad85ee3" aria-label="Training, switches on" autoplay muted loop playsinline controls></video>
+
+*Blazing End · switches on · 59 to 60 fps*
+
+[Open the clip](docs/media/toggles-effects-on.mp4)
+
 
 ## Developer guides
 
