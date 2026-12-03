@@ -136,7 +136,9 @@ These are emulator captures with synthetic input, not Switch input-to-photon mea
 
 ## Optimizations added by this rewrite
 
-[**Dispatcher backoff**](docs/DISPATCHER_BACKOFF.md) (`dispatcher_backoff`), one of two new optimizations that are on by default in this rewrite, gives other tasks CPU time when the main task finds no work.
+Both optimizations are new in this rewrite and on by default.
+
+[**Dispatcher backoff**](docs/DISPATCHER_BACKOFF.md) (`dispatcher_backoff`) gives other tasks CPU time when the main task finds no work.
 
 ![Dispatcher backoff, before and after](docs/media/dispatcher-backoff-before-after.svg)
 
@@ -144,7 +146,7 @@ These are emulator captures with synthetic input, not Switch input-to-photon mea
 
 ![Presenting frame 99 before or after CPU work on frame 100](docs/media/present-at-flush-timeline.svg)
 
-*Illustrative timing diagram.*
+*Conceptual timing diagram, not a measured trace.*
 
 On the console, the character-select hand sweep went from 49.9 to 59.85 fps with the 0.4.0 fix.
 
