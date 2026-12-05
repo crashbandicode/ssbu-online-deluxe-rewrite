@@ -335,7 +335,7 @@ vsync, render opts). It is not part of the rewrite crate.
 | `libssbu_pia_manager` NRO | Separate plugin. Its `0x45` beacon is what other clients read as `is_modded`. Stealth patches that binary (`net/pia/manager_stealth.rs`) |
 | `libnx_over.nro` plus `sd:/atmosphere/contents/00FF0000A11CE0FF` | Console overclock. Missing service shows error 70 (`render/mod.rs:54-66`) |
 | `ssbusync_*` symbols | `mark_arena_mode_for_ssbusync` (`net/mod.rs:330-334`) and the per-frame enforcer (`:358-361`) |
-| imgui-smash | Fork loads it through `imgui-api`. The rewrite statically links an archive built from the operator's Forgejo fork `intpa/imgui-smash` at commit `f9844e9` on its `main` (upstream `Coolsonickirby/imgui-smash` at `bb47b205…` plus the renderer correction, memory trims, font work, swapchain texture-table guard and L3 + R3 navigation toggle). With a compatible standalone host loaded, the rewrite draws in that host's context with its backend and font; an incompatible one is refused and the window stays off. Source/build and Eden acceptance details are in `docs/IMGUI_DEPENDENCY.md` |
+| imgui-smash | Fork loads it through `imgui-api`. The rewrite statically links an archive built from the `intpa/imgui-smash` commit `8afc0d1` included in v1.3.0, based on `f9844e9` with the console shared fonts as its only fonts. With a compatible standalone host loaded, the rewrite draws in that host's context with its backend and font; an incompatible one is refused and the window stays off. Source/build and earlier Eden acceptance details are in `docs/IMGUI_DEPENDENCY.md` |
 
 The rows above describe what the original fork called. This crate implements
 the sync and peer-manager behavior in its own source and does not link
@@ -616,13 +616,13 @@ SsbuSync, and PIA-manager plugins stay out of this stack. Smashline is not a
 dependency of this NRO. Other mods may still need their own plugins. Do not
 remove those blindly.
 
-The menu statically links `libimgui_smash.a` (archive `c1e4471b…`), built from
-the operator's imgui-smash fork at commit `f9844e9` and its pinned Dear ImGui
+The menu statically links `libimgui_smash.a` (archive `5f895b8b…`), built from
+the pinned imgui-smash fork commit `8afc0d1` and its pinned Dear ImGui
 submodule; the former checked-in renderer patch is fork commit `ae77450`
 (`patches/imgui-smash/archive-pin.json`). A standalone ImGui host is
 discovered by exports and ABI, not by filename. With a compatible one loaded,
 the rewrite starts no backend of its own and draws in that host's context with
-its font (the built-in fonts from the fork's 1.1.0, ASCII only before); an
+its font (1.3.0 uses Deluxe 0.10.9’s system-font archive, while v1.0.1 is ASCII-only); an
 incompatible one is refused and the window stays off. Namespaced hook
 callbacks and local function binding prevent the two NVN bootstraps from
 resolving to the same replacement.

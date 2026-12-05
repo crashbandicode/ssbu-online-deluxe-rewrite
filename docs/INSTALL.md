@@ -13,6 +13,8 @@ which carries the NRO and its `manifest.json` (SHA-256, build id, module id). Sk
 **That one NRO is all Deluxe needs.** Its menu has ImGui built in, so you don't need `libimgui_smash.nro` for
 Deluxe (see [ImGui](#imgui) below).
 
+For the current build, see the [0.10.9 release notes](RELEASE_NOTES_0_10_9.md).
+
 **0.10.8** ran online on Switch firmware 23.5.0 with Atmosphère 1.12.2. See [release requirements and platform tests](RELEASE_NOTES_0_10_8.md).
 
 **Update.** Replace the NRO above and keep your settings. **Uninstall.** Close Smash and delete that NRO.
@@ -73,6 +75,7 @@ Replace any other character-FX plugin rather than running two.
   Deluxe draws in that plugin's ImGui; if they don't, Deluxe's window stays off. The check uses the exports, not the
   filename (`src/imgui_host.rs`, `src/runtime/overlay_host.rs`).
 - When another mod loads standalone ImGui, Deluxe uses its fonts and renderer.
+  [imgui-smash 1.3.0](https://git.syntaxbyexample.com/intpa/imgui-smash/releases/tag/v1.3.0) ships the system-font archive used by Deluxe 0.10.9.
   [imgui-smash 1.2.0](https://git.syntaxbyexample.com/intpa/imgui-smash/releases/tag/v1.2.0) ships the same font and rendering library as Deluxe 0.10.8.
   With v1.0.1 and earlier, opponent names outside ASCII show `?`.
 

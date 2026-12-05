@@ -20,20 +20,22 @@ carries the former local renderer patch as a commit plus the memory trims and
 font work below. That work was done on the fork's `deluxe`,
 `unicode-shared-font` and `sparse-codepoint-index` branches. All three were
 merged into the fork's `main` on 2026-11-13 and deleted; the commits keep
-their hashes. Since 0.10.5 the pin is the fork's `main` at `f9844e9`, whose
-archive is also the one the fork's standalone 1.1.0 links (below). The
-compiled archive stays in the ignored `target/native/imgui/` directory.
+their hashes. The 0.10.9 pin is included in the fork’s [v1.3.0 release](https://git.syntaxbyexample.com/intpa/imgui-smash/releases/tag/v1.3.0).
+The note in the pinned manifest records its publication state at build time. The compiled archive stays in the ignored
+`target/native/imgui/` directory.
 
 | Item | Value |
 |---|---|
-| Static archive | `libimgui_smash.a`, 14,820,452 bytes |
-| SHA-256 | `c1e4471b354565ab97b2c8d5b5698a70f774a991c540fce7fc12511fb42c0d88` |
-| Source | `https://git.syntaxbyexample.com/intpa/imgui-smash`, `main`, commit `f9844e9cf5935291ed5cafcc7390677162e77c16`: the source of `9405a49` (0.10.4) plus `97ca947` and `c27ab7e` |
+| Static archive | `libimgui_smash.a`, 15,121,360 bytes |
+| SHA-256 | `5f895b8b406a559a0315cc23a359b4804958265511d3abc0dbe6cd85ddbac305` |
+| Source | `https://git.syntaxbyexample.com/intpa/imgui-smash`, archive source commit `8afc0d1a43600e9172c874dc1af9e8bcff3080f7` |
 | Upstream | `Coolsonickirby/imgui-smash` at `bb47b205ed0be2fb864269ee2d37fc886b81221e`, the fork's base |
 | ImGui submodule | `2b415e642b002f4312ac02f6bfa955960f8bd3b6` (unchanged in the tree; the fork's CMake applies `imgui-smash/patches/imgui/0001-paged-codepoint-index.patch`, `09e7b2fd…`, to a copy) |
 | Historical patch | `patches/imgui-smash/renderer-bb47.patch` (`4e138e35…`), now fork commit `ae77450`; no longer applied by the tool |
 
-Previous pins: 0.10.4 archive `26ea2c3b8f401b710d0827efe10cb4059de091757b9254dd832b5e5e0a84d58d`,
+Previous pins: 0.10.5–0.10.8 archive `c1e4471b354565ab97b2c8d5b5698a70f774a991c540fce7fc12511fb42c0d88`,
+14,820,452 bytes (fork `main` `f9844e9`, also the standalone 1.1.0 archive);
+0.10.4 archive `26ea2c3b8f401b710d0827efe10cb4059de091757b9254dd832b5e5e0a84d58d`,
 14,788,410 bytes (fork `sparse-codepoint-index` `9405a49`); 0.10.3 archive `3141ede99c1c4edea759556f8cd706c3a8d77702820375d2dd9f5a97040eddf8`,
 14,753,490 bytes (fork `unicode-shared-font` `bec80ec`); archive `666401152c6e624cebcd7896c5ef198f6c8b8f0daae21519585b48cd309a9dbc`,
 14,545,660 bytes (fork `966835c`, the glyph budget; in a 0.10.3 build that was
@@ -153,6 +155,30 @@ costs (`ClearTexData()` 256 KiB, R8 atlas 384 KiB, gc-sections for the
 Skyline link, fewer slots) are listed in the tangent evidence
 `imgui-fork-1014/REPORT.md`.
 
+### Fork `release-1.3.0` `8afc0d1` (2026-11-24, 0.10.9 candidate)
+
+Characters from the console's shared fonts (everything but ASCII, accented
+Latin included) were drawn 1.32 times bigger than the ASCII beside them. ASCII
+came from the embedded JetBrains Mono, whose line box is 1.32 em; the shared
+fonts' is 1.00 em; Dear ImGui sizes each font so that its own line box is the
+font size.
+
+| Commit | Change |
+|---|---|
+| `6ae89ba` | The embedded font, its files and its licence text are removed. The first valid shared font is the 18 px base and the others merge into it at its em. Font size still means line height: the glyphs are scaled so capitals keep the share of the line they had (730/1320), from the font's own cap height and line box, and the font's line box is centred in the line. With no valid shared font the host adds no font and starts no frame |
+| `f6fe1fa` | A dynamic glyph the fill guard refused is no longer left marked "not found" by a rebuild, so it draws at the next one. It showed only when the fallback glyph is U+FFFD, which the console's standard font does not have |
+| `bbb01cb` | Drawing waits for a shared font that covers printable ASCII, so a symbol-only font that loads first no longer becomes the base. Fonts that load later join the live font between frames. Found in review |
+| `b8e30b5` | The font's sources stay in query order: a font that loads after one that follows it builds the font again once, so the standard font is the base whenever it is loaded |
+| `c6c7881` | Every `nn::pl` font call is an IPC to `pl:u`. One worker thread makes all of them (lowest priority, the system's default core, a 16 KiB stack from the host allocator) and publishes the loaded fonts through atomics; it ends when all six font types are loaded. The render path makes no such call. If the thread cannot be created the window stays off |
+
+Text in the window is now proportional. At 18 px a capital is 9.87 px tall
+(9.95 px before) and the digits share one advance. The 18 px bake, the static
+and dynamic glyph sets and the atlas limits are unchanged. Two clean builds
+with the pinned image produced the same archive. The fork's standalone 1.3.0 links this same archive.
+The fork's host tests (`font_setup_test`, 9 suites of 9) cover it with an open
+font reshaped to the console fonts' line box. An Eden run of the released Deluxe build
+reported six shared fonts and zero rejected fonts. See the [release record](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/releases/tag/v0.10.9).
+
 ### Fork `main` `f9844e9` (2026-11-13, 0.10.5)
 
 The fork's `main` holds `9405a49`'s source plus two commits of the fork's
@@ -201,7 +227,7 @@ verifies the result before installing the archive, sidecar digest and
 `provenance.json`. Deterministic `ar qcD` and `ranlib -D` rules produced
 identical archives in two clean builds. An existing verified archive skips
 the build. `build.rs` performs no downloads; host builds do not link the
-archive.
+archive. Use `--source` with the v1.3.0 release archive to install that exact pin.
 
 ## Renderer diagnostics
 

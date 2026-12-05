@@ -13,9 +13,9 @@ and network display. No overclocking.
 
 ## Install
 
-**Requires Skyline.** Tested on Super Smash Bros. Ultimate 13.0.5 · Switch firmware 23.5.0 · Atmosphère
-1.12.2. On 2026-11-18 the operator played online on their Switch with the release NRO and reported no
-crashes or desync. [Release requirements and platform tests](docs/RELEASE_NOTES_0_10_8.md).
+**Requires Skyline** and Super Smash Bros. Ultimate 13.0.5. **Hardware tested:** the v0.10.9 release ran on
+Nintendo Switch across four boots in 8.5 hours with no crash or hang. [Release notes](docs/RELEASE_NOTES_0_10_9.md) ·
+[0.10.8 platform and online-play results](docs/RELEASE_NOTES_0_10_8.md).
 
 1. Close Smash. In the Skyline plugins folder, remove the original Online Deluxe, `libssbusync.nro` and `libssbu_pia_manager.nro`. Keep shared plugins used by other mods.
 2. Copy `libssbu_online_deluxe_rewrite.nro` to `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/libssbu_online_deluxe_rewrite.nro`. Keep `manifest.json` and `SHA256SUMS.txt` on your computer.
