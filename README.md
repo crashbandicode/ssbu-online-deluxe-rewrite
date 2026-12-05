@@ -179,6 +179,7 @@ The [2026-11-29 Eden emulator captures](docs/EMULATOR_METHOD.md) on 0.10.8 show 
 ## Developer guides
 
 - [Build commands, toolchain and packaging](docs/BUILD.md) · [ImGui dependency](docs/IMGUI_DEPENDENCY.md)
+  - `cargo skyline build --release`
 - [Opt-in timing captures in the NRO](docs/CAPTURES.md) · [Validation ledger](docs/VALIDATION.md) ·
   [Build, install and console status](docs/STATUS.md)
 - [Fork provenance](reference/README.md) · [Deliberate differences](docs/FORK_PARITY.md)
