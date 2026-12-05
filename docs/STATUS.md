@@ -1,6 +1,12 @@
 # Implementation and validation status
 
-## Current release: 0.10.8
+## Current release: 0.10.9
+
+**Hardware tested:** Online Deluxe 0.10.9 ran on a Nintendo Switch across four boots in an 8.5-hour session on December 5, 2026, with no crash or hang. [Release and installation](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/releases/tag/v0.10.9).
+
+The overlay now uses the console's shared fonts throughout and the match strip's timing bar keeps a fixed width. The release tag points to the gated source commit `b4a2e2b626d1a05cfd1057b3defffb1983701a62`.
+
+## 0.10.8 · November 18, 2026
 
 **0.10.8 released and tested online on the operator's Switch on 2026-11-18.**
 The operator reported no crashes or desync with the release NRO installed.
