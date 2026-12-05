@@ -78,7 +78,7 @@ dependencies = [
 
 [[package]]
 name = "ssbu-online-deluxe-rewrite"
-version = "0.10.8"
+version = "0.10.9"
 dependencies = [
  "deluxe-plugin-abi",
  "deluxe-plugin-sdk",

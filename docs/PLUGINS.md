@@ -206,16 +206,15 @@ pub unsafe extern "C" fn ssbu_online_deluxe_overlay_state_v1(out: *mut DeluxeOve
   `OVERLAY_STATE_SYMBOL` / `OVERLAY_STATE_SYMBOL_C` and `OverlayStateFn`; the
   Rust SDK wraps the call as `deluxe_plugin_sdk::host_overlay_state() ->
   Option<u32>` with that lookup rule. Both crates stay at version 5.0.0, as
-  when 0.8.0 added the revision-5 constants. No release tag has these yet
-  (v0.10.4 doesn't); they are on `main`, which is 0.10.5.
+  when 0.8.0 added the revision-5 constants. The v0.10.8 and v0.10.9 releases include these exports and SDK types.
 
 ## Your own windows through the imgui-smash host
 
 Deluxe statically links `libimgui_smash.a`, built from
-[intpa/imgui-smash](https://git.syntaxbyexample.com/intpa/imgui-smash) `main`
-at `f9844e9`, the archive of that repository's standalone 1.1.0 ([ImGui dependencies](IMGUI_DEPENDENCY.md)).
+[intpa/imgui-smash](https://git.syntaxbyexample.com/intpa/imgui-smash) commit
+`8afc0d1`, the archive published with v1.3.0 ([ImGui dependencies](IMGUI_DEPENDENCY.md)).
 When a compatible standalone `libimgui_smash.nro` is installed, Deluxe reuses
-that host instead, with that host's font (1.1.0's is the built-in one; v1.0.1's
+that host instead, with that host's font (1.3.0 uses the same system-font archive as Deluxe 0.10.9; v1.0.1's
 is ASCII only, so names outside ASCII show `?`); a standalone whose exports or ImGui version don't
 match keeps Deluxe's window off ([Install](INSTALL.md#imgui)). A plugin that wants its own windows registers through the
 host's exported `imgui_smash_*` callbacks and draws with matching Dear ImGui

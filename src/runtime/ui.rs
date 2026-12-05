@@ -998,6 +998,44 @@ unsafe fn draw_table(
     }
 }
 
+/// `value` in `color`, with its timing bar (if it has one with data) drawn at
+/// one cell pitch: the window's font is proportional, and as plain text the
+/// bar's width and the text after it would move with its fill.
+unsafe fn paint_line(value: &str, color: Option<Vec4>) {
+    let Some((start, end)) = crate::menu::timing_bar_span(value) else {
+        return paint_text(value, color);
+    };
+    if let Some(color) = color {
+        igPushStyleColor_Vec4(TEXT, color);
+    }
+    if start > 0 {
+        text(&value[..start]);
+        igSameLine(0.0, 0.0);
+    }
+    let bar = &value[start..end];
+    let pitch = crate::menu::timing_bar_pitch(
+        crate::menu::TIMING_BAR_GLYPHS.map(|glyph| cells::text_width(glyph)),
+    );
+    let left = igGetCursorPosX();
+    for index in 0..bar.len() {
+        let glyph = &bar[index..index + 1];
+        let x = crate::menu::timing_bar_cell_x(index, pitch, cells::text_width(glyph));
+        igSetCursorPosX(left + x);
+        text(glyph);
+        igSameLine(0.0, 0.0);
+    }
+    igSetCursorPosX(left + crate::menu::timing_bar_width(pitch));
+    if end < value.len() {
+        text(&value[end..]);
+    } else {
+        // Ends the line at the bar's full width.
+        igDummy(Vec2::default());
+    }
+    if color.is_some() {
+        igPopStyleColor(1);
+    }
+}
+
 /// The in-match strip: `rows` as one unwrapped line of coloured segments
 /// (each continues the previous with no extra spacing, so the row measures
 /// the same as `strip_line`), or `plain` in `color` when there are no rows;
@@ -1011,7 +1049,7 @@ unsafe fn draw_strip((rows, plain, color, second): &Strip, privacy: Option<(Priv
         igSameLine(0.0, igGetFontSize() * 0.75);
     }
     if rows.is_empty() {
-        paint_text(plain, *color);
+        paint_line(plain, *color);
     }
     let mut first = true;
     each_strip_segment(rows, |segment, tone| {
@@ -1027,7 +1065,7 @@ unsafe fn draw_strip((rows, plain, color, second): &Strip, privacy: Option<(Priv
         }
     });
     if !second.is_empty() {
-        text(second);
+        paint_line(second, None);
     }
     igPopTextWrapPos();
 }
