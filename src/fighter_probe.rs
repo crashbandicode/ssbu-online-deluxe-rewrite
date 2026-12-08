@@ -86,6 +86,54 @@ pub struct Observation {
     pub state: ObserveState,
 }
 
+impl crate::hook_lock::Snapshot<32> for Observation {
+    fn encode_snapshot(&self) -> [u64; 32] {
+        let mut words = [0; 32];
+        let [generation, module, base, symbol, offset, flags, pairs @ ..] = &mut words;
+        *generation = self.generation.into();
+        *module = self.module;
+        *base = self.base;
+        *symbol = self.symbol;
+        *offset = self.offset;
+        *flags = u64::from_le_bytes([
+            self.state as u8,
+            self.lookup_ok.into(),
+            self.symbol_readable.into(),
+            self.site_readable.into(),
+            self.offset_matches_cross_check.into(),
+            0,
+            0,
+            0,
+        ]);
+        const { assert!(6 + WORD_COUNT <= 32) };
+        for (i, pair) in pairs[..WORD_COUNT].iter_mut().enumerate() {
+            *pair = u64::from(self.symbol_words[i]) | u64::from(self.site_words[i]) << 32;
+        }
+        words
+    }
+
+    fn decode_snapshot(words: &[u64; 32]) -> Self {
+        let [generation, module, base, symbol, offset, flags, pairs @ ..] = words;
+        let [state, lookup, symbol_readable, site_readable, cross_check, ..] = flags.to_le_bytes();
+        use ObserveState::*;
+        const STATES: [ObserveState; 5] = [Idle, Observed, LookupMiss, Unmapped, Unloaded];
+        Self {
+            generation: *generation as u32,
+            module: *module,
+            base: *base,
+            symbol: *symbol,
+            offset: *offset,
+            state: STATES[state as usize],
+            lookup_ok: lookup != 0,
+            symbol_readable: symbol_readable != 0,
+            site_readable: site_readable != 0,
+            offset_matches_cross_check: cross_check != 0,
+            symbol_words: std::array::from_fn(|i| pairs[i] as u32),
+            site_words: std::array::from_fn(|i| (pairs[i] >> 32) as u32),
+        }
+    }
+}
+
 impl Observation {
     pub const fn idle() -> Self {
         Self {
@@ -356,6 +404,38 @@ fn flag(value: bool) -> &'static str {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn observation_snapshot_roundtrips_every_field() {
+        use std::mem::{align_of, size_of};
+        use ObserveState::*;
+        assert_eq!(
+            (size_of::<Observation>(), align_of::<Observation>()),
+            (176, 8)
+        );
+        let cell = crate::hook_lock::SnapCell::new(Observation::idle());
+        for (i, state) in [Idle, Observed, LookupMiss, Unmapped, Unloaded]
+            .into_iter()
+            .enumerate()
+        {
+            let next = Observation {
+                generation: 0xa123_4567,
+                module: u64::MAX,
+                base: 1 << 63,
+                symbol: u64::MAX / 3,
+                offset: u64::MAX / 5,
+                symbol_words: std::array::from_fn(|j| u32::MAX - j as u32),
+                site_words: std::array::from_fn(|j| (1 << 31) + j as u32),
+                lookup_ok: i == 0,
+                symbol_readable: i == 1,
+                site_readable: i == 2,
+                offset_matches_cross_check: i == 3,
+                state,
+            };
+            assert_eq!(cell.update(|obs| *obs = next), Some(()));
+            assert_eq!(cell.read(), Some(next));
+        }
+    }
     use crate::diagnostics::Code;
 
     fn words(fill: u32) -> [u32; WORD_COUNT] {

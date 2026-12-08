@@ -18,8 +18,6 @@
 //! wait; no per-frame hook reaches the allocator).
 
 use std::cell::UnsafeCell;
-use std::marker::PhantomData;
-use std::mem::{size_of, MaybeUninit};
 use std::ops::{Deref, DerefMut};
 use std::sync::atomic::{fence, AtomicBool, AtomicU64, Ordering};
 use std::sync::{LockResult, TryLockError, TryLockResult};
@@ -129,7 +127,15 @@ const SLOTS: usize = 16;
 const READ_TRIES: usize = 64;
 const UPDATE_TRIES: usize = 256;
 
-/// A `Copy` value of at most `W` words that any thread reads and updates
+/// A snapshot is published as initialized integers, never as the object bytes
+/// of a `Copy` (which can include padding or an inactive enum payload).
+/// `decode_snapshot` receives a consistent encoding produced by `encode_snapshot`.
+pub trait Snapshot<const W: usize>: Copy {
+    fn encode_snapshot(&self) -> [u64; W];
+    fn decode_snapshot(words: &[u64; W]) -> Self;
+}
+
+/// A snapshot encoded in `W` words that any thread reads and updates
 /// without a lock. Each update copies the current value, changes the copy in
 /// a free slot and publishes it with one compare-and-swap of `current`; reads
 /// check the slot's sequence count around their copy.
@@ -139,30 +145,23 @@ const UPDATE_TRIES: usize = 256;
 /// result after `update` returns. `read` and `update` give `None` only after
 /// [`READ_TRIES`] / [`UPDATE_TRIES`] lost races in a row, or with every slot
 /// taken; both are counted in [`skipped`].
-pub struct SnapCell<T: Copy, const W: usize> {
+pub struct SnapCell<T: Snapshot<W>, const W: usize> {
     initial: T,
     /// 0 until the first update; then `version << 8 | slot`.
     current: AtomicU64,
     claimed: [AtomicBool; SLOTS],
     seq: [AtomicU64; SLOTS],
     words: [[AtomicU64; W]; SLOTS],
-    _value: PhantomData<T>,
 }
 
-// SAFETY: values move between threads only as copies of their words.
-unsafe impl<T: Copy + Send, const W: usize> Sync for SnapCell<T, W> {}
-unsafe impl<T: Copy + Send, const W: usize> Send for SnapCell<T, W> {}
-
-impl<T: Copy, const W: usize> SnapCell<T, W> {
+impl<T: Snapshot<W>, const W: usize> SnapCell<T, W> {
     pub const fn new(initial: T) -> Self {
-        assert!(size_of::<T>() <= W * 8, "SnapCell: W words are too few for T");
         Self {
             initial,
             current: AtomicU64::new(0),
             claimed: [const { AtomicBool::new(false) }; SLOTS],
             seq: [const { AtomicU64::new(0) }; SLOTS],
             words: [const { [const { AtomicU64::new(0) }; W] }; SLOTS],
-            _value: PhantomData,
         }
     }
 
@@ -186,29 +185,11 @@ impl<T: Copy, const W: usize> SnapCell<T, W> {
         {
             return None;
         }
-        let mut value = MaybeUninit::<T>::uninit();
-        // SAFETY: `buf` holds the bytes of a `T` that `write_slot` stored and
-        // nothing changed while they were copied (the checks above).
-        unsafe {
-            std::ptr::copy_nonoverlapping(
-                buf.as_ptr().cast::<u8>(),
-                value.as_mut_ptr().cast::<u8>(),
-                size_of::<T>(),
-            );
-            Some(value.assume_init())
-        }
+        Some(T::decode_snapshot(&buf))
     }
 
     fn write_slot(&self, slot: usize, value: &T) {
-        let mut buf = [0u64; W];
-        // SAFETY: `buf` is at least `size_of::<T>()` bytes (asserted in `new`).
-        unsafe {
-            std::ptr::copy_nonoverlapping(
-                (value as *const T).cast::<u8>(),
-                buf.as_mut_ptr().cast::<u8>(),
-                size_of::<T>(),
-            );
-        }
+        let buf = value.encode_snapshot();
         let seq = self.seq[slot].load(Ordering::Relaxed);
         self.seq[slot].store(seq.wrapping_add(1), Ordering::Relaxed);
         fence(Ordering::Release);
@@ -308,6 +289,24 @@ mod tests {
         a: u64,
         b: u64,
         tag: u64,
+    }
+
+    impl Snapshot<3> for Pair {
+        fn encode_snapshot(&self) -> [u64; 3] {
+            [self.a, self.b, self.tag]
+        }
+        fn decode_snapshot(&[a, b, tag]: &[u64; 3]) -> Self {
+            Self { a, b, tag }
+        }
+    }
+
+    impl Snapshot<1> for u64 {
+        fn encode_snapshot(&self) -> [u64; 1] {
+            [*self]
+        }
+        fn decode_snapshot(&[value]: &[u64; 1]) -> Self {
+            value
+        }
     }
 
     #[test]
