@@ -328,13 +328,17 @@ mod tests {
             let writers: Vec<_> = (0..8).map(|_| {
                 s.spawn(|| {
                     let mut commits = Vec::new();
-                    for _ in 0..5_000 {
+                    // A bounded None did not commit. Retry at this test caller until all
+                    // 5,000 logical increments have an acknowledgement.
+                    while commits.len() < 5_000 {
                         if let Some(seq) = CELL.update(|p| {
                             p.a += 1;
                             p.b += 2;
                             p.a
                         }) {
                             commits.push(seq);
+                        } else {
+                            std::thread::yield_now();
                         }
                     }
                     commits
@@ -352,8 +356,8 @@ mod tests {
         // None promises no commit. Every acknowledged update must have published a distinct,
         // consecutive value, and the quiescent cell must contain exactly those updates.
         commits.sort_unstable();
-        let n = commits.len() as u64;
-        assert!(n > 0);
+        let n = 8 * 5_000;
+        assert_eq!(commits.len() as u64, n);
         assert!(commits.into_iter().eq(1..=n));
         assert_eq!(CELL.read(), Some(Pair { a: n, b: 2 * n, tag: 0 }));
     }
