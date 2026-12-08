@@ -205,11 +205,9 @@ pub fn write_glyph(
     if !output.iter().flatten().all(|x| x.is_finite()) {
         return Err(PoseError::NonFinite);
     }
-    for (bytes, value) in private[..64]
-        .chunks_exact_mut(4)
-        .zip(output.iter().flatten())
-    {
-        bytes.copy_from_slice(&value.to_le_bytes());
+    let (words, _) = private[..64].as_chunks_mut::<4>();
+    for (word, value) in words.iter_mut().zip(output.iter().flatten()) {
+        *word = value.to_le_bytes();
     }
     private[64..].copy_from_slice(&native[64..]);
     Ok(())
