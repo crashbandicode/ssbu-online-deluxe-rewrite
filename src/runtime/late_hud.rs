@@ -6,7 +6,7 @@
 use crate::late_hud::{self as m, LateHudV1};
 use std::sync::atomic::{AtomicU64, AtomicU8, AtomicUsize, Ordering};
 
-/// 0 not looked up yet or absent, 1 found, 2 refused for the boot.
+/// 0 not looked up yet or absent, 1 found, 2 invalid for the boot.
 static TABLE: AtomicU8 = AtomicU8::new(0);
 static BEGIN: AtomicUsize = AtomicUsize::new(0);
 static LATE: AtomicUsize = AtomicUsize::new(0);
@@ -154,7 +154,7 @@ pub(super) unsafe fn cancel(frame: u64, here: bool) {
 pub(super) fn status() -> String {
     let state = match TABLE.load(Ordering::Acquire) {
         1 => "found",
-        2 => "refused",
+        2 => "invalid",
         _ => "absent",
     };
     let hooks = if super::render_sequence::TRAINING_HOOKS.load(Ordering::Acquire) {
