@@ -7,6 +7,7 @@ pub mod config;
 pub mod config_store;
 mod connection_transport;
 pub mod coverage_profile;
+pub mod cursor_layout;
 pub mod cursor_uniform;
 pub mod diagnostics;
 pub mod dispatcher_backoff;

@@ -18,6 +18,7 @@ pub enum Reservation {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Leaf {
+    pub player: u8,
     pub pane: usize,
     pub resource: usize,
     pub reservation: Reservation,
@@ -34,6 +35,7 @@ pub enum LoadError {
 /// carry its CPU identities, offsets or GPU address to the next layout.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Slot {
+    pub player: u8,
     pub pane: usize,
     pub resource: usize,
     pub offset: u32,
@@ -45,6 +47,62 @@ pub struct Slot {
 pub struct LayoutPlan {
     slots: Vec<Slot>,
     pub backing_bytes: usize,
+}
+
+/// Owned by one loader generation, including when a later mode switch reuses
+/// the same layout. A new loader constructs a new admission even on address
+/// reuse. Draw hooks only borrow an admitted plan; they never initiate load.
+#[derive(Debug, Default)]
+pub enum LayoutAdmission {
+    #[default]
+    Unmeasured,
+    Native,
+    Declined(LoadError),
+    Planned(LayoutPlan),
+}
+
+impl LayoutAdmission {
+    pub fn prepare(
+        &mut self,
+        relocated: bool,
+        inventory: &impl Inventory,
+        alignment: usize,
+        page: usize,
+        report: impl FnOnce(LoadError),
+    ) {
+        if !relocated || !matches!(self, Self::Unmeasured) {
+            return;
+        }
+        *self = match LayoutPlan::load(true, inventory, alignment, page) {
+            Ok(Some(plan)) => Self::Planned(plan),
+            Ok(None) => Self::Native,
+            Err(reason) => {
+                report(reason);
+                Self::Declined(reason)
+            }
+        };
+    }
+
+    pub fn plan(&self) -> Option<&LayoutPlan> {
+        if let Self::Planned(plan) = self {
+            Some(plan)
+        } else {
+            None
+        }
+    }
+
+    /// Detach admitted metadata when leaving relocated mode. Its GPU owner
+    /// must retire any outstanding recordings separately. Keep a refusal
+    /// latched for this layout, even across a subsequent mode change.
+    pub fn detach(&mut self) -> Option<LayoutPlan> {
+        if !matches!(self, Self::Planned(_)) {
+            return None;
+        }
+        match std::mem::take(self) {
+            Self::Planned(plan) => Some(plan),
+            _ => unreachable!(),
+        }
+    }
 }
 
 fn aligned(n: usize, align: usize) -> Result<usize, LoadError> {
@@ -72,7 +130,7 @@ fn pack(
     let mut cursor = 0usize;
     let mut count = 0;
     layout.visit(&mut |leaf| {
-        if leaf.pane == 0 || leaf.resource == 0 {
+        if leaf.pane == 0 || leaf.resource == 0 || leaf.player >= 8 {
             return Err(LoadError::InvalidInventory);
         }
         let (extent, passes) = match leaf.reservation {
@@ -93,6 +151,7 @@ fn pack(
                 return Err(LoadError::OverBudget);
             }
             output(Slot {
+                player: leaf.player,
                 pane: leaf.pane,
                 resource: leaf.resource,
                 offset: start as u32,
@@ -181,6 +240,7 @@ mod tests {
 
     fn mat(resource: usize, extension: usize) -> Leaf {
         Leaf {
+            player: 0,
             pane: 1,
             resource,
             reservation: Reservation::Material { extension },
@@ -192,6 +252,7 @@ mod tests {
         let layout = [
             mat(4, 220),
             Leaf {
+                player: 1,
                 pane: 2,
                 resource: 5,
                 reservation: Reservation::Glyph { double: true },
@@ -267,5 +328,23 @@ mod tests {
             LayoutPlan::load(true, &[mat(4, 0); 2], 256, 4096).unwrap_err(),
             LoadError::InvalidInventory
         );
+    }
+
+    #[test]
+    fn over_budget_generation_reports_once_and_exposes_no_private_slots() {
+        let mut reports = 0;
+        let bad = [mat(7, 0), mat(9, LAYOUT_BUDGET - 560)];
+        for _generation in 0..2 {
+            let mut state = LayoutAdmission::default();
+            for mode in [false, true, true, false, true] {
+                state.prepare(mode, &bad, 256, 4096, |e| {
+                    assert_eq!(e, LoadError::OverBudget);
+                    reports += 1;
+                });
+                assert!(state.plan().is_none());
+                assert!(state.detach().is_none());
+            }
+        }
+        assert_eq!(reports, 2);
     }
 }
