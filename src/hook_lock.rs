@@ -302,11 +302,12 @@ mod tests {
         assert_eq!(*LOCK.lock().unwrap(), 8_000);
     }
 
+    #[repr(C)]
     #[derive(Clone, Copy, Debug, PartialEq)]
     struct Pair {
         a: u64,
         b: u64,
-        tag: u8,
+        tag: u64,
     }
 
     #[test]
@@ -323,18 +324,22 @@ mod tests {
     #[test]
     fn concurrent_updates_lose_nothing_and_reads_never_tear() {
         static CELL: SnapCell<Pair, 3> = SnapCell::new(Pair { a: 0, b: 0, tag: 0 });
-        std::thread::scope(|s| {
-            for _ in 0..8 {
+        let mut commits = std::thread::scope(|s| {
+            let writers: Vec<_> = (0..8).map(|_| {
                 s.spawn(|| {
+                    let mut commits = Vec::new();
                     for _ in 0..5_000 {
-                        CELL.update(|p| {
+                        if let Some(seq) = CELL.update(|p| {
                             p.a += 1;
                             p.b += 2;
-                        })
-                        .expect("an update gave up");
+                            p.a
+                        }) {
+                            commits.push(seq);
+                        }
                     }
-                });
-            }
+                    commits
+                })
+            }).collect();
             s.spawn(|| {
                 for _ in 0..20_000 {
                     if let Some(p) = CELL.read() {
@@ -342,8 +347,32 @@ mod tests {
                     }
                 }
             });
+            writers.into_iter().flat_map(|w| w.join().unwrap()).collect::<Vec<_>>()
         });
-        assert_eq!(CELL.read(), Some(Pair { a: 40_000, b: 80_000, tag: 0 }));
+        // None promises no commit. Every acknowledged update must have published a distinct,
+        // consecutive value, and the quiescent cell must contain exactly those updates.
+        commits.sort_unstable();
+        let n = commits.len() as u64;
+        assert!(n > 0);
+        assert!(commits.into_iter().eq(1..=n));
+        assert_eq!(CELL.read(), Some(Pair { a: n, b: 2 * n, tag: 0 }));
+    }
+
+    #[test]
+    fn bounded_update_can_lose_every_race_without_publishing_its_edit() {
+        let cell = SnapCell::<u64, 1>::new(0);
+        let mut wins = 0;
+        let lost = cell.update(|copy| {
+            *copy += 10_000;
+            // Schedule a competing commit between this attempt's snapshot and its CAS.
+            assert_eq!(cell.update(|live| *live += 1), Some(()));
+            wins += 1;
+        });
+        assert_eq!(lost, None);
+        assert_eq!(wins, UPDATE_TRIES);
+        assert_eq!(cell.read(), Some(wins as u64));
+        assert_eq!(cell.update(|v| *v += 1), Some(()));
+        assert_eq!(cell.read(), Some(wins as u64 + 1));
     }
 
     #[test]
