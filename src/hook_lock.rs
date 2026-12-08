@@ -18,8 +18,6 @@
 //! wait; no per-frame hook reaches the allocator).
 
 use std::cell::UnsafeCell;
-use std::marker::PhantomData;
-use std::mem::{size_of, MaybeUninit};
 use std::ops::{Deref, DerefMut};
 use std::sync::atomic::{fence, AtomicBool, AtomicU64, Ordering};
 use std::sync::{LockResult, TryLockError, TryLockResult};
@@ -129,7 +127,27 @@ const SLOTS: usize = 16;
 const READ_TRIES: usize = 64;
 const UPDATE_TRIES: usize = 256;
 
-/// A `Copy` value of at most `W` words that any thread reads and updates
+/// A snapshot is published as initialized integers, never as the object bytes
+/// of a `Copy` (which can include padding or an inactive enum payload).
+/// `decode_snapshot` runs only on a consistent copy of published words, after
+/// the cell's sequence check. For a tag, flag or length `encode_snapshot` does
+/// not write it returns `None`, never panics, so no typed value is built from
+/// one.
+pub trait Snapshot<const W: usize>: Copy {
+    fn encode_snapshot(&self) -> [u64; W];
+    fn decode_snapshot(words: &[u64; W]) -> Option<Self>;
+}
+
+/// A `bool` that `encode_snapshot` wrote as 0 or 1; any other word is `None`.
+pub const fn decode_flag(word: u64) -> Option<bool> {
+    match word {
+        0 => Some(false),
+        1 => Some(true),
+        _ => None,
+    }
+}
+
+/// A snapshot encoded in `W` words that any thread reads and updates
 /// without a lock. Each update copies the current value, changes the copy in
 /// a free slot and publishes it with one compare-and-swap of `current`; reads
 /// check the slot's sequence count around their copy.
@@ -138,31 +156,26 @@ const UPDATE_TRIES: usize = 256;
 /// race), so it must keep its effects in the value; the caller acts on the
 /// result after `update` returns. `read` and `update` give `None` only after
 /// [`READ_TRIES`] / [`UPDATE_TRIES`] lost races in a row, or with every slot
-/// taken; both are counted in [`skipped`].
-pub struct SnapCell<T: Copy, const W: usize> {
+/// taken; both are counted in [`skipped`]. An update whose value does not
+/// encode to words that decode back to that same encoding publishes nothing
+/// and gives a counted `None` at once, so every published encoding decodes.
+pub struct SnapCell<T: Snapshot<W>, const W: usize> {
     initial: T,
     /// 0 until the first update; then `version << 8 | slot`.
     current: AtomicU64,
     claimed: [AtomicBool; SLOTS],
     seq: [AtomicU64; SLOTS],
     words: [[AtomicU64; W]; SLOTS],
-    _value: PhantomData<T>,
 }
 
-// SAFETY: values move between threads only as copies of their words.
-unsafe impl<T: Copy + Send, const W: usize> Sync for SnapCell<T, W> {}
-unsafe impl<T: Copy + Send, const W: usize> Send for SnapCell<T, W> {}
-
-impl<T: Copy, const W: usize> SnapCell<T, W> {
+impl<T: Snapshot<W>, const W: usize> SnapCell<T, W> {
     pub const fn new(initial: T) -> Self {
-        assert!(size_of::<T>() <= W * 8, "SnapCell: W words are too few for T");
         Self {
             initial,
             current: AtomicU64::new(0),
             claimed: [const { AtomicBool::new(false) }; SLOTS],
             seq: [const { AtomicU64::new(0) }; SLOTS],
             words: [const { [const { AtomicU64::new(0) }; W] }; SLOTS],
-            _value: PhantomData,
         }
     }
 
@@ -186,33 +199,16 @@ impl<T: Copy, const W: usize> SnapCell<T, W> {
         {
             return None;
         }
-        let mut value = MaybeUninit::<T>::uninit();
-        // SAFETY: `buf` holds the bytes of a `T` that `write_slot` stored and
-        // nothing changed while they were copied (the checks above).
-        unsafe {
-            std::ptr::copy_nonoverlapping(
-                buf.as_ptr().cast::<u8>(),
-                value.as_mut_ptr().cast::<u8>(),
-                size_of::<T>(),
-            );
-            Some(value.assume_init())
-        }
+        // `update` publishes only encodings that decode; a `None` here is
+        // retried as a lost race, never unwrapped.
+        T::decode_snapshot(&buf)
     }
 
-    fn write_slot(&self, slot: usize, value: &T) {
-        let mut buf = [0u64; W];
-        // SAFETY: `buf` is at least `size_of::<T>()` bytes (asserted in `new`).
-        unsafe {
-            std::ptr::copy_nonoverlapping(
-                (value as *const T).cast::<u8>(),
-                buf.as_mut_ptr().cast::<u8>(),
-                size_of::<T>(),
-            );
-        }
+    fn write_slot(&self, slot: usize, words: &[u64; W]) {
         let seq = self.seq[slot].load(Ordering::Relaxed);
         self.seq[slot].store(seq.wrapping_add(1), Ordering::Relaxed);
         fence(Ordering::Release);
-        for (cell, word) in self.words[slot].iter().zip(buf) {
+        for (cell, &word) in self.words[slot].iter().zip(words) {
             cell.store(word, Ordering::Relaxed);
         }
         self.seq[slot].store(seq.wrapping_add(2), Ordering::Release);
@@ -243,7 +239,11 @@ impl<T: Copy, const W: usize> SnapCell<T, W> {
             let current = self.current.load(Ordering::Acquire);
             if let Some(mut next) = self.read_at(current) {
                 let out = change(&mut next);
-                self.write_slot(slot, &next);
+                let words = next.encode_snapshot();
+                if T::decode_snapshot(&words).is_none_or(|back| back.encode_snapshot() != words) {
+                    break;
+                }
+                self.write_slot(slot, &words);
                 let version = (current >> 8).wrapping_add(1).max(1);
                 if self
                     .current
@@ -302,11 +302,81 @@ mod tests {
         assert_eq!(*LOCK.lock().unwrap(), 8_000);
     }
 
+    #[repr(C)]
     #[derive(Clone, Copy, Debug, PartialEq)]
     struct Pair {
         a: u64,
         b: u64,
-        tag: u8,
+        tag: u64,
+    }
+
+    impl Snapshot<3> for Pair {
+        fn encode_snapshot(&self) -> [u64; 3] {
+            [self.a, self.b, self.tag]
+        }
+        fn decode_snapshot(&[a, b, tag]: &[u64; 3]) -> Option<Self> {
+            Some(Self { a, b, tag })
+        }
+    }
+
+    impl Snapshot<1> for u64 {
+        fn encode_snapshot(&self) -> [u64; 1] {
+            [*self]
+        }
+        fn decode_snapshot(&[value]: &[u64; 1]) -> Option<Self> {
+            Some(value)
+        }
+    }
+
+    /// Decodes only words below 100, and those modulo 50: 150 does not decode
+    /// and 60 decodes to a value that encodes as 10.
+    #[derive(Clone, Copy, Debug, PartialEq)]
+    struct Small(u64);
+
+    impl Snapshot<1> for Small {
+        fn encode_snapshot(&self) -> [u64; 1] {
+            [self.0]
+        }
+        fn decode_snapshot(&[word]: &[u64; 1]) -> Option<Self> {
+            (word < 100).then_some(Self(word % 50))
+        }
+    }
+
+    #[test]
+    fn an_update_publishes_only_an_encoding_that_decodes_back_to_itself() {
+        let cell = SnapCell::<Small, 1>::new(Small(1));
+        assert_eq!(cell.update(|v| v.0 = 7), Some(()));
+        let before = skipped();
+        let mut runs = 0;
+        assert_eq!(cell.update(|v| {
+            runs += 1;
+            v.0 = 150;
+        }), None);
+        assert_eq!(cell.update(|v| {
+            runs += 1;
+            v.0 = 60;
+        }), None);
+        // Refused at once, not retried, and counted.
+        assert_eq!(runs, 2);
+        assert!(skipped() >= before + 2);
+        assert_eq!(cell.read(), Some(Small(7)));
+        assert_eq!(cell.update(|v| v.0 += 1), Some(()));
+        assert_eq!(cell.read(), Some(Small(8)));
+    }
+
+    #[test]
+    fn published_words_that_do_not_decode_give_a_bounded_none_without_a_panic() {
+        let cell = SnapCell::<Small, 1>::new(Small(1));
+        // Words no update publishes, made current directly.
+        cell.claimed[3].store(true, Ordering::Release);
+        cell.write_slot(3, &[150]);
+        cell.current.store(1 << 8 | 3, Ordering::Release);
+        let before = skipped();
+        assert_eq!(cell.read(), None);
+        let mut runs = 0;
+        assert_eq!(cell.update(|_| runs += 1), None);
+        assert_eq!(runs, 0);
+        assert!(skipped() >= before + 2);
     }
 
     #[test]
@@ -323,18 +393,26 @@ mod tests {
     #[test]
     fn concurrent_updates_lose_nothing_and_reads_never_tear() {
         static CELL: SnapCell<Pair, 3> = SnapCell::new(Pair { a: 0, b: 0, tag: 0 });
-        std::thread::scope(|s| {
-            for _ in 0..8 {
+        let mut commits = std::thread::scope(|s| {
+            let writers: Vec<_> = (0..8).map(|_| {
                 s.spawn(|| {
-                    for _ in 0..5_000 {
-                        CELL.update(|p| {
+                    let mut commits = Vec::new();
+                    // A bounded None did not commit. Retry at this test caller until all
+                    // 5,000 logical increments have an acknowledgement.
+                    while commits.len() < 5_000 {
+                        if let Some(seq) = CELL.update(|p| {
                             p.a += 1;
                             p.b += 2;
-                        })
-                        .expect("an update gave up");
+                            p.a
+                        }) {
+                            commits.push(seq);
+                        } else {
+                            std::thread::yield_now();
+                        }
                     }
-                });
-            }
+                    commits
+                })
+            }).collect();
             s.spawn(|| {
                 for _ in 0..20_000 {
                     if let Some(p) = CELL.read() {
@@ -342,8 +420,32 @@ mod tests {
                     }
                 }
             });
+            writers.into_iter().flat_map(|w| w.join().unwrap()).collect::<Vec<_>>()
         });
-        assert_eq!(CELL.read(), Some(Pair { a: 40_000, b: 80_000, tag: 0 }));
+        // None promises no commit. Every acknowledged update must have published a distinct,
+        // consecutive value, and the quiescent cell must contain exactly those updates.
+        commits.sort_unstable();
+        let n = 8 * 5_000;
+        assert_eq!(commits.len() as u64, n);
+        assert!(commits.into_iter().eq(1..=n));
+        assert_eq!(CELL.read(), Some(Pair { a: n, b: 2 * n, tag: 0 }));
+    }
+
+    #[test]
+    fn bounded_update_can_lose_every_race_without_publishing_its_edit() {
+        let cell = SnapCell::<u64, 1>::new(0);
+        let mut wins = 0;
+        let lost = cell.update(|copy| {
+            *copy += 10_000;
+            // Schedule a competing commit between this attempt's snapshot and its CAS.
+            assert_eq!(cell.update(|live| *live += 1), Some(()));
+            wins += 1;
+        });
+        assert_eq!(lost, None);
+        assert_eq!(wins, UPDATE_TRIES);
+        assert_eq!(cell.read(), Some(wins as u64));
+        assert_eq!(cell.update(|v| *v += 1), Some(()));
+        assert_eq!(cell.read(), Some(wins as u64 + 1));
     }
 
     #[test]

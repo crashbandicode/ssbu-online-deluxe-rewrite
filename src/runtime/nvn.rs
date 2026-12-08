@@ -589,6 +589,7 @@ pub(super) fn write_status() {
             "lesslag_fields_skip={}",
             u8::from(super::renderer::lesslag_fields_skipped())
         );
+        let _ = writeln!(file, "{}", super::late_hud::status());
         let _ = writeln!(
             file,
             "{}",

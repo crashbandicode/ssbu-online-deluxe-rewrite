@@ -7,6 +7,9 @@ pub mod config;
 pub mod config_store;
 mod connection_transport;
 pub mod coverage_profile;
+pub mod cursor_layout;
+pub mod cursor_pose;
+pub mod cursor_uniform;
 pub mod diagnostics;
 pub mod dispatcher_backoff;
 pub mod fixed;
@@ -18,6 +21,7 @@ pub mod hook_chain;
 pub mod hook_lock;
 pub mod hud_place;
 mod imgui_host;
+pub mod late_hud;
 #[cfg(any(test, feature = "diag"))]
 pub mod label_feed;
 pub mod match_log;

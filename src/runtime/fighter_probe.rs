@@ -15,8 +15,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 static LOAD_ORIGINAL: AtomicUsize = AtomicUsize::new(0);
 static UNLOAD_ORIGINAL: AtomicUsize = AtomicUsize::new(0);
-/// The module load and unload hooks update it lock-free; 32 words hold an
-/// `Observation` (checked by `SnapCell::new`).
+/// The module load and unload hooks publish the encoded observation lock-free.
 static STATE: crate::hook_lock::SnapCell<fighter_probe::Observation, 32> =
     crate::hook_lock::SnapCell::new(fighter_probe::Observation::idle());
 
@@ -302,4 +301,3 @@ fn read_base(module: *mut Module) -> Option<u64> {
         Some(base)
     }
 }
-

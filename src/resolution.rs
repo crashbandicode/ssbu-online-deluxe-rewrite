@@ -382,7 +382,7 @@ const NO_TRANSITION: Transition = Transition {
     b: 0,
 };
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
 struct Slot {
     level: Level,
     generation: u16,
@@ -395,7 +395,7 @@ const EMPTY_SLOT: Slot = Slot {
     live: false,
 };
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct Policy {
     requested: Level,
     dynamic: bool,
@@ -413,6 +413,102 @@ pub struct Policy {
     outbox: [Transition; OUTBOX_CAP],
     outbox_len: u8,
     resets_applied: u32,
+}
+
+// Private word format: scalar header, one word per report slot, then two
+// words per transition (including entries outside the currently live slices).
+// No field's in-memory representation, including Option::None, is copied.
+impl crate::hook_lock::Snapshot<64> for Policy {
+    fn encode_snapshot(&self) -> [u64; 64] {
+        let mut words = [0; 64];
+        let [flags, counts, generation, counter, calls, resets, dimensions, body @ ..] = &mut words;
+        *flags = u64::from_le_bytes([
+            self.requested as u8,
+            self.applied.map_or(u8::MAX, |l| l as u8),
+            self.dynamic.into(),
+            self.dirty.into(),
+            self.cropped.into(),
+            self.crop.is_some().into(),
+            0,
+            0,
+        ]);
+        *counts = u64::from_le_bytes([
+            self.transition_len,
+            self.transition_dropped,
+            self.outbox_len,
+            0,
+            0,
+            0,
+            0,
+            0,
+        ]);
+        *generation = self.next_generation.into();
+        *counter = self.crop_counter.into();
+        *calls = self.original_calls.into();
+        *resets = self.resets_applied.into();
+        let (width, height) = self.crop.unwrap_or_default();
+        *dimensions = u64::from(width) | u64::from(height) << 32;
+
+        const { assert!(7 + REPORT_CAP + 2 * (TRANSITION_CAP + OUTBOX_CAP) <= 64) };
+        let (slots, events) = body.split_at_mut(REPORT_CAP);
+        for (dst, slot) in slots.iter_mut().zip(&self.slots) {
+            *dst =
+                u64::from(slot.generation) | (slot.level as u64) << 16 | u64::from(slot.live) << 24;
+        }
+        let (pairs, _) = events.as_chunks_mut::<2>();
+        for ([ab, kind], event) in pairs.iter_mut().zip(self.transitions.iter().chain(&self.outbox)) {
+            *ab = u64::from(event.a) | u64::from(event.b) << 32;
+            *kind = event.kind.into();
+        }
+        words
+    }
+
+    fn decode_snapshot(words: &[u64; 64]) -> Option<Self> {
+        use crate::hook_lock::decode_flag;
+        let [flags, counts, generation, counter, calls, resets, dimensions, body @ ..] = words;
+        let [requested, applied, dynamic, dirty, cropped, has_crop, _, _] = flags.to_le_bytes();
+        let [transition_len, transition_dropped, outbox_len, ..] = counts.to_le_bytes();
+        // `transitions()` and `outbox()` slice by these lengths.
+        if usize::from(transition_len) > TRANSITION_CAP || usize::from(outbox_len) > OUTBOX_CAP {
+            return None;
+        }
+        let (slot_words, events) = body.split_at(REPORT_CAP);
+        let mut slots = [EMPTY_SLOT; REPORT_CAP];
+        for (slot, &word) in slots.iter_mut().zip(slot_words) {
+            *slot = Slot {
+                generation: word as u16,
+                level: Level::from_u8((word >> 16) as u8)?,
+                live: decode_flag(word >> 24)?,
+            };
+        }
+        let event = |i: usize| Transition {
+            a: events[2 * i] as u32,
+            b: (events[2 * i] >> 32) as u32,
+            kind: events[2 * i + 1] as u8,
+        };
+        Some(Self {
+            requested: Level::from_u8(requested)?,
+            applied: match applied {
+                u8::MAX => None,
+                level => Some(Level::from_u8(level)?),
+            },
+            dynamic: decode_flag(dynamic.into())?,
+            dirty: decode_flag(dirty.into())?,
+            cropped: decode_flag(cropped.into())?,
+            crop: decode_flag(has_crop.into())?
+                .then_some((*dimensions as u32, (dimensions >> 32) as u32)),
+            crop_counter: *counter as u32,
+            original_calls: *calls as u32,
+            resets_applied: *resets as u32,
+            next_generation: *generation as u16,
+            slots,
+            transitions: std::array::from_fn(event),
+            outbox: std::array::from_fn(|i| event(TRANSITION_CAP + i)),
+            transition_len,
+            transition_dropped,
+            outbox_len,
+        })
+    }
 }
 
 impl Policy {
@@ -742,8 +838,7 @@ fn emit_transition(kind: u8, a: u32, b: u32) {
 /// The policy every hook shares, as a lock-free cell: an update copies it,
 /// changes the copy and publishes it with one compare-and-swap, so no thread
 /// waits on another, plugin threads included (ssbu-mod-playbook WORKFLOW,
-/// "Hooks never wait on a plugin thread"). 64 words hold a `Policy`
-/// (checked by `SnapCell::new`).
+/// "Hooks never wait on a plugin thread").
 static POLICY: crate::hook_lock::SnapCell<Policy, 64> = crate::hook_lock::SnapCell::new(Policy::initial());
 
 /// Runs `body` on the policy and publishes the result, then emits the
@@ -928,6 +1023,104 @@ pub fn rearm_fullscreen_reset(delay: IndexDelay, observed: ObservedCrop) -> bool
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn policy_snapshot_roundtrips_every_field() {
+        use std::mem::{align_of, size_of};
+        assert_eq!((size_of::<Policy>(), align_of::<Policy>()), (308, 4));
+        assert_eq!((size_of::<Slot>(), size_of::<Transition>()), (4, 12));
+        let cell = crate::hook_lock::SnapCell::new(Policy::initial());
+        let levels = [
+            Level::P1080,
+            Level::P900,
+            Level::P720,
+            Level::P576,
+            Level::P480,
+        ];
+        for i in 0..=levels.len() {
+            let next = Policy {
+                requested: levels[i % levels.len()],
+                applied: levels.get(i).copied(),
+                dynamic: i & 1 != 0,
+                dirty: i & 2 != 0,
+                cropped: i & 4 != 0,
+                slots: std::array::from_fn(|j| Slot {
+                    generation: 0xbe00 + j as u16,
+                    level: levels[(i + j) % levels.len()],
+                    live: (j + i) & 1 == 0,
+                }),
+                next_generation: 0x9876,
+                crop_counter: 0x8765_4321,
+                crop: [None, Some((0, 0)), Some((0x8765_4321, 0xfedc_ba98))][i % 3],
+                original_calls: 0xdead_beef,
+                resets_applied: 0x8bad_f00d,
+                transitions: std::array::from_fn(|j| Transition {
+                    kind: 1 + j as u8,
+                    a: u32::MAX - j as u32,
+                    b: j as u32,
+                }),
+                outbox: std::array::from_fn(|j| Transition {
+                    kind: 200 + j as u8,
+                    a: j as u32 + 10,
+                    b: 0x8000_0000 + j as u32,
+                }),
+                transition_len: 7,
+                transition_dropped: 249,
+                outbox_len: 3,
+            };
+            assert_eq!(cell.update(|p| *p = next), Some(()));
+            assert_eq!(cell.read(), Some(next));
+        }
+    }
+
+    #[test]
+    fn policy_decode_rejects_words_encode_never_writes_without_a_panic() {
+        use crate::hook_lock::Snapshot;
+        let mut sample = Policy::initial();
+        sample.applied = Some(Level::P720);
+        sample.crop = Some((1280, 720));
+        let good = sample.encode_snapshot();
+        assert_eq!(Policy::decode_snapshot(&good), Some(sample));
+        let with = |word: usize, byte: usize, value: u8| {
+            let mut words = good;
+            let mut bytes = words[word].to_le_bytes();
+            bytes[byte] = value;
+            words[word] = u64::from_le_bytes(bytes);
+            Policy::decode_snapshot(&words)
+        };
+        // Levels (requested, applied, first slot), flags (four, first slot
+        // live) and the two lengths past their caps.
+        for (word, byte, value) in [
+            (0, 0, 5),
+            (0, 0, u8::MAX),
+            (0, 1, 5),
+            (0, 1, 0xfe),
+            (7, 2, 5),
+            (0, 2, 2),
+            (0, 3, 2),
+            (0, 4, 0x80),
+            (0, 5, 2),
+            (7, 3, 2),
+            (7, 4, 1),
+            (1, 0, TRANSITION_CAP as u8 + 1),
+            (1, 2, OUTBOX_CAP as u8 + 1),
+        ] {
+            assert_eq!(with(word, byte, value), None, "word {word} byte {byte} = {value}");
+        }
+        assert_eq!(with(0, 1, u8::MAX).map(|p| p.applied), Some(None));
+        assert_eq!(with(1, 0, TRANSITION_CAP as u8).map(|p| p.transitions().len()), Some(TRANSITION_CAP));
+        assert_eq!(with(1, 2, OUTBOX_CAP as u8).map(|p| p.outbox().len()), Some(OUTBOX_CAP));
+        // No single flipped bit panics the decode or the accessors of a value it accepts.
+        for word in 0..64 {
+            for bit in 0..64 {
+                let mut flipped = good;
+                flipped[word] ^= 1 << bit;
+                if let Some(policy) = Policy::decode_snapshot(&flipped) {
+                    std::hint::black_box((policy.transitions(), policy.outbox(), policy.status()));
+                }
+            }
+        }
+    }
 
     fn token(result: PushResult) -> ReportToken {
         match result {
