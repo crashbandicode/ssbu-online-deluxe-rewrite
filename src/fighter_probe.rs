@@ -112,25 +112,26 @@ impl crate::hook_lock::Snapshot<32> for Observation {
         words
     }
 
-    fn decode_snapshot(words: &[u64; 32]) -> Self {
+    fn decode_snapshot(words: &[u64; 32]) -> Option<Self> {
+        use crate::hook_lock::decode_flag;
         let [generation, module, base, symbol, offset, flags, pairs @ ..] = words;
         let [state, lookup, symbol_readable, site_readable, cross_check, ..] = flags.to_le_bytes();
         use ObserveState::*;
         const STATES: [ObserveState; 5] = [Idle, Observed, LookupMiss, Unmapped, Unloaded];
-        Self {
+        Some(Self {
             generation: *generation as u32,
             module: *module,
             base: *base,
             symbol: *symbol,
             offset: *offset,
-            state: STATES[state as usize],
-            lookup_ok: lookup != 0,
-            symbol_readable: symbol_readable != 0,
-            site_readable: site_readable != 0,
-            offset_matches_cross_check: cross_check != 0,
+            state: *STATES.get(usize::from(state))?,
+            lookup_ok: decode_flag(lookup.into())?,
+            symbol_readable: decode_flag(symbol_readable.into())?,
+            site_readable: decode_flag(site_readable.into())?,
+            offset_matches_cross_check: decode_flag(cross_check.into())?,
             symbol_words: std::array::from_fn(|i| pairs[i] as u32),
             site_words: std::array::from_fn(|i| (pairs[i] >> 32) as u32),
-        }
+        })
     }
 }
 
@@ -434,6 +435,33 @@ mod tests {
             };
             assert_eq!(cell.update(|obs| *obs = next), Some(()));
             assert_eq!(cell.read(), Some(next));
+        }
+    }
+
+    #[test]
+    fn observation_decode_rejects_words_encode_never_writes_without_a_panic() {
+        use crate::hook_lock::Snapshot;
+        let sample = Observation {
+            state: ObserveState::Unloaded,
+            lookup_ok: true,
+            ..Observation::idle()
+        };
+        let good = sample.encode_snapshot();
+        assert_eq!(Observation::decode_snapshot(&good), Some(sample));
+        // The state tag, then each flag.
+        for (byte, value) in [(0, 5), (0, u8::MAX), (1, 2), (2, 2), (3, 0x80), (4, 2)] {
+            let mut words = good;
+            let mut bytes = words[5].to_le_bytes();
+            bytes[byte] = value;
+            words[5] = u64::from_le_bytes(bytes);
+            assert_eq!(Observation::decode_snapshot(&words), None, "flags byte {byte} = {value}");
+        }
+        for word in 0..32 {
+            for bit in 0..64 {
+                let mut flipped = good;
+                flipped[word] ^= 1 << bit;
+                std::hint::black_box(Observation::decode_snapshot(&flipped));
+            }
         }
     }
     use crate::diagnostics::Code;

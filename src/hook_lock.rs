@@ -129,10 +129,22 @@ const UPDATE_TRIES: usize = 256;
 
 /// A snapshot is published as initialized integers, never as the object bytes
 /// of a `Copy` (which can include padding or an inactive enum payload).
-/// `decode_snapshot` receives a consistent encoding produced by `encode_snapshot`.
+/// `decode_snapshot` runs only on a consistent copy of published words, after
+/// the cell's sequence check. For a tag, flag or length `encode_snapshot` does
+/// not write it returns `None`, never panics, so no typed value is built from
+/// one.
 pub trait Snapshot<const W: usize>: Copy {
     fn encode_snapshot(&self) -> [u64; W];
-    fn decode_snapshot(words: &[u64; W]) -> Self;
+    fn decode_snapshot(words: &[u64; W]) -> Option<Self>;
+}
+
+/// A `bool` that `encode_snapshot` wrote as 0 or 1; any other word is `None`.
+pub const fn decode_flag(word: u64) -> Option<bool> {
+    match word {
+        0 => Some(false),
+        1 => Some(true),
+        _ => None,
+    }
 }
 
 /// A snapshot encoded in `W` words that any thread reads and updates
@@ -144,7 +156,9 @@ pub trait Snapshot<const W: usize>: Copy {
 /// race), so it must keep its effects in the value; the caller acts on the
 /// result after `update` returns. `read` and `update` give `None` only after
 /// [`READ_TRIES`] / [`UPDATE_TRIES`] lost races in a row, or with every slot
-/// taken; both are counted in [`skipped`].
+/// taken; both are counted in [`skipped`]. An update whose value does not
+/// encode to words that decode back to that same encoding publishes nothing
+/// and gives a counted `None` at once, so every published encoding decodes.
 pub struct SnapCell<T: Snapshot<W>, const W: usize> {
     initial: T,
     /// 0 until the first update; then `version << 8 | slot`.
@@ -185,15 +199,16 @@ impl<T: Snapshot<W>, const W: usize> SnapCell<T, W> {
         {
             return None;
         }
-        Some(T::decode_snapshot(&buf))
+        // `update` publishes only encodings that decode; a `None` here is
+        // retried as a lost race, never unwrapped.
+        T::decode_snapshot(&buf)
     }
 
-    fn write_slot(&self, slot: usize, value: &T) {
-        let buf = value.encode_snapshot();
+    fn write_slot(&self, slot: usize, words: &[u64; W]) {
         let seq = self.seq[slot].load(Ordering::Relaxed);
         self.seq[slot].store(seq.wrapping_add(1), Ordering::Relaxed);
         fence(Ordering::Release);
-        for (cell, word) in self.words[slot].iter().zip(buf) {
+        for (cell, &word) in self.words[slot].iter().zip(words) {
             cell.store(word, Ordering::Relaxed);
         }
         self.seq[slot].store(seq.wrapping_add(2), Ordering::Release);
@@ -224,7 +239,11 @@ impl<T: Snapshot<W>, const W: usize> SnapCell<T, W> {
             let current = self.current.load(Ordering::Acquire);
             if let Some(mut next) = self.read_at(current) {
                 let out = change(&mut next);
-                self.write_slot(slot, &next);
+                let words = next.encode_snapshot();
+                if T::decode_snapshot(&words).is_none_or(|back| back.encode_snapshot() != words) {
+                    break;
+                }
+                self.write_slot(slot, &words);
                 let version = (current >> 8).wrapping_add(1).max(1);
                 if self
                     .current
@@ -295,8 +314,8 @@ mod tests {
         fn encode_snapshot(&self) -> [u64; 3] {
             [self.a, self.b, self.tag]
         }
-        fn decode_snapshot(&[a, b, tag]: &[u64; 3]) -> Self {
-            Self { a, b, tag }
+        fn decode_snapshot(&[a, b, tag]: &[u64; 3]) -> Option<Self> {
+            Some(Self { a, b, tag })
         }
     }
 
@@ -304,9 +323,60 @@ mod tests {
         fn encode_snapshot(&self) -> [u64; 1] {
             [*self]
         }
-        fn decode_snapshot(&[value]: &[u64; 1]) -> Self {
-            value
+        fn decode_snapshot(&[value]: &[u64; 1]) -> Option<Self> {
+            Some(value)
         }
+    }
+
+    /// Decodes only words below 100, and those modulo 50: 150 does not decode
+    /// and 60 decodes to a value that encodes as 10.
+    #[derive(Clone, Copy, Debug, PartialEq)]
+    struct Small(u64);
+
+    impl Snapshot<1> for Small {
+        fn encode_snapshot(&self) -> [u64; 1] {
+            [self.0]
+        }
+        fn decode_snapshot(&[word]: &[u64; 1]) -> Option<Self> {
+            (word < 100).then_some(Self(word % 50))
+        }
+    }
+
+    #[test]
+    fn an_update_publishes_only_an_encoding_that_decodes_back_to_itself() {
+        let cell = SnapCell::<Small, 1>::new(Small(1));
+        assert_eq!(cell.update(|v| v.0 = 7), Some(()));
+        let before = skipped();
+        let mut runs = 0;
+        assert_eq!(cell.update(|v| {
+            runs += 1;
+            v.0 = 150;
+        }), None);
+        assert_eq!(cell.update(|v| {
+            runs += 1;
+            v.0 = 60;
+        }), None);
+        // Refused at once, not retried, and counted.
+        assert_eq!(runs, 2);
+        assert!(skipped() >= before + 2);
+        assert_eq!(cell.read(), Some(Small(7)));
+        assert_eq!(cell.update(|v| v.0 += 1), Some(()));
+        assert_eq!(cell.read(), Some(Small(8)));
+    }
+
+    #[test]
+    fn published_words_that_do_not_decode_give_a_bounded_none_without_a_panic() {
+        let cell = SnapCell::<Small, 1>::new(Small(1));
+        // Words no update publishes, made current directly.
+        cell.claimed[3].store(true, Ordering::Release);
+        cell.write_slot(3, &[150]);
+        cell.current.store(1 << 8 | 3, Ordering::Release);
+        let before = skipped();
+        assert_eq!(cell.read(), None);
+        let mut runs = 0;
+        assert_eq!(cell.update(|_| runs += 1), None);
+        assert_eq!(runs, 0);
+        assert!(skipped() >= before + 2);
     }
 
     #[test]
