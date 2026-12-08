@@ -455,12 +455,10 @@ impl crate::hook_lock::Snapshot<64> for Policy {
             *dst =
                 u64::from(slot.generation) | (slot.level as u64) << 16 | u64::from(slot.live) << 24;
         }
-        for (dst, event) in events
-            .chunks_exact_mut(2)
-            .zip(self.transitions.iter().chain(&self.outbox))
-        {
-            dst[0] = u64::from(event.a) | u64::from(event.b) << 32;
-            dst[1] = event.kind.into();
+        let (pairs, _) = events.as_chunks_mut::<2>();
+        for ([ab, kind], event) in pairs.iter_mut().zip(self.transitions.iter().chain(&self.outbox)) {
+            *ab = u64::from(event.a) | u64::from(event.b) << 32;
+            *kind = event.kind.into();
         }
         words
     }
