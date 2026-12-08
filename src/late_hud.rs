@@ -4,8 +4,8 @@
 //! sample, trail the models. TrainingRooms exports `SYMBOL`. When it accepts a
 //! frame (`begin`, in the game's Draw job instead of the Training pass's Draw),
 //! Deluxe holds that pass's Draw and close, has TrainingRooms redraw the shapes
-//! for the new sample after the fighter work (`late`), then draws and closes
-//! the pass itself. A held frame that does not reach the relocated work is
+//! for the new sample after the fighter work (`late`), recalculates the holder
+//! it names, then draws and closes the pass itself. A held frame that does not reach the relocated work is
 //! drawn without the redraw (`cancel`). Pure: Deluxe's copy of the table, its
 //! acceptance and the per-site decisions; `runtime::late_hud` and
 //! `runtime::render_sequence` run them.
@@ -25,8 +25,8 @@ pub struct LateHudV1 {
     /// will redraw this frame late.
     pub begin: unsafe extern "C" fn(frame: u64) -> u32,
     /// The main thread after the relocated fighter work, before the Training
-    /// pass is drawn: 1 when redrawn.
-    pub late: unsafe extern "C" fn(frame: u64) -> u32,
+    /// pass is drawn: the UI holder whose layout was redrawn, or 0.
+    pub late: unsafe extern "C" fn(frame: u64) -> usize,
     /// A begun frame is drawn without `late`.
     pub cancel: unsafe extern "C" fn(frame: u64),
 }
@@ -78,6 +78,12 @@ pub fn finish(held: u64, late: Option<u64>) -> Finish {
     }
 }
 
+/// Whether `holder` is one of the Training draw list's `holders` (the list
+/// `main+0x3785da0` closes, at `manager + 0x18 + kind * 0x18`); 0 is none.
+pub fn listed(holders: &[usize], holder: usize) -> bool {
+    holder != 0 && holders.contains(&holder)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -113,6 +119,14 @@ mod tests {
             Close::DrawHere { cancel: 6 },
             "another frame's hold is still drawn"
         );
+    }
+
+    #[test]
+    fn late_hud_recalculates_only_a_listed_holder() {
+        assert!(listed(&[0x100, 0x200], 0x200));
+        assert!(!listed(&[0x100, 0x200], 0x300), "a holder off the list");
+        assert!(!listed(&[0x100, 0], 0), "0 is no redraw");
+        assert!(!listed(&[], 0x100));
     }
 
     #[test]

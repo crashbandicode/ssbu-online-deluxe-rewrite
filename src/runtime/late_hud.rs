@@ -19,12 +19,14 @@ static PASS_FRAME: AtomicU64 = AtomicU64::new(0);
 static PASS_MANAGER: AtomicUsize = AtomicUsize::new(0);
 static PASS_WRAPPER: [AtomicU64; 4] = [const { AtomicU64::new(0) }; 4];
 static PASS_FLAG: AtomicU64 = AtomicU64::new(0);
-/// `renderer-status.txt`: frames held, redrawn late, drawn at the close site,
-/// cancelled after a skipped relocation.
-static COUNTS: [AtomicU64; 4] = [const { AtomicU64::new(0) }; 4];
+/// `renderer-status.txt`: frames held, redrawn and recalculated late, drawn at
+/// the close site, cancelled after a skipped relocation, and redrawn holders
+/// left as the walk drew them because they were not on the Training list.
+static COUNTS: [AtomicU64; 5] = [const { AtomicU64::new(0) }; 5];
 
 type Get = unsafe extern "C" fn() -> *const LateHudV1;
 type Begin = unsafe extern "C" fn(u64) -> u32;
+type Late = unsafe extern "C" fn(u64) -> usize;
 type Cancel = unsafe extern "C" fn(u64);
 
 /// Diagnostics thread, every iteration (half a second).
@@ -126,15 +128,15 @@ pub(super) fn take_pass() -> Option<Held> {
     })
 }
 
-/// TrainingRooms' redraw of a held frame.
-pub(super) unsafe fn late(frame: u64) {
-    let Some(late) = entry(&LATE) else {
-        return;
-    };
-    let late: Begin = std::mem::transmute(late);
-    if late(frame) == 1 {
-        COUNTS[1].fetch_add(1, Ordering::Relaxed);
-    }
+/// TrainingRooms' redraw of a held frame: the holder it redrew, if any.
+pub(super) unsafe fn late(frame: u64) -> Option<usize> {
+    let late: Late = std::mem::transmute(entry(&LATE)?);
+    Some(late(frame)).filter(|&holder| holder != 0)
+}
+
+/// A redrawn holder was recalculated, or refused.
+pub(super) fn note_recalculated(done: bool) {
+    COUNTS[if done { 1 } else { 4 }].fetch_add(1, Ordering::Relaxed);
 }
 
 /// A begun frame drawn without the redraw: at the close site (`here`) or after
@@ -160,11 +162,11 @@ pub(super) fn status() -> String {
     } else {
         "declined"
     };
-    let [held, late, here, cancelled] =
+    let [held, late, here, cancelled, refused] =
         COUNTS.each_ref().map(|count| count.load(Ordering::Relaxed));
     format!(
         "late_hud={state}\nlate_hud_hooks={hooks}\nlate_hud_held={held}\n\
          late_hud_redrawn={late}\nlate_hud_drawn_at_close={here}\n\
-         late_hud_cancelled={cancelled}"
+         late_hud_cancelled={cancelled}\nlate_hud_unlisted={refused}"
     )
 }

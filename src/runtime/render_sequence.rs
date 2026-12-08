@@ -23,6 +23,18 @@ const TRAINING_CLOSE: usize = 0x374c418;
 const DRAW_KIND: usize = 0x3785bf0;
 const CLOSE_KIND: usize = 0x3785da0;
 const TRAINING_KIND: u32 = 1;
+/// The manager's per-kind holder lists, `[begin, end)` at `+0x18 + kind * 0x18`
+/// (`CLOSE_KIND`'s `madd` and `ldp`): the offset and the stride are both 0x18.
+const KIND_LISTS: usize = 0x18;
+/// The UI walk's recalculation of one holder (`main+0x375efa4..0x375efd0`):
+/// its DrawInfo at `+0x50`, layout at `+0x458`, Calculate in vtable slot
+/// `0x98`, and the buffer map, unmap and finish around it.
+const HOLDER_DRAW_INFO: usize = 0x50;
+const HOLDER_LAYOUT: usize = 0x458;
+const CALCULATE_SLOT: usize = 0x98;
+const MAP_BUFFER: usize = 0x44cb0;
+const UNMAP_BUFFER: usize = 0x44d00;
+const FINISH_BUFFER: usize = 0x44d40;
 
 static FRAME_ACTIVE: AtomicBool = AtomicBool::new(false);
 static MODEL_ORIGINAL: AtomicUsize = AtomicUsize::new(0);
@@ -57,6 +69,9 @@ type InitFn = unsafe extern "C" fn(*mut u8, *const (), u32, i32);
 type WaitFn = unsafe extern "C" fn(u32, *mut u32);
 type DrawFn = unsafe extern "C" fn(*mut u8, u32);
 type CloseFn = unsafe extern "C" fn(*mut u8, u32, *const u64, u32);
+type BufferFn = unsafe extern "C" fn(*mut u8, u32);
+type UnmapFn = unsafe extern "C" fn(*mut u8);
+type CalculateFn = unsafe extern "C" fn(*mut u8, *mut u8, u32);
 
 unsafe fn draw_kind(manager: *mut u8, kind: u32) {
     let f: DrawFn = std::mem::transmute(base() + DRAW_KIND);
@@ -156,16 +171,54 @@ unsafe fn deluxe_rewrite_training_close(ctx: &InlineCtx) {
     }
 }
 
+/// The UI walk's own sequence for one holder (`main+0x375efa4..0x375efd0`)
+/// without its buffer-slot select: map the buffer the walk filled this frame,
+/// Calculate the layout, unmap, finish. Only for a holder on `manager`'s
+/// Training draw list whose Draw is still held.
+unsafe fn recalculate(manager: *mut u8, holder: usize) -> bool {
+    let list = manager
+        .add(KIND_LISTS + TRAINING_KIND as usize * KIND_LISTS)
+        .cast::<*const usize>();
+    let (begin, end) = (*list, *list.add(1));
+    let holders = if begin.is_null() || end < begin {
+        &[][..]
+    } else {
+        std::slice::from_raw_parts(begin, end.offset_from(begin) as usize)
+    };
+    if !crate::late_hud::listed(holders, holder) {
+        return false;
+    }
+    let layout = *((holder + HOLDER_LAYOUT) as *const *mut u8);
+    if layout.is_null() {
+        return false;
+    }
+    let info = (holder + HOLDER_DRAW_INFO) as *mut u8;
+    let map: BufferFn = std::mem::transmute(base() + MAP_BUFFER);
+    let unmap: UnmapFn = std::mem::transmute(base() + UNMAP_BUFFER);
+    let finish: BufferFn = std::mem::transmute(base() + FINISH_BUFFER);
+    let vtable = *layout.cast::<*const usize>();
+    let calculate: CalculateFn = std::mem::transmute(*vtable.add(CALCULATE_SLOT / 8));
+    map(info, 0);
+    calculate(layout, info, 0);
+    unmap(info);
+    finish(info, 0);
+    true
+}
+
 /// The held Training pass, on every post-scene path: redrawn by TrainingRooms
-/// when this frame ran the fighter work (`late`), then drawn and closed before
-/// the queue is submitted.
+/// when this frame ran the fighter work (`late`) and its holder recalculated,
+/// then drawn and closed before the queue is submitted.
 unsafe fn finish_training(late: Option<u64>) {
     use crate::late_hud::Finish;
     let Some(pass) = super::late_hud::take_pass() else {
         return;
     };
     match crate::late_hud::finish(pass.frame, late) {
-        Finish::Late(frame) => super::late_hud::late(frame),
+        Finish::Late(frame) => {
+            if let Some(holder) = super::late_hud::late(frame) {
+                super::late_hud::note_recalculated(recalculate(pass.manager, holder));
+            }
+        }
         Finish::Cancel(frame) => super::late_hud::cancel(frame, false),
     }
     draw_kind(pass.manager, TRAINING_KIND);
@@ -300,8 +353,9 @@ pub(super) fn preflight() -> bool {
     }
 }
 
-/// The Training pass sites and the two functions their BLs call. A mismatch
-/// leaves the pass at the game's own sites.
+/// The Training pass sites, the two functions their BLs call, the kind list
+/// `CLOSE_KIND` reads and the walk's holder recalculation. A mismatch leaves
+/// the pass at the game's own sites.
 fn training_preflight() -> bool {
     let signatures = [
         (TRAINING_DRAW - 4, 0x320003e1), // orr w1, wzr, #1
@@ -312,6 +366,20 @@ fn training_preflight() -> bool {
         (DRAW_KIND + 4, 0xa90167fa),
         (CLOSE_KIND, 0xd10183ff),
         (CLOSE_KIND + 4, 0xa90357f6),
+        (0x3785dc4, 0x9b090109), // madd x9, x8, x9 (0x18), x0
+        (0x3785dc8, 0xa941a52a), // ldp x10, x9, [x9, #0x18]
+        (0x375ef00, 0xf9422ee0), // ldr x0, [x23, #0x458]
+        (0x375ef90, 0x910142f3), // add x19, x23, #0x50
+        (0x375efa4, 0x97239743), // bl MAP_BUFFER
+        (0x375efb0, 0xf9404d08), // ldr x8, [x8, #0x98]
+        (0x375efc4, 0x9723974f), // bl UNMAP_BUFFER
+        (0x375efd0, 0x9723975c), // bl FINISH_BUFFER
+        (MAP_BUFFER, 0xa9be4ff4),
+        (MAP_BUFFER + 4, 0xa9017bfd),
+        (UNMAP_BUFFER, 0xf81e0ff3),
+        (UNMAP_BUFFER + 4, 0xa9017bfd),
+        (FINISH_BUFFER, 0xf9406408),
+        (FINISH_BUFFER + 4, 0xb4000048),
     ];
     unsafe {
         signatures
