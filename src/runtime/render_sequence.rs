@@ -16,6 +16,13 @@ const FIGHTER_WORKER: usize = 0x374f600;
 const MANAGER: usize = 0x5333120;
 const QUEUE: usize = 0x5333558;
 const TLS: usize = 0x5333f58;
+/// The Draw job's Draw of the Training pass (render kind 1), on the game's second worker.
+const TRAINING_DRAW: usize = 0x374d8e4;
+/// The main thread's close of the Training pass.
+const TRAINING_CLOSE: usize = 0x374c418;
+const DRAW_KIND: usize = 0x3785bf0;
+const CLOSE_KIND: usize = 0x3785da0;
+const TRAINING_KIND: u32 = 1;
 
 static FRAME_ACTIVE: AtomicBool = AtomicBool::new(false);
 static MODEL_ORIGINAL: AtomicUsize = AtomicUsize::new(0);
@@ -32,6 +39,8 @@ static FRAME_UNLOAD_EPOCH: AtomicU64 = AtomicU64::new(0);
 static QUIET_UNTIL_FRAME: AtomicU64 = AtomicU64::new(0);
 /// Post-scene passes that skipped the relocated work (`renderer-status.txt`).
 pub(super) static GUARD_SKIPS: AtomicU64 = AtomicU64::new(0);
+/// The Training pass hooks for TrainingRooms' late HUD step passed their signatures and installed.
+pub(super) static TRAINING_HOOKS: AtomicBool = AtomicBool::new(false);
 
 /// Called from the module-unload hook for every module. See
 /// `crate::teardown_guard` for why the relocation must not run on a frame
@@ -46,6 +55,18 @@ unsafe fn base() -> usize {
 type ModelFn = unsafe extern "C" fn(*mut u8);
 type InitFn = unsafe extern "C" fn(*mut u8, *const (), u32, i32);
 type WaitFn = unsafe extern "C" fn(u32, *mut u32);
+type DrawFn = unsafe extern "C" fn(*mut u8, u32);
+type CloseFn = unsafe extern "C" fn(*mut u8, u32, *const u64, u32);
+
+unsafe fn draw_kind(manager: *mut u8, kind: u32) {
+    let f: DrawFn = std::mem::transmute(base() + DRAW_KIND);
+    f(manager, kind);
+}
+
+unsafe fn close_kind(manager: *mut u8, kind: u32, wrapper: *const u64, flag: u32) {
+    let f: CloseFn = std::mem::transmute(base() + CLOSE_KIND);
+    f(manager, kind, wrapper, flag);
+}
 
 unsafe fn initialize(record: *mut u8, function: *const (), a: u32, b: i32) {
     let f: InitFn = std::mem::transmute(base() + INIT_WORKER);
@@ -64,24 +85,28 @@ unsafe fn update_models(manager: *mut u8) {
     original(manager);
 }
 
-#[skyline::hook(offset = RECORD_FIGHTERS, inline)]
-unsafe fn deluxe_rewrite_record_fighters(ctx: &InlineCtx) {
+/// Whether this frame relocates the fighter work. Inside the quiet window after
+/// a module unload the game keeps its own ordering for the whole frame (model
+/// update and recording at their original sites, no deferred dispatch).
+fn relocation_active() -> bool {
     let decision = crate::render_policy::load_decision();
-    // One present-thread snapshot. Later dispatch and post-scene hooks read the latch.
-    // Inside the quiet window after a module unload the game keeps its own
-    // ordering for the whole frame (model update and recording at their
-    // original sites, no deferred dispatch).
     let quiet = !crate::teardown_guard::relocation_allowed(
         SCENE_FRAMES.load(Ordering::Relaxed),
         QUIET_UNTIL_FRAME.load(Ordering::Acquire),
     );
-    FRAME_UNLOAD_EPOCH.store(UNLOAD_EPOCH.load(Ordering::Acquire), Ordering::Release);
-    let active = !quiet
+    !quiet
         && if decision.live {
             decision.render_opts
         } else {
             super::renderer::mode().render_opts()
-        };
+        }
+}
+
+#[skyline::hook(offset = RECORD_FIGHTERS, inline)]
+unsafe fn deluxe_rewrite_record_fighters(ctx: &InlineCtx) {
+    // One present-thread snapshot. Later dispatch and post-scene hooks read the latch.
+    let active = relocation_active();
+    FRAME_UNLOAD_EPOCH.store(UNLOAD_EPOCH.load(Ordering::Acquire), Ordering::Release);
     super::api_trace::mark_thread(crate::capture::KIND_RECORD_FIGHTERS, i32::from(active));
     FRAME_ACTIVE.store(active, Ordering::Release);
     if !active {
@@ -93,6 +118,58 @@ unsafe fn deluxe_rewrite_record_fighters(ctx: &InlineCtx) {
             ctx.registers[3].w() as i32,
         );
     }
+}
+
+/// The Draw job runs before the latch, so it asks the latch's own question for
+/// this frame. TrainingRooms takes the frame (`crate::late_hud`) or the game's
+/// Draw runs here; replaces precisely the original BL.
+#[skyline::hook(offset = TRAINING_DRAW, inline)]
+unsafe fn deluxe_rewrite_training_draw(ctx: &InlineCtx) {
+    if !super::late_hud::begin(SCENE_FRAMES.load(Ordering::Relaxed), relocation_active) {
+        draw_kind(ctx.registers[0].x() as *mut u8, ctx.registers[1].w());
+    }
+}
+
+/// The Draw job has joined. A taken frame that relocates keeps its Draw and
+/// close for after the fighter work; otherwise the pass is drawn here when it
+/// was not, then closed. Replaces precisely the original BL.
+#[skyline::hook(offset = TRAINING_CLOSE, inline)]
+unsafe fn deluxe_rewrite_training_close(ctx: &InlineCtx) {
+    use crate::late_hud::Close;
+    let manager = ctx.registers[0].x() as *mut u8;
+    let kind = ctx.registers[1].w();
+    let wrapper = ctx.registers[2].x() as *const u64;
+    let flag = ctx.registers[3].w();
+    let frame = SCENE_FRAMES.load(Ordering::Relaxed);
+    match crate::late_hud::close(
+        super::late_hud::take_held(),
+        frame,
+        FRAME_ACTIVE.load(Ordering::Acquire),
+    ) {
+        Close::Here => close_kind(manager, kind, wrapper, flag),
+        Close::Hold => super::late_hud::hold(frame, manager, wrapper, flag),
+        Close::DrawHere { cancel } => {
+            super::late_hud::cancel(cancel, true);
+            draw_kind(manager, kind);
+            close_kind(manager, kind, wrapper, flag);
+        }
+    }
+}
+
+/// The held Training pass, on every post-scene path: redrawn by TrainingRooms
+/// when this frame ran the fighter work (`late`), then drawn and closed before
+/// the queue is submitted.
+unsafe fn finish_training(late: Option<u64>) {
+    use crate::late_hud::Finish;
+    let Some(pass) = super::late_hud::take_pass() else {
+        return;
+    };
+    match crate::late_hud::finish(pass.frame, late) {
+        Finish::Late(frame) => super::late_hud::late(frame),
+        Finish::Cancel(frame) => super::late_hud::cancel(frame, false),
+    }
+    draw_kind(pass.manager, TRAINING_KIND);
+    close_kind(pass.manager, TRAINING_KIND, pass.wrapper.as_ptr(), pass.flag);
 }
 
 #[skyline::hook(offset = DISPATCH, inline)]
@@ -150,6 +227,7 @@ unsafe fn deluxe_rewrite_post_scene(_: &InlineCtx) {
     super::api_trace::mark_thread(crate::capture::KIND_POST_SCENE, i32::from(active));
     let scene_frame = SCENE_FRAMES.fetch_add(1, Ordering::Relaxed);
     if !active {
+        finish_training(None);
         return;
     }
     // A module unloaded during this frame's scene update: the fighters the
@@ -164,6 +242,7 @@ unsafe fn deluxe_rewrite_post_scene(_: &InlineCtx) {
         );
         GUARD_SKIPS.fetch_add(1, Ordering::Relaxed);
         record(Code::RenderTeardownGuard, epoch, scene_frame);
+        finish_training(None);
         submit_queue();
         FRAMES.fetch_add(1, Ordering::Relaxed);
         return;
@@ -187,6 +266,7 @@ unsafe fn deluxe_rewrite_post_scene(_: &InlineCtx) {
         let wait: WaitFn = std::mem::transmute(base() + WAIT_WORKER);
         wait(*slot.add(0x10).cast::<u32>(), worker.as_mut_ptr().add(4));
     }
+    finish_training(Some(scene_frame));
     // No dynamic-resolution subsystem is installed. Preserve the game's
     // original resolution updates rather than adding the host's DRS callback.
     submit_queue();
@@ -220,6 +300,51 @@ pub(super) fn preflight() -> bool {
     }
 }
 
+/// The Training pass sites and the two functions their BLs call. A mismatch
+/// leaves the pass at the game's own sites.
+fn training_preflight() -> bool {
+    let signatures = [
+        (TRAINING_DRAW - 4, 0x320003e1), // orr w1, wzr, #1
+        (TRAINING_DRAW, 0x9400e0c3),     // bl DRAW_KIND
+        (TRAINING_CLOSE - 0x14, 0x320003e1),
+        (TRAINING_CLOSE, 0x9400e662), // bl CLOSE_KIND
+        (DRAW_KIND, 0xf81a0ffb),
+        (DRAW_KIND + 4, 0xa90167fa),
+        (CLOSE_KIND, 0xd10183ff),
+        (CLOSE_KIND + 4, 0xa90357f6),
+    ];
+    unsafe {
+        signatures
+            .iter()
+            .all(|&(offset, word)| super::renderer::expect(offset, word))
+    }
+}
+
+unsafe fn install_training() {
+    if !training_preflight() {
+        return;
+    }
+    if skyline::patching::Patch::in_text(TRAINING_DRAW).nop().is_err() {
+        return;
+    }
+    if skyline::patching::Patch::in_text(TRAINING_CLOSE).nop().is_err() {
+        skyline::patching::Patch::in_text(TRAINING_DRAW)
+            .data(0x9400e0c3u32)
+            .expect("Training pass patch rollback failed");
+        return;
+    }
+    skyline::install_hooks!(deluxe_rewrite_training_draw, deluxe_rewrite_training_close);
+    for offset in [TRAINING_DRAW, TRAINING_CLOSE] {
+        let word = *((base() + offset) as *const u32);
+        super::record_install(Code::HookInstalled, offset as u64, word as u64);
+        assert!(
+            word & 0xfc00_0000 == 0x1400_0000 || word == 0x5800_0051,
+            "sequence hook did not install at {offset:x}"
+        );
+    }
+    TRAINING_HOOKS.store(true, Ordering::Release);
+}
+
 /// Called only after every family signature passes, while mode is still Vanilla.
 pub(super) unsafe fn install() {
     logging::startup_phase("renderer_sequence_install");
@@ -250,5 +375,6 @@ pub(super) unsafe fn install() {
             "sequence hook did not install at {offset:x}"
         );
     }
+    install_training();
     logging::startup_phase("renderer_sequence_ready");
 }

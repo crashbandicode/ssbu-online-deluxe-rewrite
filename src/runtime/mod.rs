@@ -20,6 +20,7 @@ mod hooks;
 mod imgui;
 mod imgui_stats;
 mod input;
+mod late_hud;
 mod logging;
 mod match_log;
 mod memory;

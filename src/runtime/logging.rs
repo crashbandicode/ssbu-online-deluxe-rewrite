@@ -234,6 +234,7 @@ pub(super) fn start(version: &str) {
                 iteration += 1;
                 super::hang_trace::poll(iteration);
                 super::clock_probe::poll(iteration);
+                super::late_hud::poll(iteration);
                 #[cfg(feature = "coverage")]
                 super::coverage::poll(iteration);
                 if iteration.is_multiple_of(10) {

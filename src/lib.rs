@@ -21,6 +21,7 @@ pub mod hook_chain;
 pub mod hook_lock;
 pub mod hud_place;
 mod imgui_host;
+pub mod late_hud;
 #[cfg(any(test, feature = "diag"))]
 pub mod label_feed;
 pub mod match_log;
