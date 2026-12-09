@@ -7,6 +7,8 @@ and network display. No overclocking.
 
 **[Download Online Deluxe 0.10.9](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/releases/tag/v0.10.9).**
 
+Pre-release: [v0.10.10](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/releases/tag/v0.10.10) · Eden tested, not yet booted on a Switch.
+
 ![The Player Info Settings window: the You row with eye and TV icons, NetLatency and NetProfile](docs/media/settings-window.png)
 
 > Made with the assistance of AI, human-directed and reviewed.
@@ -144,6 +146,8 @@ Both optimizations are new in this rewrite and on by default.
 ![Dispatcher backoff, before and after](docs/media/dispatcher-backoff-before-after.svg)
 
 [**Present at the flush**](docs/RENDERING.md#present-at-the-flush-040) (`early_present`) queues the frame for display as soon as its commands are submitted. See also [how Deluxe LessLag and LLUltra work](docs/LESSLAG_LLULTRA.md).
+
+In Training, **LessLag** works with TrainingRooms v0.5.6 or later to align hitbox shapes, the pinned quiz caption and Tech practice marks with the fighters on screen. With an older TrainingRooms or the Vanilla profile, the overlays draw as before.
 
 ![Presenting frame 99 before or after CPU work on frame 100](docs/media/present-at-flush-timeline.svg)
 
