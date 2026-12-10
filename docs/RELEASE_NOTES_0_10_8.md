@@ -39,7 +39,7 @@ Online Deluxe 0.10.8 (2026-11-18) for Smash players using Skyline on Switch or E
 
 “No” means the release records no test of that feature on that platform.
 
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/165ffff3866d3792b5613a22f06c80cdeab74e49" aria-label="Game speed before, during and after a peer throttle" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed-0108-observer.mp4)
+<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/165ffff3866d3792b5613a22f06c80cdeab74e49" aria-label="Game speed before, during and after a peer throttle" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed-0108-observer.mp4)
 
 *Game speed falls and recovers in Eden Quickplay.*
 

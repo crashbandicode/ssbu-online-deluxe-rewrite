@@ -334,11 +334,11 @@ time stall that present-at-flush targets and are not Switch input-to-photon
 measurements.
 
 Each included trial's native images are annotated in
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/ba71b7ab36c30320d8ace69488f999ad322fb14c" aria-label="latency-vanilla-v052.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-vanilla-v052.mp4),
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/aae9c2b4bd252c84c7ea45e123fcad23a937a6ca" aria-label="latency-lesslag-v052.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-lesslag-v052.mp4) and
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/211b76ffe9088e4f2c02ca8c62515ecada5d41e5" aria-label="latency-llultra-v052.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-llultra-v052.mp4) (normal-phase trial 1 of each;
+<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/ba71b7ab36c30320d8ace69488f999ad322fb14c" aria-label="latency-vanilla-v052.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-vanilla-v052.mp4),
+<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/aae9c2b4bd252c84c7ea45e123fcad23a937a6ca" aria-label="latency-lesslag-v052.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-lesslag-v052.mp4) and
+<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/211b76ffe9088e4f2c02ca8c62515ecada5d41e5" aria-label="latency-llultra-v052.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-llultra-v052.mp4) (normal-phase trial 1 of each;
 the counter starts at the first image after the injection and reaches `R` on the
-first crouch image). <video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/65447ae76114740622756a97983f5c7d94db97ee" aria-label="latency-llultra-later.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-llultra-later.mp4)
+first crouch image). <video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/65447ae76114740622756a97983f5c7d94db97ee" aria-label="latency-llultra-later.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-llultra-later.mp4)
 is the LLUltra delayed-phase trial 2 (`R` = 3, `M` = 2, `D` = 1, API-covered):
 the Down marker lights on the same image as in the normal phase, the crouch
 appears one image later, so the saving against Vanilla is 3 frames instead of
@@ -443,9 +443,9 @@ count; these films do not resolve a difference between them. No LLUltra trial
 of this pass answered one image later, as the 0.5.2 delayed-phase trial in
 `latency-llultra-later.mp4` did.
 
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/a0dd819fc3efd0337d3251db81137a5e1a2f3363" aria-label="latency-vanilla.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-vanilla.mp4),
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/35db4f00b32390e276ee7962c2f9d5c3e2885776" aria-label="latency-lesslag.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-lesslag.mp4) and
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/2f8c5f45ad1eb5a554015ca548ec0ca2c9c72f35" aria-label="latency-llultra.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-llultra.mp4) show film
+<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/a0dd819fc3efd0337d3251db81137a5e1a2f3363" aria-label="latency-vanilla.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-vanilla.mp4),
+<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/35db4f00b32390e276ee7962c2f9d5c3e2885776" aria-label="latency-lesslag.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-lesslag.mp4) and
+<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/2f8c5f45ad1eb5a554015ca548ec0ca2c9c72f35" aria-label="latency-llultra.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-llultra.mp4) show film
 frames 58 to 75 of one trial each, every frame held for half a second, the
 whole screen reduced to 1280×720. The three lines at the top left are drawn
 onto the clip afterwards from the count; they are not game UI.
