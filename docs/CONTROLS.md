@@ -113,7 +113,7 @@ the icons and adds no row. The Performance **Clock** row appends the same state
 (`OC online: on`, `OC online: idle`, `OC always`, `OC online: no signal`,
 `OC online: unavailable`), wrapped onto a second line.
 
-<video src="media/oc-indicator.mp4" aria-label="L+R+X on the framed clock switching to always, where the clock turns white, and back to online, where it is grey" autoplay muted loop playsinline controls></video> [Open the clip](media/oc-indicator.mp4)
+<video width="640" src="media/oc-indicator.mp4" aria-label="L+R+X on the framed clock switching to always, where the clock turns white, and back to online, where it is grey" autoplay muted loop playsinline controls></video> [Open the clip](media/oc-indicator.mp4)
 
 Captured in Eden with the 0.10.8 release and the test-only Horizon-OC stand-in
 ([hoc-standin](../tools/hoc-standin/README.md)); offline, so in `online` the clock

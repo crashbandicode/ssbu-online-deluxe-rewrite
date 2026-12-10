@@ -110,7 +110,7 @@ speed value, so the film shows the feature and measures nothing. The measured
 cuts of the 2026-11-16 observer run are kept as
 [game-speed-0108-observer.mp4](media/game-speed-0108-observer.mp4).
 
-<video src="media/game-speed.mp4" aria-label="Online game speed near 100%, then a throttle dip with delay hint, then recovery" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed.mp4)
+<video width="640" src="media/game-speed.mp4" aria-label="Online game speed near 100%, then a throttle dip with delay hint, then recovery" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed.mp4)
 
 ## Diagnostic trace
 

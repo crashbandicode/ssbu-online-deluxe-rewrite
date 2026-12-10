@@ -48,7 +48,7 @@ a taunt or menu navigation never changes a setting.
 
 | Page cycle | Edit NetLatency |
 | --- | --- |
-| <video src="docs/media/overlay-cycle.mp4" aria-label="L+R+Down cycling Settings, the FX Control companion&#x27;s two pages, Performance and Window Options, then hiding the window" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/overlay-cycle.mp4) | <video src="docs/media/settings-edit.mp4" aria-label="Selecting NetLatency, then ZR+Right changing Auto to 0 and ZR+Left restoring Auto" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/settings-edit.mp4) |
+| <video width="640" src="docs/media/overlay-cycle.mp4" aria-label="L+R+Down cycling Settings, the FX Control companion&#x27;s two pages, Performance and Window Options, then hiding the window" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/overlay-cycle.mp4) | <video width="640" src="docs/media/settings-edit.mp4" aria-label="Selecting NetLatency, then ZR+Right changing Auto to 0 and ZR+Left restoring Auto" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/settings-edit.mp4) |
 
 ## Player Info and companion plugins
 
@@ -56,13 +56,13 @@ On the **You** row, use the [Stealth eye and Streamer TV](docs/CONTROLS.md#setti
 choose when Smash's saved profile applies with the game-aware fork's
 [Horizon-OC clock and online-only mode](docs/CONTROLS.md#settings-page).
 
-<video src="docs/media/privacy-shortcuts.mp4" aria-label="L+R+X opening the Stealth eye, ZR+Right framing the TV, L+R+X turning Streamer on and off, then ZR+Left and L+R+X closing the eye again" autoplay muted loop playsinline controls></video>
+<video width="640" src="docs/media/privacy-shortcuts.mp4" aria-label="L+R+X opening the Stealth eye, ZR+Right framing the TV, L+R+X turning Streamer on and off, then ZR+Left and L+R+X closing the eye again" autoplay muted loop playsinline controls></video>
 
 *Stealth and Streamer · 2026-11-28 · 0.10.8*
 
 [Open the clip](docs/media/privacy-shortcuts.mp4)
 
-<video src="docs/media/oc-indicator.mp4" aria-label="L+R+X on the framed clock switching to always, where the clock turns white, and back to online, where it is grey" autoplay muted loop playsinline controls></video>
+<video width="640" src="docs/media/oc-indicator.mp4" aria-label="L+R+X on the framed clock switching to always, where the clock turns white, and back to online, where it is grey" autoplay muted loop playsinline controls></video>
 
 *Horizon-OC clock · 2026-11-28 · 0.10.8*
 
@@ -75,7 +75,7 @@ In ordinary matches, the compact **Settings** strip shows ping and input buffer,
 
 *[Online match strip](docs/SCREENSHOTS.md).*
 
-<video src="docs/media/game-speed.mp4" aria-label="Real online game speed near 100%, a 92% peer throttle with the delay-too-low hint, then recovery" autoplay muted loop playsinline controls></video>
+<video width="640" src="docs/media/game-speed.mp4" aria-label="Real online game speed near 100%, a 92% peer throttle with the delay-too-low hint, then recovery" autoplay muted loop playsinline controls></video>
 
 *[Game speed · 2026-11-29 UTC · 0.10.8](docs/MEDIA_PROVENANCE.md#re-shot-online-clips-2026-11-29)*
 
@@ -90,7 +90,7 @@ The [exported API](docs/PLUGINS.md) and [Rust SDK](sdk/README.md) let other mods
 [CPU Pilot (ssbu-cpu-pilot)](docs/PLUGINS.md#companion-plugins), and
 [TrainingRooms](https://git.syntaxbyexample.com/intpa/TrainingRoomsForUltimate) do.
 
-<video src="docs/media/fx-control-edit.mp4" aria-label="Stepping a Captain Falcon row in FX Control&#x27;s page from On to Off to Reduced and back to On with ZR+Right" autoplay muted loop playsinline controls></video>
+<video width="640" src="docs/media/fx-control-edit.mp4" aria-label="Stepping a Captain Falcon row in FX Control&#x27;s page from On to Off to Reduced and back to On with ZR+Right" autoplay muted loop playsinline controls></video>
 
 *FX Control edit · 2026-11-28 · 0.10.8*
 
@@ -117,9 +117,9 @@ response in Eden. Earlier builds gave the same normal-phase counts.
 
 | Profile | Rendering | Input delay | Clips |
 | --- | --- | --- | --- |
-| Vanilla | **Textures** 3<br>**Presentation** TwoBehind; Vanilla+ (the default) presents at the flush<br>**Console** 1080p, DRS off<br>**Emulator** 1080p, DRS off | **Normal phase** 6, 6, 6<br>**Later phase** 6, 6, 6<br>**Frames saved vs Vanilla** — | **Plain Vanilla, 0.10.8**<br>`D` 3, cue + 10<br><video src="docs/media/latency-vanilla.mp4" aria-label="Vanilla first visible Down to first visible crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-vanilla.mp4) |
-| LessLag | **Textures** 2<br>**Presentation** OneBehind, presents at the flush<br>**Console** 1080p, DRS on<br>**Emulator** 1080p, DRS off | **Normal phase** 3, 3, 3<br>**Later phase** 3, 3, 3<br>**Frames saved vs Vanilla** **3** | **LessLag, 0.10.8**<br>`D` 0, cue + 7<br><video src="docs/media/latency-lesslag.mp4" aria-label="LessLag first visible Down to first visible crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-lesslag.mp4) |
-| LLUltra | **Textures** 2<br>**Presentation** Immediate, earlier flush, presents at the flush<br>**Console** 576p, DRS on; `ultra_resolution` raises it to 720p or 1080p (0.7.0 menu labels: LLUltra+ / LLUltra++)<br>**Emulator** 1080p, DRS off | **Normal phase** 2, 2, 2<br>**Later phase** 2, 3, 3<br>**Frames saved vs Vanilla** **4** normal, **3–4** later | **LLUltra, 0.10.8**<br>`D` 0, cue + 6<br><video src="docs/media/latency-llultra.mp4" aria-label="LLUltra first visible Down to first visible crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-llultra.mp4)<br><br>**LLUltra, late press, 0.5.2**<br>3 frames<br><video src="docs/media/latency-llultra-later.mp4" aria-label="LLUltra input to crouch, input late in the frame" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-llultra-later.mp4) |
+| Vanilla | **Textures** 3<br>**Presentation** TwoBehind; Vanilla+ (the default) presents at the flush<br>**Console** 1080p, DRS off<br>**Emulator** 1080p, DRS off | **Normal phase** 6, 6, 6<br>**Later phase** 6, 6, 6<br>**Frames saved vs Vanilla** — | **Plain Vanilla, 0.10.8**<br>`D` 3, cue + 10<br><video width="640" src="docs/media/latency-vanilla.mp4" aria-label="Vanilla first visible Down to first visible crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-vanilla.mp4) |
+| LessLag | **Textures** 2<br>**Presentation** OneBehind, presents at the flush<br>**Console** 1080p, DRS on<br>**Emulator** 1080p, DRS off | **Normal phase** 3, 3, 3<br>**Later phase** 3, 3, 3<br>**Frames saved vs Vanilla** **3** | **LessLag, 0.10.8**<br>`D` 0, cue + 7<br><video width="640" src="docs/media/latency-lesslag.mp4" aria-label="LessLag first visible Down to first visible crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-lesslag.mp4) |
+| LLUltra | **Textures** 2<br>**Presentation** Immediate, earlier flush, presents at the flush<br>**Console** 576p, DRS on; `ultra_resolution` raises it to 720p or 1080p (0.7.0 menu labels: LLUltra+ / LLUltra++)<br>**Emulator** 1080p, DRS off | **Normal phase** 2, 2, 2<br>**Later phase** 2, 3, 3<br>**Frames saved vs Vanilla** **4** normal, **3–4** later | **LLUltra, 0.10.8**<br>`D` 0, cue + 6<br><video width="640" src="docs/media/latency-llultra.mp4" aria-label="LLUltra first visible Down to first visible crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-llultra.mp4)<br><br>**LLUltra, late press, 0.5.2**<br>3 frames<br><video width="640" src="docs/media/latency-llultra-later.mp4" aria-label="LLUltra input to crouch, input late in the frame" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-llultra-later.mp4) |
 | LLDoubles | **Textures** 3<br>**Presentation** OneBehind, presents at the flush<br>**Console** 1080p, DRS on<br>**Emulator** 1080p, DRS on | **Normal phase** 4, 4, 4<br>**Later phase** 4, 4, 5<br>**Frames saved vs Vanilla** **2** normal, **1–2** later | No clip. |
 
 The first three clips are 60 frames/s films of the 0.10.8 release (2026-11-29), with each film frame
@@ -157,25 +157,25 @@ On the console, the character-select hand sweep went from 49.9 to 59.85 fps with
 
 The [2026-11-29 Eden emulator captures](docs/EMULATOR_METHOD.md) on 0.10.8 show the mechanism in LessLag during the hand sweep and Pyra's Blazing End in Training, with the [console figure measured separately](docs/RENDERING.md#measured-results).
 
-<video src="docs/media/toggles-css-off.mp4" aria-label="Character select, switches off" autoplay muted loop playsinline controls></video>
+<video width="640" src="docs/media/toggles-css-off.mp4" aria-label="Character select, switches off" autoplay muted loop playsinline controls></video>
 
 *Hand sweep · switches off · 45 to 51 fps*
 
 [Open the clip](docs/media/toggles-css-off.mp4)
 
-<video src="docs/media/toggles-css-on.mp4" aria-label="Character select, switches on" autoplay muted loop playsinline controls></video>
+<video width="640" src="docs/media/toggles-css-on.mp4" aria-label="Character select, switches on" autoplay muted loop playsinline controls></video>
 
 *Hand sweep · switches on · 60 fps*
 
 [Open the clip](docs/media/toggles-css-on.mp4)
 
-<video src="docs/media/toggles-effects-off.mp4" aria-label="Training, switches off" autoplay muted loop playsinline controls></video>
+<video width="640" src="docs/media/toggles-effects-off.mp4" aria-label="Training, switches off" autoplay muted loop playsinline controls></video>
 
 *Blazing End · switches off · 56 to 59 fps*
 
 [Open the clip](docs/media/toggles-effects-off.mp4)
 
-<video src="docs/media/toggles-effects-on.mp4" aria-label="Training, switches on" autoplay muted loop playsinline controls></video>
+<video width="640" src="docs/media/toggles-effects-on.mp4" aria-label="Training, switches on" autoplay muted loop playsinline controls></video>
 
 *Blazing End · switches on · 59 to 60 fps*
 

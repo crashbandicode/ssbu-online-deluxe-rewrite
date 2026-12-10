@@ -51,7 +51,7 @@ offline trio remains byte-identical under `*-v070-offline` filenames.
 
 | File | Size | Length | SHA-256 |
 | --- | --- | --- | --- |
-| <video src="media/match-strip-0108-observer.mp4" aria-label="match-strip-0108-observer.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/match-strip-0108-observer.mp4) | 1280×720 | 3.50 s | `6eda06b6d1acdf14832e0236baf341f3ee69c34dc9d5990c8a61fc38feb06c48` |
+| <video width="640" src="media/match-strip-0108-observer.mp4" aria-label="match-strip-0108-observer.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/match-strip-0108-observer.mp4) | 1280×720 | 3.50 s | `6eda06b6d1acdf14832e0236baf341f3ee69c34dc9d5990c8a61fc38feb06c48` |
 | [match-settings-strip.png](media/match-settings-strip.png) | 1280×720 | still | `0315ca5b992c745069870e6019843cc12ad1b9445d321cfbf77dcbe41648ab5c` |
 | [match-strip-closeup.png](media/match-strip-closeup.png) | 451×27 | still | `21dbae648123017e3e6deea2d51d821a3e61519e11a932d322d52853d3009bdc` |
 
@@ -94,7 +94,7 @@ and 100%; the dip still reads 91% (delay too low).
 
 | File | Length | SHA-256 |
 | --- | --- | --- |
-| <video src="media/game-speed-0108-observer.mp4" aria-label="game-speed-0108-observer.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed-0108-observer.mp4) | 7.46 s | `be916ad8232ad1cb34cc40bb5974e89085fcdd99acfbbd46f4bc615805a48bf1` |
+| <video width="640" src="media/game-speed-0108-observer.mp4" aria-label="game-speed-0108-observer.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed-0108-observer.mp4) | 7.46 s | `be916ad8232ad1cb34cc40bb5974e89085fcdd99acfbbd46f4bc615805a48bf1` |
 | [game-speed-normal.png](media/game-speed-normal.png) | still | `0315ca5b992c745069870e6019843cc12ad1b9445d321cfbf77dcbe41648ab5c` |
 | [game-speed-dip.png](media/game-speed-dip.png) | still | `d2a6df8f87a8b7d233ddb8f5488b1a18cb64c736c6dde67fb71692cb6b232c18` |
 | [game-speed-recovered.png](media/game-speed-recovered.png) | still | `f0e932d45152b6398ade82a3ff8fb3efd5726033cd209147f20f38025874067e` |
@@ -242,14 +242,14 @@ from the Horizon-OC stand-in run described [below](#horizon-oc-indicator-media-0
 
 | File | Size | Length | Shows |
 | --- | --- | --- | --- |
-| <video src="media/overlay-cycle.mp4" aria-label="overlay-cycle.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/overlay-cycle.mp4) | 1280×720 | 11.5 s | L+R+Down page cycle (0.10.8, main menu) |
-| <video src="media/settings-edit.mp4" aria-label="settings-edit.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/settings-edit.mp4) | 1280×720 | 9.5 s | ZR-guarded NetLatency edit (0.10.8, Training, with the OC clock) |
-| <video src="media/privacy-shortcuts.mp4" aria-label="privacy-shortcuts.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/privacy-shortcuts.mp4) | 1280×720 | 13 s | L+R+X on the framed You-row icon: Stealth and Streamer (0.10.8, Training, with the OC clock) |
-| <video src="media/oc-indicator.mp4" aria-label="oc-indicator.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/oc-indicator.mp4) | 1280×720 | 14 s | L+R+X on the framed clock: always (white) and online (grey) (0.10.8, Training) |
+| <video width="640" src="media/overlay-cycle.mp4" aria-label="overlay-cycle.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/overlay-cycle.mp4) | 1280×720 | 11.5 s | L+R+Down page cycle (0.10.8, main menu) |
+| <video width="640" src="media/settings-edit.mp4" aria-label="settings-edit.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/settings-edit.mp4) | 1280×720 | 9.5 s | ZR-guarded NetLatency edit (0.10.8, Training, with the OC clock) |
+| <video width="640" src="media/privacy-shortcuts.mp4" aria-label="privacy-shortcuts.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/privacy-shortcuts.mp4) | 1280×720 | 13 s | L+R+X on the framed You-row icon: Stealth and Streamer (0.10.8, Training, with the OC clock) |
+| <video width="640" src="media/oc-indicator.mp4" aria-label="oc-indicator.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/oc-indicator.mp4) | 1280×720 | 14 s | L+R+X on the framed clock: always (white) and online (grey) (0.10.8, Training) |
 | [performance-window-oc.png](media/performance-window-oc.png) | 300×336 | | Performance close-up, Clock row with `OC online: idle` (0.8.1) |
-| <video src="media/fx-control-edit.mp4" aria-label="fx-control-edit.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/fx-control-edit.mp4) | 1280×720 | 7 s | Companion fighter-row edit (0.10.8 with FX Control 0.3.1, main menu) |
-| <video src="media/training-strip.mp4" aria-label="training-strip.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/training-strip.mp4) | 1280×720 | 6 s | Training with Settings open (0.10.8, whole screen, with two card mods in frame) |
-| <video src="media/match-strip-v070-offline.mp4" aria-label="match-strip-v070-offline.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/match-strip-v070-offline.mp4) | 1280×720 | 6 s | Match with the Settings strip |
+| <video width="640" src="media/fx-control-edit.mp4" aria-label="fx-control-edit.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/fx-control-edit.mp4) | 1280×720 | 7 s | Companion fighter-row edit (0.10.8 with FX Control 0.3.1, main menu) |
+| <video width="640" src="media/training-strip.mp4" aria-label="training-strip.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/training-strip.mp4) | 1280×720 | 6 s | Training with Settings open (0.10.8, whole screen, with two card mods in frame) |
+| <video width="640" src="media/match-strip-v070-offline.mp4" aria-label="match-strip-v070-offline.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/match-strip-v070-offline.mp4) | 1280×720 | 6 s | Match with the Settings strip |
 | [main-menu.png](media/main-menu.png) | 1280×720 | | Main menu, window hidden |
 | [settings-view.png](media/settings-view.png) | 1280×720 | | Settings page |
 | [settings-window.png](media/settings-window.png) | 380×154 | | Settings close-up |

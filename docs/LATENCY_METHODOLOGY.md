@@ -335,11 +335,11 @@ time stall that present-at-flush targets and are not Switch input-to-photon
 measurements.
 
 Each included trial's native images are annotated in
-<video src="media/latency-vanilla-v052.mp4" aria-label="latency-vanilla-v052.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-vanilla-v052.mp4),
-<video src="media/latency-lesslag-v052.mp4" aria-label="latency-lesslag-v052.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-lesslag-v052.mp4) and
-<video src="media/latency-llultra-v052.mp4" aria-label="latency-llultra-v052.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-llultra-v052.mp4) (normal-phase trial 1 of each;
+<video width="640" src="media/latency-vanilla-v052.mp4" aria-label="latency-vanilla-v052.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-vanilla-v052.mp4),
+<video width="640" src="media/latency-lesslag-v052.mp4" aria-label="latency-lesslag-v052.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-lesslag-v052.mp4) and
+<video width="640" src="media/latency-llultra-v052.mp4" aria-label="latency-llultra-v052.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-llultra-v052.mp4) (normal-phase trial 1 of each;
 the counter starts at the first image after the injection and reaches `R` on the
-first crouch image). <video src="media/latency-llultra-later.mp4" aria-label="latency-llultra-later.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-llultra-later.mp4)
+first crouch image). <video width="640" src="media/latency-llultra-later.mp4" aria-label="latency-llultra-later.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-llultra-later.mp4)
 is the LLUltra delayed-phase trial 2 (`R` = 3, `M` = 2, `D` = 1, API-covered):
 the Down marker lights on the same image as in the normal phase, the crouch
 appears one image later, so the saving against Vanilla is 3 frames instead of
@@ -444,9 +444,9 @@ count; these films do not resolve a difference between them. No LLUltra trial
 of this pass answered one image later, as the 0.5.2 delayed-phase trial in
 `latency-llultra-later.mp4` did.
 
-<video src="media/latency-vanilla.mp4" aria-label="latency-vanilla.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-vanilla.mp4),
-<video src="media/latency-lesslag.mp4" aria-label="latency-lesslag.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-lesslag.mp4) and
-<video src="media/latency-llultra.mp4" aria-label="latency-llultra.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-llultra.mp4) show film
+<video width="640" src="media/latency-vanilla.mp4" aria-label="latency-vanilla.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-vanilla.mp4),
+<video width="640" src="media/latency-lesslag.mp4" aria-label="latency-lesslag.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-lesslag.mp4) and
+<video width="640" src="media/latency-llultra.mp4" aria-label="latency-llultra.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/latency-llultra.mp4) show film
 frames 58 to 75 of one trial each, every frame held for half a second, the
 whole screen reduced to 1280×720. The three lines at the top left are drawn
 onto the clip afterwards from the count; they are not game UI.
