@@ -56,10 +56,10 @@ pub(super) fn flush_persistence() {
         let path = std::path::Path::new(write.path.as_str());
         let result = (|| -> std::io::Result<()> {
             if let Some(parent) = path.parent() {
-                std::fs::create_dir_all(parent)?;
+                super::file_io::create_dir_all(parent)?;
             }
             crate::config_store::recover(path)?;
-            let text = match std::fs::read_to_string(path) {
+            let text = match super::file_io::read_to_string(path) {
                 Ok(text) => text,
                 Err(error)
                     if error.kind() == std::io::ErrorKind::NotFound

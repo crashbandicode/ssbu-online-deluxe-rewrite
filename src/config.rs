@@ -105,6 +105,8 @@ pub struct Config {
     /// An explicit true or false is kept. A live session latches the value at
     /// its first inverse request until session cleanup.
     pub stealth: bool,
+    /// Enable Deluxe diagnostic files. Settings persistence is independent.
+    pub logging: bool,
     /// Display privacy. Default and a missing key are off. It does not change packets.
     pub streamer: bool,
     /// 0.5.2 experiment: moves that lower the internal resolution while their
@@ -452,6 +454,7 @@ impl Default for Config {
             auto_profile: true,
             platform: Platform::Console,
             stealth: true,
+            logging: true,
             streamer: false,
             drs_moves: MoveSet::NONE,
             drs_adaptive: AdaptiveSettings::default(),
@@ -507,6 +510,7 @@ fn key_slot(key: &str) -> Option<usize> {
         "hoc_oc" => 19,
         "hide_plugin_pages" => 20,
         "debug_view" => 21,
+        "logging" => 22,
         _ => return None,
     })
 }
@@ -531,7 +535,7 @@ pub fn changed_keys(previous: &str, next: &str) -> u64 {
 
 pub fn parse(text: &str) -> Result<Config, String> {
     let mut config = Config::default();
-    let mut seen = [false; 22];
+    let mut seen = [false; 23];
     for (index, raw) in text.lines().enumerate() {
         let line = raw.split('#').next().unwrap_or_default().trim();
         if line.is_empty() {
@@ -596,6 +600,13 @@ pub fn parse(text: &str) -> Result<Config, String> {
                     "true" => true,
                     "false" => false,
                     _ => return Err(error("stealth must be true or false")),
+                };
+            }
+            "logging" => {
+                config.logging = match value {
+                    "on" => true,
+                    "off" => false,
+                    _ => return Err(error("logging must be on or off")),
                 };
             }
             "streamer" => {
@@ -732,6 +743,7 @@ pub fn serialize(config: &Config) -> String {
         config.input_buffer.to_string()
     };
     let stealth = if config.stealth { "true" } else { "false" };
+    let logging = if config.logging { "on" } else { "off" };
     let streamer = if config.streamer { "true" } else { "false" };
     let auto_profile = if config.auto_profile { "true" } else { "false" };
     let drs_adaptive = if config.drs_adaptive.enabled {
@@ -763,7 +775,7 @@ pub fn serialize(config: &Config) -> String {
         format!("hide_plugin_pages={}\n", config.plugin_pages.key())
     };
     let mut text = format!(
-        "# Online Deluxe settings\nversion=1\ninput_buffer={input_buffer}\nrender_mode={}\nauto_profile={auto_profile}\nplatform={}\nstealth={stealth}\nstreamer={streamer}\ndrs_moves={}\ndrs_adaptive={drs_adaptive}\ndrs_adaptive_threshold_ms={}\ndrs_adaptive_trigger_frames={}\ndrs_adaptive_release_frames={}\nultra_resolution={}\nhide_pages={}\nperf_view={}\nearly_present={early_present}\ndispatcher_backoff={dispatcher_backoff}\nvanilla_plus={vanilla_plus}\nhints={hints}\n",
+        "# Online Deluxe settings\nversion=1\ninput_buffer={input_buffer}\nrender_mode={}\nauto_profile={auto_profile}\nplatform={}\nstealth={stealth}\nlogging={logging}\nstreamer={streamer}\ndrs_moves={}\ndrs_adaptive={drs_adaptive}\ndrs_adaptive_threshold_ms={}\ndrs_adaptive_trigger_frames={}\ndrs_adaptive_release_frames={}\nultra_resolution={}\nhide_pages={}\nperf_view={}\nearly_present={early_present}\ndispatcher_backoff={dispatcher_backoff}\nvanilla_plus={vanilla_plus}\nhints={hints}\n",
         config.render_mode.key(),
         config.platform.key(),
         config.drs_moves.serialize(),
@@ -862,6 +874,18 @@ mod tests {
     }
 
     #[test]
+    fn logging_round_trips_and_defaults_on() {
+        assert!(parse("version=1").unwrap().logging);
+        for (value, enabled) in [("on", true), ("off", false)] {
+            let config = parse(&format!("version=1\nlogging={value}")).unwrap();
+            assert_eq!(config.logging, enabled);
+            assert_eq!(parse(&config.serialize()).unwrap(), config);
+        }
+        assert!(parse("version=1\nlogging=false").is_err());
+        assert!(parse("version=1\nlogging=on\nlogging=off").is_err());
+    }
+
+    #[test]
     fn saved_settings_round_trip_at_every_buffer_boundary() {
         for input_buffer in [-1, 0, 25] {
             let config = Config {
@@ -870,6 +894,7 @@ mod tests {
                 auto_profile: true,
                 platform: Platform::Console,
                 stealth: false,
+                logging: false,
                 streamer: false,
                 drs_moves: MoveSet::NONE,
                 drs_adaptive: AdaptiveSettings::default(),

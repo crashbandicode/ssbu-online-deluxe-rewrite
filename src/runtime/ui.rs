@@ -458,12 +458,18 @@ fn perf_facts(width: f32, height: f32, strip: bool) -> Facts {
         facts.push(("Adp", crate::fixed!("{}{mark}", on_off(adaptive.enabled))));
     }
     if width.is_finite() && height.is_finite() && width > 0.0 && height > 0.0 {
-        facts.push((label("Output", "Out"), crate::fixed!("{width:.0}x{height:.0}")));
+        facts.push((
+            label("Output", "Out"),
+            crate::fixed!("{width:.0}x{height:.0}"),
+        ));
     }
     if !strip {
         let (mhz, hoc) = (super::clock_probe::mhz(), super::clock_probe::hoc());
         let memory = crate::hang_trace::memory_label(super::hang_trace::memory());
-        facts.push(("Backoff", Fact::from(super::dispatcher_backoff::status_label().as_str())));
+        facts.push((
+            "Backoff",
+            Fact::from(super::dispatcher_backoff::status_label().as_str()),
+        ));
         facts.push(("Memory", Fact::from(memory.as_str())));
         let mut clock = Fact::from(crate::clock_probe::status_label(mhz, hoc).as_str());
         if let Some(gate) = oc_indicator(super::hoc_oc()).label() {
@@ -626,6 +632,7 @@ fn short_label(label: &str) -> Option<&'static str> {
         "PerfPage" => "PerfPg",
         "PerfView" => "PerfView",
         "Hints" => "Hints",
+        "Logging" => "Logging",
         _ => return None,
     })
 }
@@ -709,7 +716,9 @@ fn settings_rows(
 /// Settings. Since 0.10.0 each own page has its own row, titled with its
 /// plugin's label, between PluginsPage and PerfPage.
 fn window_rows(frame: &Frame, menu: &crate::menu::Menu, rows: &mut Rows) {
-    use crate::menu::{ROW_HINTS, ROW_PAGE_OWN, ROW_PAGE_PERF, ROW_PAGE_PLUGINS, ROW_PERF_VIEW};
+    use crate::menu::{
+        ROW_HINTS, ROW_LOGGING, ROW_PAGE_OWN, ROW_PAGE_PERF, ROW_PAGE_PLUGINS, ROW_PERF_VIEW,
+    };
     let (config, selected) = (&frame.config, menu.selected);
     let (page, hide) = (crate::config::page_label, &config.hide_pages);
     let own_row = menu.own_row.min(frame.own_pages.len().saturating_sub(1));
@@ -738,6 +747,7 @@ fn window_rows(frame: &Frame, menu: &crate::menu::Menu, rows: &mut Rows) {
             selected == ROW_PERF_VIEW,
         ),
         entry("Hints", page(!config.hints), selected == ROW_HINTS),
+        entry("Logging", page(!config.logging), selected == ROW_LOGGING),
     ]);
     mark_editing(rows, frame.editing);
 }
@@ -1450,7 +1460,15 @@ unsafe fn draw_tables(
     match (view, page) {
         (View::Settings, _) => {
             let config = &frame.config;
-            settings_rows(config, selected, peers, &frame.scene, frame.editing, rows, colors);
+            settings_rows(
+                config,
+                selected,
+                peers,
+                &frame.scene,
+                frame.editing,
+                rows,
+                colors,
+            );
             draw_table(
                 b"conn_player_info\0",
                 110.0 * scale.x,
@@ -1580,7 +1598,9 @@ unsafe fn draw_window(ui: &UiState, view: View, frame: &Frame, scratch: &mut Scr
         None
     };
     let strip = if compact {
-        Some(strip_lines(ui, view, frame, page, display, rows, colors, strip))
+        Some(strip_lines(
+            ui, view, frame, page, display, rows, colors, strip,
+        ))
     } else {
         None
     };

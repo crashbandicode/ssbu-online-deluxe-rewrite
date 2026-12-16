@@ -13,6 +13,7 @@ mod diag_feed;
 mod dispatcher_backoff;
 mod fighter_main;
 mod fighter_probe;
+mod file_io;
 mod game_speed;
 mod hang_trace;
 mod hoc_client;
@@ -183,6 +184,7 @@ pub(super) fn settings() -> Config {
         platform: platform(),
         stealth: STEALTH.load(Ordering::Acquire),
         streamer: STREAMER.load(Ordering::Acquire),
+        logging: logging::enabled(),
         drs_moves: drs_moves(),
         drs_adaptive: adaptive_settings(),
         ultra_resolution: ultra_resolution(),
@@ -289,6 +291,7 @@ fn publish_atomics(config: &Config) {
     PLATFORM.store(config.platform as u8, Ordering::Release);
     STEALTH.store(config.stealth, Ordering::Release);
     STREAMER.store(config.streamer, Ordering::Release);
+    logging::set_enabled(config.logging);
     ULTRA_RES.store(config.ultra_resolution.to_byte(), Ordering::Release);
     HIDE_PAGES.store(
         u8::from(config.hide_pages.plugins)
@@ -361,11 +364,13 @@ fn display_version() -> String {
 
 #[skyline::main(name = "ssbu-online-deluxe-rewrite")]
 pub fn main() {
+    let (config, config_note) = logging::load_config();
+    logging::set_enabled(config.logging);
     logging::prepare();
     logging::startup_phase("version_query_begin");
     let version = display_version();
     logging::startup_phase("version_query_complete");
-    logging::start(&version);
+    logging::start(&version, config, config_note);
     #[cfg(feature = "diag")]
     diag_feed::load();
     if version != "13.0.5" {

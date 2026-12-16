@@ -18,7 +18,8 @@ static SHOWN: AtomicUsize = AtomicUsize::new(usize::MAX);
 const TICKS_PER_MS: u64 = 19_200;
 
 pub(super) fn load() {
-    let text = std::fs::read_to_string(Path::new(DATA_DIR).join("diag.txt")).unwrap_or_default();
+    let text =
+        super::file_io::read_to_string(Path::new(DATA_DIR).join("diag.txt")).unwrap_or_default();
     let _ = FEED.set(label_feed::parse(&text));
 }
 

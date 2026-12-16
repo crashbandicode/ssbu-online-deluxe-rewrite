@@ -6,6 +6,7 @@
 //! never function-hooked. `COUNT_FIGHTER_TICKS` keeps the same callback in
 //! count-only mode: aggregates only, no reports and no cut-in hook.
 
+use super::file_io::File;
 use super::hang_trace::{self, Hook};
 use super::{logging, memory, nvn, record, Code, DATA_DIR};
 use crate::fighter_probe::{
@@ -15,13 +16,13 @@ use crate::fighter_probe::{
 use crate::perf_scaler::{self, Action, CUT_IN_OFFSET, ENTRY_ID_WORK};
 use skyline::hooks::{getRegionAddress, A64HookFunction, A64InlineHook, InlineCtx, Region};
 use skyline::libc::c_void;
-use std::fs::File;
 use std::io::Write;
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, AtomicUsize, Ordering};
 
 const COUNT_FLAG: &str = "COUNT_FIGHTER_TICKS";
 const TICK_FILE: &str = "fighter-ticks.txt";
+static SINK: logging::Sink = logging::Sink::new(TICK_FILE);
 const MANAGER_SYMBOL: &[u8] = b"_ZN3lib9SingletonIN3app14FighterManagerEE9instance_E\0";
 
 static COUNT_ONLY: AtomicBool = AtomicBool::new(false);
@@ -112,7 +113,7 @@ struct Sample {
 
 pub(super) fn configure() {
     cache_manager_slot();
-    let count_only = Path::new(DATA_DIR).join(COUNT_FLAG).exists();
+    let count_only = super::file_io::exists(&Path::new(DATA_DIR).join(COUNT_FLAG));
     COUNT_ONLY.store(count_only, Ordering::Release);
     FLAGS_GENERATION.fetch_add(1, Ordering::AcqRel);
 }
@@ -220,6 +221,9 @@ pub(super) fn sync_resolution() {
 }
 
 pub(super) fn poll() {
+    if !SINK.ready() {
+        return;
+    }
     let mut ticks = {
         let guard = TICKS.lock().unwrap_or_else(|err| err.into_inner());
         *guard
@@ -235,11 +239,16 @@ pub(super) fn poll() {
     ticks.cut_in_installed = CUT_IN_INSTALLED.load(Ordering::Acquire);
     ticks.count_only = COUNT_ONLY.load(Ordering::Acquire);
     let text = ticks.text(crate::build_info::BUILD_ID);
-    if let Ok(mut file) = File::create(Path::new(DATA_DIR).join(TICK_FILE)) {
-        if file.write_all(text.as_bytes()).is_ok() && file.sync_all().is_ok() {
-            LAST_WRITTEN.store(ticks.generation, Ordering::Release);
-            LAST_FLAGS.store(flags, Ordering::Release);
-        }
+    if matches!(
+        SINK.run(|| {
+            let mut file = File::create(Path::new(DATA_DIR).join(TICK_FILE))?;
+            file.write_all(text.as_bytes())?;
+            file.sync_all()
+        }),
+        Some(Ok(()))
+    ) {
+        LAST_WRITTEN.store(ticks.generation, Ordering::Release);
+        LAST_FLAGS.store(flags, Ordering::Release);
     }
 }
 

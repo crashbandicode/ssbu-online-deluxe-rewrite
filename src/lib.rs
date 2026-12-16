@@ -13,6 +13,7 @@ pub mod cursor_uniform;
 pub mod diagnostics;
 pub mod dispatcher_backoff;
 pub mod fixed;
+mod fs_guard;
 pub mod game_speed;
 #[cfg(any(target_os = "switch", test))]
 mod game_speed_source;
@@ -24,6 +25,8 @@ mod imgui_host;
 pub mod late_hud;
 #[cfg(any(test, feature = "diag"))]
 pub mod label_feed;
+#[cfg(any(test, target_os = "switch"))]
+mod log_sink;
 pub mod match_log;
 pub mod menu;
 pub mod native_banner;

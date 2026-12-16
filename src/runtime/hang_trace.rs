@@ -7,16 +7,16 @@
 //! growing age. Formatting lives in `crate::hang_trace`. No hook here
 //! allocates, locks, or touches a file.
 
-use super::{logging, DATA_DIR};
+use super::{file_io::File, logging, DATA_DIR};
 use crate::hang_trace::{
     header, heartbeat_line, scene_line, HookSample, Liveness, Memory, HOOK_COUNT,
 };
-use std::fs::File;
 use std::io::Write;
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, AtomicU8, Ordering};
 
 const FILE: &str = "hang-trace.log";
+static SINK: logging::Sink = logging::Sink::new(FILE);
 const MAX_BYTES: u64 = 2 * 1024 * 1024;
 /// Diagnostics polls are 500 ms apart; a heartbeat every tenth poll.
 const HEARTBEAT_EVERY: u64 = 10;
@@ -143,17 +143,13 @@ pub(super) fn note_scene(packed: u8) {
 /// Rotates to `hang-trace.previous.log` (the same rule as `events.log`) and
 /// writes the header.
 fn open(root: &Path, boot: u64) -> Option<File> {
-    let mut file = match logging::rotate(&root.join(FILE)) {
-        Ok(file) => file,
-        Err(error) => {
-            skyline::println!("[Deluxe] hang trace unavailable: {}", error);
-            return None;
-        }
-    };
-    let _ = file
-        .write_all(header(crate::build_info::BUILD_ID, boot).as_bytes())
-        .and_then(|_| file.sync_data());
-    Some(file)
+    SINK.run(|| {
+        let mut file = logging::rotate(&root.join(FILE))?;
+        file.write_all(header(crate::build_info::BUILD_ID, boot).as_bytes())?;
+        file.sync_data()?;
+        Ok(file)
+    })
+    .and_then(Result::ok)
 }
 
 /// Startup, right after the version check and before any hook installs, so a
@@ -185,18 +181,30 @@ pub(super) fn poll(iteration: u64) {
     let Ok(mut guard) = LOG.lock() else {
         return;
     };
+    let memory = refresh_memory();
+    if !SINK.ready() {
+        return;
+    }
+    let boot = BOOT_TICK.load(Ordering::Relaxed);
+    if guard.is_none() {
+        *guard = open(Path::new(DATA_DIR), boot);
+    }
     let Some(file) = guard.as_mut() else {
         return;
     };
-    let boot = BOOT_TICK.load(Ordering::Relaxed);
     let now = tick();
-    let memory = refresh_memory();
     let changes = SCENE_CHANGES.load(Ordering::Acquire);
     let scene = SCENE.load(Ordering::Acquire);
     if changes != WRITTEN_CHANGES.load(Ordering::Relaxed) {
         let previous = WRITTEN_SCENE.swap(scene, Ordering::AcqRel);
         WRITTEN_CHANGES.store(changes, Ordering::Relaxed);
-        let _ = write_line(file, &scene_line(previous, scene, now, boot));
+        if !matches!(
+            SINK.run(|| write_line(file, &scene_line(previous, scene, now, boot))),
+            Some(Ok(()))
+        ) {
+            *guard = None;
+            return;
+        }
     }
     if iteration.is_multiple_of(HEARTBEAT_EVERY) {
         let samples: [HookSample; HOOK_COUNT] = std::array::from_fn(|n| SLOTS[n].sample());
@@ -206,13 +214,17 @@ pub(super) fn poll(iteration: u64) {
             in_css: super::capture::in_css(),
             trace_active: super::api_trace::active(),
         };
-        let _ = write_line(file, &heartbeat_line(now, boot, live, memory, &samples));
-        if file
-            .metadata()
-            .map(|m| m.len() >= MAX_BYTES)
-            .unwrap_or(false)
-        {
-            *guard = open(Path::new(DATA_DIR), boot);
+        let result = SINK.run(|| {
+            write_line(file, &heartbeat_line(now, boot, live, memory, &samples))?;
+            Ok(file.metadata().is_ok_and(|m| m.len() >= MAX_BYTES))
+        });
+        match result {
+            Some(Ok(true)) => {
+                drop(guard.take());
+                *guard = open(Path::new(DATA_DIR), boot);
+            }
+            Some(Ok(false)) => {}
+            _ => *guard = None,
         }
     }
 }

@@ -7,7 +7,6 @@ use super::DATA_DIR;
 use skyline::libc::{c_char, c_void};
 use std::{
     ffi::CStr,
-    fs::File,
     io::Write,
     path::Path,
     sync::atomic::{AtomicI32, AtomicI64, AtomicU64, AtomicUsize, Ordering},
@@ -559,13 +558,15 @@ unsafe extern "C" fn window_acquire(window: Ptr, sync: Ptr, index: *mut i32) {
 /// Diagnostic thread only. Independent cumulative observations, not a snapshot
 /// asserting that every value was sampled at the same GPU boundary.
 pub(super) fn write_status() {
-    if let Ok(mut file) = File::create(Path::new(DATA_DIR).join("renderer-status.txt")) {
+    static SINK: super::logging::Sink = super::logging::Sink::new("renderer-status.txt");
+    SINK.run(|| {
+        let mut file = super::file_io::File::create(Path::new(DATA_DIR).join("renderer-status.txt"))?;
         let policy = crate::render_policy::labels(crate::render_policy::load_machine());
         let auto = super::auto_driver::snapshot();
         let auto_profile = if auto.auto_profile { "true" } else { "false" };
         let cleanup_hold = if auto.cleanup_hold { "true" } else { "false" };
         let scene_ready = if auto.ready { "true" } else { "false" };
-        let _ = writeln!(file,
+        writeln!(file,
             "build={}\nmetric=nvn_api_observation\nmode={}\nengine_status={}\npolicy_committed={}\npolicy_effective={}\npolicy_requested={}\npolicy_known_active={}\npolicy_count_target={}\npolicy_buffer={}\npolicy_index={}\npolicy_swapping={}\npolicy_failed={}\npolicy_force_wait={}\nselected_profile={}\nauto_profile={}\nauto_requested={}\nplatform={}\nscene_ready={}\nscene_connection={}\nscene_status={}\ncleanup_hold={}\nselection_generation={}\nindex_hook_calls={}\nindex_pair=0x{:x}\nskipped_render_waits={}\nflush_calls={}\nsequence_frames={}\nmodels_moved={}\nsequence_dispatches={}\nteardown_guard_skips={}\nultra_entries={}\nultra_preflushes={}\nultra_late_skips={}\noriginal_flushes={}\nultra_bad_callers={}\nultra_alias_mismatches={}\nultra_last_target=0x{:x}\nwindow=0x{:x}\nget_active_resolved={}\nset_active_resolved={}\nallocated_textures={}\nactive_textures={}\npresent_interval={}\npresent_calls={}\nacquire_calls={}\ntracked_acquires={}\ntracked_presents={}\ntracked_outstanding={}\npresent_index_mask=0x{:x}\nacquire_index_mask=0x{:x}\nlast_present_call_tick={}\nlast_acquire_return_tick={}\nnot_measured=displayed_frames,input_to_photon",
             crate::build_info::BUILD_ID, super::renderer::mode().key(), super::renderer::status(),
             policy.committed, policy.effective, policy.requested, policy.known_active, policy.count_target, policy.buffer, policy.index, policy.swapping, policy.failed, policy.force_wait,
@@ -583,19 +584,19 @@ pub(super) fn write_status() {
             TRACKED_ACQUIRES.load(Ordering::Relaxed), TRACKED_PRESENTS.load(Ordering::Relaxed),
             OUTSTANDING.load(Ordering::Relaxed),
             PRESENT_MASK.load(Ordering::Relaxed), ACQUIRE_MASK.load(Ordering::Relaxed),
-            PRESENT_TICK.load(Ordering::Relaxed), ACQUIRE_TICK.load(Ordering::Relaxed));
-        let _ = writeln!(
+            PRESENT_TICK.load(Ordering::Relaxed), ACQUIRE_TICK.load(Ordering::Relaxed))?;
+        writeln!(
             file,
             "lesslag_fields_skip={}",
             u8::from(super::renderer::lesslag_fields_skipped())
-        );
-        let _ = writeln!(file, "{}", super::late_hud::status());
-        let _ = writeln!(
+        )?;
+        writeln!(file, "{}", super::late_hud::status())?;
+        writeln!(
             file,
             "{}",
             crate::clock_probe::status_lines(super::clock_probe::mhz(), super::clock_probe::hoc())
-        );
-        let _ = writeln!(
+        )?;
+        writeln!(
             file,
             "early_presents={}\nearly_present_skips={}\nearly_present_mismatches={}\npresent_pace_outliers={}\npresent_reacquired_last={}",
             EARLY_PRESENTS.load(Ordering::Relaxed),
@@ -603,9 +604,9 @@ pub(super) fn write_status() {
             EARLY_MISMATCHES.load(Ordering::Relaxed),
             PACE_OUTLIERS.load(Ordering::Relaxed),
             REACQUIRED.load(Ordering::Relaxed)
-        );
-        super::imgui_stats::write_status(&mut file);
-        let _ = write!(
+        )?;
+        super::imgui_stats::write_status(&mut file)?;
+        write!(
             file,
             "{}",
             crate::resolution::format_status(
@@ -616,12 +617,12 @@ pub(super) fn write_status() {
                 },
                 crate::resolution::published_status()
             )
-        );
-        let _ = writeln!(file, "hook_lock_skipped={}", crate::hook_lock::skipped());
-        let _ = writeln!(file, "fixed_truncated={}", crate::fixed::truncated());
+        )?;
+        writeln!(file, "hook_lock_skipped={}", crate::hook_lock::skipped())?;
+        writeln!(file, "fixed_truncated={}", crate::fixed::truncated())?;
         let settings = super::settings();
         let counters = crate::perf_scaler::global().counters();
-        let _ = writeln!(
+        writeln!(
             file,
             "drs_moves={}\ndrs_adaptive={}\ndrs_adaptive_threshold_ms={}\ndrs_adaptive_trigger_frames={}\ndrs_adaptive_release_frames={}\nadaptive_active={}\nadaptive_observed={}\nadaptive_pushes={}\nadaptive_pops={}\nmove_active={}\nmove_pushes={}\nmove_pops={}",
             settings.drs_moves.serialize(),
@@ -639,9 +640,9 @@ pub(super) fn write_status() {
                 .map_or("none", |entry| entry.name),
             counters.move_pushes,
             counters.move_pops,
-        );
-        let _ = file.sync_all();
-    }
+        )?;
+        file.sync_all()
+    });
 }
 
 unsafe extern "C" fn sync_wait(sync: Ptr, timeout: u64) -> i32 {

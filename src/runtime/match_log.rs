@@ -3,12 +3,13 @@
 //! at stage entry, every `events.log` row while the stage runs, and a
 //! present-pacing summary at its end. `crate::match_log` names the files and
 //! keeps the newest `KEEP`. Runs on the diagnostics thread only.
+use super::file_io::{self as fs, File};
 use super::{auto_driver, nvn, record, settings, Code, DATA_DIR};
 use crate::auto_policy::SceneStatus;
 use crate::diagnostics::Event;
 use crate::match_log as plan;
 use std::{
-    fs::{self, File, OpenOptions},
+    fs::OpenOptions,
     io::Write,
     path::{Path, PathBuf},
 };
@@ -17,6 +18,8 @@ use std::{
 /// `telemetry.flag` exists), copied at both ends of each stage so its 120 Hz
 /// counters sit next to the present pacing.
 const REFRESH_CLOCK_STATUS: &str = "sd:/ultimate/ssbu-refresh-clock/status.txt";
+
+static SINK: super::logging::Sink = super::logging::Sink::new("matches");
 
 struct Stage {
     file: File,
@@ -27,9 +30,6 @@ struct Stage {
 #[derive(Default)]
 pub(super) struct MatchLog {
     stage: Option<Stage>,
-    /// Newest sequence handled: a batch that `events.log` failed to write is
-    /// replayed, and its rows must not reach a stage log twice.
-    last: u64,
 }
 
 impl MatchLog {
@@ -37,23 +37,27 @@ impl MatchLog {
     /// running log and opens one for any stage but Inactive; a scene context
     /// (code 73) that turns Inactive closes it after that row.
     pub(super) fn event(&mut self, event: &Event) {
-        if event.sequence <= self.last {
+        if !SINK.ready() {
             return;
         }
-        self.last = event.sequence;
         if event.code == Code::StageLoaded as u16 {
             self.close(event.tick, "next_stage");
             let scene = SceneStatus::from_byte(event.b as u8);
             if scene != SceneStatus::Inactive {
-                self.open(event, scene);
+                self.stage = SINK.run(|| Self::open(event, scene)).and_then(Result::ok);
             }
         }
         if let Some(stage) = self.stage.as_mut() {
-            let _ = writeln!(
-                stage.file,
-                "{} {} {} 0x{:x} 0x{:x}",
-                event.sequence, event.tick, event.code, event.a, event.b
-            );
+            if !matches!(
+                SINK.run(|| writeln!(
+                    stage.file,
+                    "{} {} {} 0x{:x} 0x{:x}",
+                    event.sequence, event.tick, event.code, event.a, event.b
+                )),
+                Some(Ok(()))
+            ) {
+                self.discard();
+            }
         }
         if event.code == Code::AutoContext as u16
             && plan::context_scene(event.a) == SceneStatus::Inactive
@@ -65,7 +69,9 @@ impl MatchLog {
     /// Called after each batch of rows, like the `events.log` sync.
     pub(super) fn sync(&mut self) {
         if let Some(stage) = self.stage.as_mut() {
-            let _ = stage.file.sync_data();
+            if !matches!(SINK.run(|| stage.file.sync_data()), Some(Ok(()))) {
+                self.discard();
+            }
         }
     }
 
@@ -73,43 +79,46 @@ impl MatchLog {
         Path::new(DATA_DIR).join(plan::DIRECTORY)
     }
 
-    fn open(&mut self, event: &Event, scene: SceneStatus) {
+    pub(super) fn discard(&mut self) {
+        self.stage = None;
+    }
+
+    fn open(event: &Event, scene: SceneStatus) -> std::io::Result<Stage> {
         let folder = Self::folder();
-        if fs::create_dir_all(&folder).is_err() {
-            return;
-        }
+        fs::create_dir_all(&folder)?;
         let index = folder.join(plan::INDEX);
         let names = plan::parse_index(&fs::read_to_string(&index).unwrap_or_default());
         let name = plan::file_name(plan::next_sequence(&names), scene, event.a);
-        let Ok(mut file) = OpenOptions::new()
-            .create(true)
-            .write(true)
-            .truncate(true)
-            .open(folder.join(&name))
-        else {
-            return;
-        };
+        let mut file = File::with_options(
+            OpenOptions::new().create(true).write(true).truncate(true),
+            folder.join(&name),
+        )?;
         let (kept, expired) = plan::admit(names, name);
         for old in expired {
-            let _ = fs::remove_file(folder.join(old));
+            match fs::remove_file(folder.join(old)) {
+                Ok(()) => {}
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+                Err(error) => return Err(error),
+            }
         }
-        let _ = fs::write(&index, plan::render_index(&kept));
-        let _ = file.write_all(header(event, scene).as_bytes());
-        self.stage = Some(Stage {
+        fs::write(&index, plan::render_index(&kept))?;
+        file.write_all(header(event, scene).as_bytes())?;
+        Ok(Stage {
             file,
             opened_tick: event.tick,
             start: nvn::pacing(),
-        });
+        })
     }
 
     fn close(&mut self, tick: u64, reason: &str) {
         let Some(mut stage) = self.stage.take() else {
             return;
         };
-        let _ = stage
-            .file
-            .write_all(footer(&stage, tick, reason).as_bytes());
-        let _ = stage.file.sync_all();
+        SINK.run(|| {
+            let text = footer(&stage, tick, reason);
+            stage.file.write_all(text.as_bytes())?;
+            stage.file.sync_all()
+        });
     }
 }
 

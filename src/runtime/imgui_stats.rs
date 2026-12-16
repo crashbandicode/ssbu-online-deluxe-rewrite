@@ -58,10 +58,9 @@ fn getters() -> Option<Getters> {
     }
 }
 
-pub(super) fn write_status(out: &mut impl Write) {
+pub(super) fn write_status(out: &mut impl Write) -> std::io::Result<()> {
     let Some(getters) = getters() else {
-        let _ = writeln!(out, "imgui_stats=not_embedded");
-        return;
+        return writeln!(out, "imgui_stats=not_embedded");
     };
     let mut draw = DrawStats::default();
     let mut guard = FrameGuardStats::default();
@@ -69,17 +68,22 @@ pub(super) fn write_status(out: &mut impl Write) {
         let _ = (getters.draw)(&mut draw);
         let _ = (getters.guard)(&mut guard);
     }
-    let _ = writeln!(out, "{}", renderer_status_lines(getters.host, &draw, &guard));
+    writeln!(
+        out,
+        "{}",
+        renderer_status_lines(getters.host, &draw, &guard)
+    )?;
     let mut fonts = FontStats::default();
     let wrote = unsafe { (getters.font)(&mut fonts) } != 0;
-    let _ = writeln!(out, "{}", font_status_lines(&fonts, wrote));
+    writeln!(out, "{}", font_status_lines(&fonts, wrote))?;
     let mut set = [0u32; 64];
     let total = unsafe { (getters.dynamic)(set.as_mut_ptr(), set.len() as u32) };
     let shown = (total.max(0) as usize).min(set.len());
-    let _ = writeln!(out, "{}", font_dynamic_line(&set[..shown], total));
+    writeln!(out, "{}", font_dynamic_line(&set[..shown], total))?;
     if let Some(clients) = getters.clients {
         let mut record = HostClients::default();
         let wrote = unsafe { clients(&mut record) } != 0;
-        let _ = writeln!(out, "{}", host_clients_line(&record, wrote));
+        writeln!(out, "{}", host_clients_line(&record, wrote))?;
     }
+    Ok(())
 }

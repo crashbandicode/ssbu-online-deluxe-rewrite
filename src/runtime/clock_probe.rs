@@ -25,7 +25,7 @@ pub(super) fn hoc() -> HocState {
 
 /// Boot: read the Horizon-OC files, take the first sample, log code 111.
 pub(super) fn install() {
-    let (title_profile, uncapped) = std::fs::read_to_string(HOC_CONFIG)
+    let (title_profile, uncapped) = super::file_io::read_to_string(HOC_CONFIG)
         .map(|text| crate::clock_probe::parse_hoc_config(&text))
         .unwrap_or((false, false));
     let state = HocState {

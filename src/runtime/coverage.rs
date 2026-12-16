@@ -12,13 +12,13 @@
 //! status change (`P` previous, `S` new status byte) so consecutive snapshots
 //! can be differenced per scene, and the Debug view's L+R+Left writes a
 //! `manual-NNN.profraw`. Hooks only set atomics; no file work on a game thread.
+use super::file_io::{self as fs, File};
 use super::{record, Code, DATA_DIR};
 use crate::{
     build_info,
     coverage_profile::{write_profraw, Sections},
 };
 use std::{
-    fs::{self, File},
     io::{self, Write},
     path::Path,
     ptr::addr_of,
@@ -60,7 +60,7 @@ static REQUESTS: AtomicU8 = AtomicU8::new(0);
 static SCENE_EDGE: AtomicU32 = AtomicU32::new(0);
 static SEQUENCE: AtomicU32 = AtomicU32::new(0);
 static DESCRIBED: AtomicBool = AtomicBool::new(false);
-static FAILURE_REPORTED: AtomicBool = AtomicBool::new(false);
+static SINK: super::logging::Sink = super::logging::Sink::new("coverage output");
 
 /// Scene status changed (game thread, from the scene funnel). The snapshot is
 /// written at the next diagnostics poll; a second change before that poll
@@ -81,6 +81,9 @@ pub(super) fn request_manual() {
 /// Diagnostics thread, every 500 ms.
 pub(super) fn poll(iteration: u64) {
     let requests = REQUESTS.swap(0, Ordering::AcqRel);
+    if !SINK.ready() {
+        return;
+    }
     if requests & SCENE_BIT != 0 {
         dump(REASON_SCENE, SCENE_EDGE.load(Ordering::Acquire));
     }
@@ -126,14 +129,8 @@ fn dump(reason: u8, detail: u32) {
         _ => "live.profraw".to_owned(),
     };
     let detail_word = u64::from(reason) | (u64::from(detail) << 8);
-    match write(&Path::new(DATA_DIR).join(DIR), &name) {
-        Ok(bytes) => record(Code::CoverageDump, detail_word, bytes as u64),
-        Err(error) => {
-            record(Code::CoverageDump, detail_word, 0);
-            if !FAILURE_REPORTED.swap(true, Ordering::AcqRel) {
-                skyline::println!("[Deluxe] coverage dump failed: {}", error);
-            }
-        }
+    if let Some(result) = SINK.run(|| write(&Path::new(DATA_DIR).join(DIR), &name)) {
+        record(Code::CoverageDump, detail_word, result.unwrap_or(0) as u64);
     }
 }
 
@@ -168,7 +165,7 @@ fn write(dir: &Path, name: &str) -> io::Result<usize> {
         file.write_all(&buffer)?;
         file.sync_all()?;
     }
-    if target.exists() {
+    if fs::exists(&target) {
         fs::remove_file(&target)?;
     }
     fs::rename(&staging, &target)?;

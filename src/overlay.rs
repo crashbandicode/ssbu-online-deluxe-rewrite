@@ -619,7 +619,7 @@ mod tests {
         assert!(ui.poll(LEFT, &mut config));
         assert_eq!(config.hide_pages, HiddenPages::NONE);
         ui.poll(0, &mut config);
-        // No own page is registered: PerfPage, PerfView, then Hints (0.10.0).
+        // No own page is registered: PerfPage, PerfView, then Hints.
         for _ in 0..3 {
             ui.poll(DOWN, &mut config);
             ui.poll(0, &mut config);
@@ -631,6 +631,12 @@ mod tests {
         assert!(ui.poll(RIGHT, &mut config));
         assert!(config.hints);
         // Settings rows are never reached from the Window page.
+        ui.poll(0, &mut config);
+        ui.poll(DOWN, &mut config);
+        assert_eq!(ui.menu.selected, crate::menu::ROW_LOGGING);
+        ui.poll(0, &mut config);
+        assert!(ui.poll(RIGHT, &mut config));
+        assert!(!config.logging);
         ui.poll(0, &mut config);
         ui.poll(DOWN, &mut config);
         assert_eq!(ui.menu.selected, crate::menu::ROW_PAGE_PLUGINS);
@@ -2003,7 +2009,12 @@ mod tests {
         }
         assert_eq!(overlay_flags(ui.view), 0);
         assert_eq!(overlay_flags(View::Hidden), 0);
-        for view in [View::Settings, View::Window, View::Plugins, View::PluginPage] {
+        for view in [
+            View::Settings,
+            View::Window,
+            View::Plugins,
+            View::PluginPage,
+        ] {
             assert_eq!(overlay_flags(view), SHOWN | ROWS, "{view:?}");
         }
         assert_eq!(overlay_flags(View::Performance), SHOWN);

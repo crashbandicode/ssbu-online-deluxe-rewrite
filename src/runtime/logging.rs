@@ -1,3 +1,4 @@
+use super::file_io::{self as fs, File};
 use super::{publish, record, settings_with_pages, Code, CONFIG_GENERATION, DATA_DIR, RECORDER};
 use crate::{
     build_info,
@@ -5,7 +6,7 @@ use crate::{
 };
 use std::{
     ffi::CString,
-    fs::{self, File, OpenOptions},
+    fs::OpenOptions,
     io::{self, Write},
     path::Path,
     sync::atomic::{AtomicBool, Ordering},
@@ -26,39 +27,97 @@ const MAX_LOG_BYTES: u64 = 4 * 1024 * 1024;
 const DIAGNOSTICS_STACK_BYTES: usize = 256 * 1024;
 static PANICKING: AtomicBool = AtomicBool::new(false);
 
-/// Persist startup progress before configuration, recorder locks or Skyline's
-/// asynchronous logger are used. This also catches failures in diagnostics itself.
-pub(super) fn prepare() {
-    let root = Path::new(DATA_DIR);
-    if fs::create_dir_all(root).is_ok() {
-        if let Ok(mut file) = rotate(&root.join("install.log")) {
-            let _ = writeln!(file, "build={}\nphase=entered_main", build_info::BUILD_ID);
-            let _ = file.sync_all();
+static LOGGING: AtomicBool = AtomicBool::new(false);
+static INSTALL: Sink = Sink::new("install.log");
+static EVENTS: Sink = Sink::new("events.log");
+static PANIC: Sink = Sink::new("panic.log");
+
+pub(super) fn enabled() -> bool {
+    LOGGING.load(Ordering::Acquire)
+}
+
+pub(super) fn set_enabled(enabled: bool) {
+    LOGGING.store(enabled, Ordering::Release);
+}
+
+pub(super) struct Sink {
+    name: &'static str,
+    failure: crate::log_sink::FailureLatch,
+}
+
+impl Sink {
+    pub(super) const fn new(name: &'static str) -> Self {
+        Self {
+            name,
+            failure: crate::log_sink::FailureLatch::new(),
         }
+    }
+
+    pub(super) fn ready(&self) -> bool {
+        enabled() && !self.failure.failed()
+    }
+
+    pub(super) fn run<T>(
+        &self,
+        operation: impl FnOnce() -> io::Result<T>,
+    ) -> Option<io::Result<T>> {
+        self.failure.attempt(enabled(), operation, |error| {
+            skyline::println!(
+                "[Deluxe] {} disabled after filesystem error: {}",
+                self.name,
+                error
+            );
+        })
     }
 }
 
+/// Start logging after reading the preference, before querying the game version.
+pub(super) fn prepare() {
+    INSTALL.run(|| {
+        let root = Path::new(DATA_DIR);
+        fs::create_dir_all(root)?;
+        let mut file = rotate(&root.join("install.log"))?;
+        writeln!(file, "build={}\nphase=entered_main", build_info::BUILD_ID)?;
+        file.sync_all()
+    });
+}
+
+fn append_install(write: impl FnOnce(&mut File) -> io::Result<()>) {
+    INSTALL.run(|| {
+        let mut file = File::with_options(
+            OpenOptions::new().create(true).append(true),
+            Path::new(DATA_DIR).join("install.log"),
+        )?;
+        write(&mut file)?;
+        file.sync_all()
+    });
+}
+
 pub(super) fn startup_phase(phase: &str) {
-    if let Ok(mut file) = OpenOptions::new()
-        .create(true)
-        .append(true)
-        .open(Path::new(DATA_DIR).join("install.log"))
-    {
-        let _ = writeln!(file, "phase={phase}");
-        let _ = file.sync_all();
-    }
+    append_install(|file| writeln!(file, "phase={phase}"));
 }
 
 /// `<name>.log` becomes `<name>.previous.log`; also used by the hang trace.
 pub(super) fn rotate(path: &Path) -> io::Result<File> {
-    if path.exists() {
+    if fs::exists(path) {
         let previous = path.with_extension("previous.log");
-        if previous.exists() {
+        if fs::exists(&previous) {
             fs::remove_file(&previous)?;
         }
-        fs::rename(path, previous)?;
+        fs::rename(path, &previous)?;
     }
-    OpenOptions::new().create(true).append(true).open(path)
+    File::with_options(OpenOptions::new().create(true).append(true), path)
+}
+
+fn open_events(path: &Path, header: &str) -> Option<File> {
+    EVENTS
+        .run(|| {
+            let mut file = rotate(path)?;
+            file.write_all(header.as_bytes())?;
+            file.sync_data()?;
+            Ok(file)
+        })
+        .and_then(Result::ok)
 }
 
 fn save_config(config: &Config) -> io::Result<()> {
@@ -79,18 +138,18 @@ fn config_is_missing(path: &Path) -> bool {
         return false;
     };
     let mut entry_type = 0;
-    unsafe { skyline::nn::fs::GetEntryType(&mut entry_type, path.as_ptr().cast()) == 0x202 }
+    crate::fs_guard::with(|| unsafe {
+        skyline::nn::fs::GetEntryType(&mut entry_type, path.as_ptr().cast()) == 0x202
+    })
 }
 
-pub(super) fn start(version: &str) {
+pub(super) fn load_config() -> (Config, String) {
     let root = Path::new(DATA_DIR);
-    let dir_result = fs::create_dir_all(root);
     let config_path = root.join("config.ini");
-    startup_phase("config_read_begin");
     if let Err(error) = crate::config_store::recover(&config_path) {
         skyline::println!("[Deluxe] config recovery failed: {}", error);
     }
-    let (config, config_note) = match fs::read_to_string(&config_path) {
+    match fs::read_to_string(&config_path) {
         Ok(text) => match config::parse(&text) {
             Ok(config) => (config, "loaded config".to_owned()),
             Err(error) => {
@@ -105,14 +164,18 @@ pub(super) fn start(version: &str) {
             if error.kind() == io::ErrorKind::NotFound || config_is_missing(&config_path) =>
         {
             let config = Config::default();
-            let note = match save_config(&config) {
+            let note = match fs::create_dir_all(root).and_then(|()| save_config(&config)) {
                 Ok(()) => "created default config".to_owned(),
                 Err(error) => format!("default config not persisted: {error}"),
             };
             (config, note)
         }
         Err(error) => (Config::default(), format!("config unreadable: {error}")),
-    };
+    }
+}
+
+pub(super) fn start(version: &str, config: Config, config_note: String) {
+    let root = Path::new(DATA_DIR);
     startup_phase("config_read_complete");
     publish(&config);
     startup_phase("recorder_begin");
@@ -148,33 +211,9 @@ pub(super) fn start(version: &str) {
     startup_phase("skyline_header_begin");
     skyline::println!("{}", header);
     startup_phase("skyline_header_queued");
-    if let Err(error) = dir_result {
-        skyline::println!("[Deluxe] diagnostic directory unavailable: {}", error);
-    }
-    if let Ok(mut file) = OpenOptions::new()
-        .append(true)
-        .open(root.join("install.log"))
-    {
-        let _ = file
-            .write_all(header.as_bytes())
-            .and_then(|_| file.sync_all());
-    }
+    append_install(|file| file.write_all(header.as_bytes()));
     let log_path = root.join("events.log");
-    let mut log = match rotate(&log_path) {
-        Ok(mut file) => {
-            if let Err(error) = file
-                .write_all(header.as_bytes())
-                .and_then(|_| file.sync_data())
-            {
-                skyline::println!("[Deluxe] diagnostic header write failed: {}", error);
-            }
-            Some(file)
-        }
-        Err(error) => {
-            skyline::println!("[Deluxe] file logging unavailable: {}", error);
-            None
-        }
-    };
+    let mut log = open_events(&log_path, &header);
 
     startup_phase("panic_hook_begin");
 
@@ -183,16 +222,17 @@ pub(super) fn start(version: &str) {
     std::panic::set_hook(Box::new(move |info| {
         if !PANICKING.swap(true, Ordering::AcqRel) {
             record(Code::Panic, 0, 0);
-            if let Ok(mut file) = File::create(Path::new(DATA_DIR).join("panic.log")) {
-                let _ = writeln!(file, "build={}\n{info}", build_info::BUILD_ID);
+            PANIC.run(|| {
+                let mut file = File::create(Path::new(DATA_DIR).join("panic.log"))?;
+                writeln!(file, "build={}\n{info}", build_info::BUILD_ID)?;
                 if let Some(snapshot) = RECORDER.snapshot() {
                     for event in snapshot.after(0) {
-                        let _ = writeln!(file, "{event:?}");
+                        writeln!(file, "{event:?}")?;
                     }
-                    let _ = writeln!(file, "dropped={}", snapshot.dropped);
+                    writeln!(file, "dropped={}", snapshot.dropped)?;
                 }
-                let _ = file.sync_all();
-            }
+                file.sync_all()
+            });
         }
         previous(info);
     }));
@@ -213,7 +253,7 @@ pub(super) fn start(version: &str) {
             let mut persisted = 0;
             let mut dropped = 0;
             let mut iteration = 0u64;
-            let mut error_reported = false;
+            let mut config_error_reported = false;
             let mut capture = super::capture::Service::default();
             let mut stages = super::match_log::MatchLog::default();
             loop {
@@ -248,68 +288,68 @@ pub(super) fn start(version: &str) {
                     );
                     super::pia_rtt::log_counters();
                 }
-                if let Some(file) = log.as_mut() {
-                    if let Some(snapshot) = RECORDER.snapshot() {
-                        let result: io::Result<()> = (|| {
-                            if snapshot.newest.saturating_sub(persisted)
-                                > crate::diagnostics::CAPACITY as u64
-                            {
-                                writeln!(file, "gap: ring overwritten after sequence {persisted}")?;
-                            }
-                            for event in snapshot.after(persisted) {
-                                // The per-stage logs (0.9.0); a replayed row
-                                // is skipped there by its sequence.
-                                stages.event(event);
-                                writeln!(
-                                    file,
-                                    "{} {} {} 0x{:x} 0x{:x}",
-                                    event.sequence, event.tick, event.code, event.a, event.b
-                                )?;
-                            }
-                            if snapshot.dropped != dropped {
-                                writeln!(file, "dropped_total={}", snapshot.dropped)?;
-                            }
-                            stages.sync();
-                            file.sync_data()
-                        })();
-                        match result {
-                            Ok(()) => {
-                                persisted = snapshot.newest;
-                                dropped = snapshot.dropped;
-                            }
-                            Err(error) if !error_reported => {
-                                skyline::println!("[Deluxe] log sink error: {}", error);
-                                error_reported = true;
-                            }
-                            Err(_) => {}
+                if let Some(snapshot) = RECORDER.snapshot() {
+                    if enabled() {
+                        for event in snapshot.after(persisted) {
+                            stages.event(event);
                         }
-                    }
-                    if file
-                        .metadata()
-                        .map(|m| m.len() >= MAX_LOG_BYTES)
-                        .unwrap_or(false)
-                    {
-                        log = rotate(&log_path).ok();
+                        stages.sync();
+                        if log.is_none() && EVENTS.ready() {
+                            log = open_events(&log_path, &header);
+                        }
                         if let Some(file) = log.as_mut() {
-                            let _ = file.write_all(header.as_bytes());
+                            let result = EVENTS.run(|| {
+                                if snapshot.newest.saturating_sub(persisted)
+                                    > crate::diagnostics::CAPACITY as u64
+                                {
+                                    writeln!(
+                                        file,
+                                        "gap: ring overwritten after sequence {persisted}"
+                                    )?;
+                                }
+                                for event in snapshot.after(persisted) {
+                                    writeln!(
+                                        file,
+                                        "{} {} {} 0x{:x} 0x{:x}",
+                                        event.sequence, event.tick, event.code, event.a, event.b
+                                    )?;
+                                }
+                                if snapshot.dropped != dropped {
+                                    writeln!(file, "dropped_total={}", snapshot.dropped)?;
+                                }
+                                file.sync_data()?;
+                                Ok(file.metadata().is_ok_and(|m| m.len() >= MAX_LOG_BYTES))
+                            });
+                            match result {
+                                Some(Ok(true)) => {
+                                    drop(log.take());
+                                    log = open_events(&log_path, &header);
+                                }
+                                Some(Ok(false)) => {}
+                                _ => log = None,
+                            }
                         }
+                    } else {
+                        stages.discard();
                     }
+                    persisted = snapshot.newest;
+                    dropped = snapshot.dropped;
                 }
                 super::plugin_export::flush_persistence();
                 let next_generation = CONFIG_GENERATION.load(Ordering::Acquire);
                 if next_generation != generation {
                     let config = settings_with_pages();
+                    generation = next_generation;
                     match save_config(&config) {
                         Ok(()) => {
-                            generation = next_generation;
                             let text = config.serialize();
                             let changed = crate::config::changed_keys(&saved, &text);
                             record(Code::ConfigSaved, generation, changed);
                             saved = text;
                         }
-                        Err(error) if !error_reported => {
+                        Err(error) if !config_error_reported => {
                             skyline::println!("[Deluxe] config save failed: {}", error);
-                            error_reported = true;
+                            config_error_reported = true;
                         }
                         Err(_) => {}
                     }
@@ -324,12 +364,5 @@ pub(super) fn start(version: &str) {
 
 /// Synchronous only during installation, never in a frame/effect callback.
 pub(super) fn install_checkpoint(code: Code, address: u64, detail: u64) {
-    if let Ok(mut file) = OpenOptions::new()
-        .create(true)
-        .append(true)
-        .open(Path::new(DATA_DIR).join("install.log"))
-    {
-        let _ = writeln!(file, "{} 0x{address:x} 0x{detail:x}", code as u16);
-        let _ = file.sync_all();
-    }
+    append_install(|file| writeln!(file, "{} 0x{address:x} 0x{detail:x}", code as u16));
 }

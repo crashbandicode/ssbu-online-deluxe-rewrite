@@ -6,6 +6,10 @@ use std::{
 };
 
 pub fn recover(path: &Path) -> io::Result<()> {
+    crate::fs_guard::with(|| recover_inner(path))
+}
+
+fn recover_inner(path: &Path) -> io::Result<()> {
     let backup = path.with_extension("previous.ini");
     if !path.exists() && backup.exists() {
         fs::rename(backup, path)?;
@@ -14,7 +18,11 @@ pub fn recover(path: &Path) -> io::Result<()> {
 }
 
 pub fn save(path: &Path, contents: &str) -> io::Result<()> {
-    recover(path)?;
+    crate::fs_guard::with(|| save_inner(path, contents))
+}
+
+fn save_inner(path: &Path, contents: &str) -> io::Result<()> {
+    recover_inner(path)?;
     let temp = path.with_extension("tmp");
     let backup = path.with_extension("previous.ini");
     {

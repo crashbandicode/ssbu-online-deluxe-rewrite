@@ -64,7 +64,8 @@ pub const ROW_PAGE_PERF: usize = 6;
 pub const ROW_PERF_VIEW: usize = 7;
 /// The chord hint line under the Settings and Window tables (`hints`, 0.6.0).
 pub const ROW_HINTS: usize = 8;
-pub const ROW_COUNT: usize = 9;
+pub const ROW_LOGGING: usize = 9;
+pub const ROW_COUNT: usize = 10;
 
 /// Which editable rows exist. `window` selects the Window Options page;
 /// `own_pages` counts its own-page rows.
@@ -88,7 +89,7 @@ pub fn row_visible(row: usize, gate: RowGate) -> bool {
         ROW_PEER => !gate.window && gate.peers_connected,
         ROW_YOU | ROW_NET_LATENCY | ROW_NET_PROFILE => !gate.window,
         ROW_PAGE_OWN => gate.window && gate.own_pages > 0,
-        ROW_PAGE_PLUGINS | ROW_PAGE_PERF | ROW_PERF_VIEW | ROW_HINTS => gate.window,
+        ROW_PAGE_PLUGINS | ROW_PAGE_PERF | ROW_PERF_VIEW | ROW_HINTS | ROW_LOGGING => gate.window,
         _ => false,
     }
 }
@@ -940,6 +941,10 @@ impl Menu {
                 config.hints = !config.hints;
                 true
             }
+            ROW_LOGGING => {
+                config.logging = !config.logging;
+                true
+            }
             _ => false,
         }
     }
@@ -1328,6 +1333,7 @@ mod tests {
                 ROW_PAGE_PERF,
                 ROW_PERF_VIEW,
                 ROW_HINTS,
+                ROW_LOGGING,
             ] {
                 assert!(row_visible(row, window), "{row} on {platform:?}");
                 assert!(!row_visible(row, settings), "{row} on Settings");
@@ -1409,11 +1415,18 @@ mod tests {
         assert!(!config.hints);
         assert!(menu.handle_window(Action::Left, &mut config, &pages));
         assert!(config.hints);
-        // The page wraps onto itself, never into the Settings rows.
+        menu.handle_window(Action::Down, &mut config, &pages);
+        assert_eq!(menu.selected, ROW_LOGGING);
+        assert!(config.logging);
+        assert!(menu.handle_window(Action::Right, &mut config, &pages));
+        assert!(!config.logging);
+        assert!(menu.handle_window(Action::Left, &mut config, &pages));
+        assert!(config.logging);
+        // The page wraps onto itself.
         menu.handle_window(Action::Down, &mut config, &pages);
         assert_eq!(menu.selected, ROW_PAGE_PLUGINS);
         menu.handle_window(Action::Up, &mut config, &pages);
-        assert_eq!(menu.selected, ROW_HINTS);
+        assert_eq!(menu.selected, ROW_LOGGING);
         // Without own pages, PluginsPage steps straight to PerfPage.
         menu.selected = ROW_PAGE_PLUGINS;
         menu.handle_window(Action::Down, &mut config, &[]);

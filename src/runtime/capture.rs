@@ -4,7 +4,8 @@
 //! diagnostics-thread service that streams both CSVs. Only that thread
 //! touches files or allocates; no hook does I/O. These are callback and API
 //! observations, not display or present timestamps.
-use super::{record, Code, DATA_DIR};
+use super::file_io::{self as fs, File};
+use super::{logging::Sink, record, Code, DATA_DIR};
 use crate::auto_policy::SceneStatus;
 use crate::capture::{
     self, status_label, Entry, Event, Finish, Ring, Sample, Stream, Summary, ABORT_MARGIN_SECONDS,
@@ -12,7 +13,7 @@ use crate::capture::{
     PHASE_CAPTURING, PHASE_EXPORTING, PHASE_EXPORT_ERROR, PHASE_IDLE, PHASE_SAVED, TICK_HZ,
 };
 use std::{
-    fs::{self, File, OpenOptions},
+    fs::OpenOptions,
     io::{self, BufWriter, Read, Write},
     path::Path,
     sync::atomic::{AtomicBool, AtomicU32, AtomicU64, AtomicU8, Ordering},
@@ -35,6 +36,10 @@ const TIMING: usize = 0;
 const API: usize = 1;
 const STREAMS: [Stream; 2] = [Stream::Timing, Stream::Api];
 const FILE_STEMS: [&str; 2] = ["timing", "api"];
+
+static STATUS_FILE: Sink = Sink::new("timing-status.txt");
+static REQUEST_FILE: Sink = Sink::new("CAPTURE_TIMING");
+static CSV: Sink = Sink::new("capture CSVs");
 
 static CALLBACKS: Ring<Sample> = Ring::new(CALLBACK_ROWS);
 static CALLBACK: AtomicU64 = AtomicU64::new(0);
@@ -70,8 +75,8 @@ fn busy() -> bool {
 /// [`flags`] after this.
 pub(super) fn install() {
     let root = Path::new(DATA_DIR);
-    let flags = u8::from(root.join("CAPTURE_CSS").is_file())
-        | u8::from(root.join("CAPTURE_MATCH").is_file()) << 1;
+    let flags = u8::from(fs::is_file(&root.join("CAPTURE_CSS")))
+        | u8::from(fs::is_file(&root.join("CAPTURE_MATCH"))) << 1;
     FLAGS.store(flags, Ordering::Release);
     record(Code::MatchCapture, 0, u64::from(flags & FLAG_MATCH != 0));
     if flags & FLAG_MATCH != 0 {
@@ -104,7 +109,7 @@ pub(super) fn observe(buttons: u64) {
 
 /// L+R+Up in the Debug view. Outranks a pending CSS request, never a match.
 pub(super) fn request() {
-    if !busy() {
+    if CSV.ready() && !busy() {
         let _ = PENDING.fetch_update(Ordering::AcqRel, Ordering::Acquire, |pending| {
             (pending < PENDING_MATCH).then_some(PENDING_CONTROLLER)
         });
@@ -129,6 +134,7 @@ pub(super) fn note_css_frame() {
     let ready = flags & FLAG_CSS != 0 && super::css_capture::hooks_ready();
     record(Code::CssEntered, now, u64::from(ready));
     if ready
+        && CSV.ready()
         && !busy()
         && PENDING
             .compare_exchange(0, PENDING_CSS, Ordering::AcqRel, Ordering::Acquire)
@@ -235,23 +241,28 @@ fn finish_both(reason: Finish) {
     super::api_trace::TRACE.finish(reason);
 }
 
-fn write_status(message: &str) -> io::Result<()> {
-    let mut file = File::create(Path::new(DATA_DIR).join("timing-status.txt"))?;
-    writeln!(file, "{message}")?;
-    file.sync_all()
+fn write_status(message: &str) -> Option<io::Result<()>> {
+    STATUS_FILE.run(|| {
+        let mut file = File::create(Path::new(DATA_DIR).join("timing-status.txt"))?;
+        writeln!(file, "{message}")?;
+        file.sync_all()
+    })
 }
 
 /// `CAPTURE_TIMING`: the label, or nothing. Even an invalid request is
 /// consumed, so it is not re-read every poll while playing.
 fn read_request() -> io::Result<Option<String>> {
     let path = Path::new(DATA_DIR).join("CAPTURE_TIMING");
-    if !path.exists() {
+    if !REQUEST_FILE.ready() || !fs::exists(&path) {
         return Ok(None);
     }
     let mut value = Vec::new();
     // Close the handle before removing the file (Switch filesystem semantics).
-    let read_result = (|| File::open(&path)?.take(65).read_to_end(&mut value))();
-    fs::remove_file(path)?;
+    let read_result = File::open(&path).and_then(|file| file.take(65).read_to_end(&mut value));
+    let Some(remove) = REQUEST_FILE.run(|| fs::remove_file(path)) else {
+        return Ok(None);
+    };
+    remove?;
     read_result?;
     let label = capture::request_label(&value)
         .map_err(|error| io::Error::new(io::ErrorKind::InvalidInput, error))?;
@@ -261,12 +272,36 @@ fn read_request() -> io::Result<Option<String>> {
 /// Missing paths are created; an existing path is an error, never an
 /// overwrite (skyline-v3 honours `create_new` only together with `create`).
 fn create_new(path: &Path) -> io::Result<File> {
-    OpenOptions::new()
-        .write(true)
-        .truncate(false)
-        .create(true)
-        .create_new(true)
-        .open(path)
+    File::with_options(
+        OpenOptions::new()
+            .write(true)
+            .truncate(false)
+            .create(true)
+            .create_new(true),
+        path,
+    )
+}
+
+/// Dropping an interrupted capture discards buffered rows. An implicit
+/// BufWriter drop flush would retry a failed write or write after logging off.
+struct BufferedCsv(Option<BufWriter<File>>);
+
+impl BufferedCsv {
+    fn new(file: File) -> Self {
+        Self(Some(BufWriter::with_capacity(EXPORT_BUFFER_BYTES, file)))
+    }
+
+    fn out(&mut self) -> &mut BufWriter<File> {
+        self.0.as_mut().unwrap()
+    }
+}
+
+impl Drop for BufferedCsv {
+    fn drop(&mut self) {
+        if let Some(out) = self.0.take() {
+            drop(out.into_parts());
+        }
+    }
 }
 
 /// Footer `# engine=`; `Mixed` when it changed while recording.
@@ -299,7 +334,7 @@ struct Running {
     abort_seconds: u64,
     /// Timing then API. A stream whose write failed is closed; the first
     /// error is reported by the export.
-    files: [Option<BufWriter<File>>; 2],
+    files: [Option<BufferedCsv>; 2],
     next: [usize; 2],
     error: Option<io::Error>,
     summaries: [Option<Summary>; 2],
@@ -310,9 +345,13 @@ impl Running {
         let Some(out) = self.files[stream].as_mut() else {
             return;
         };
-        if let Err(error) = capture::rows(out, &mut self.next[stream], rows) {
-            self.error.get_or_insert(error);
-            self.files[stream] = None;
+        match CSV.run(|| capture::rows(out.out(), &mut self.next[stream], rows)) {
+            Some(Ok(())) => {}
+            Some(Err(error)) => {
+                self.error.get_or_insert(error);
+                self.files[stream] = None;
+            }
+            None => self.files[stream] = None,
         }
     }
 
@@ -327,11 +366,13 @@ impl Running {
             else {
                 return Err(io::Error::other("capture file already closed"));
             };
-            capture::footer(&mut out, STREAMS[stream], engine, &summary)?;
-            out.flush()?;
-            out.into_inner()
-                .map_err(|error| error.into_error())?
-                .sync_all()?;
+            CSV.run(|| {
+                let out = out.out();
+                capture::footer(out, STREAMS[stream], engine, &summary)?;
+                out.flush()?;
+                out.get_ref().sync_all()
+            })
+            .ok_or_else(|| io::Error::other("capture output disabled"))??;
         }
         Ok(())
     }
@@ -349,9 +390,11 @@ fn export(run: Running) {
     let path = Path::new(DATA_DIR).join(format!("timing-{id}.csv"));
     let exporting = format!("exporting {id} {}; metric=render_callback", run.label);
     STATUS.store(PHASE_EXPORTING, Ordering::Release);
-    let result = write_status(&exporting)
-        .and_then(|()| run.close(engine))
-        .and_then(|()| write_status(&format!("saved {}", path.display())));
+    write_status(&exporting);
+    let result = run.close(engine);
+    if result.is_ok() {
+        write_status(&format!("saved {}", path.display()));
+    }
     match &result {
         Ok(()) => STATUS.store(PHASE_SAVED, Ordering::Release),
         Err(error) => {
@@ -388,6 +431,25 @@ impl Service {
         {
             IN_CSS.store(false, Ordering::Release);
             record(Code::CssExited, now, 0);
+        }
+        if !CSV.ready() {
+            PENDING.store(0, Ordering::Release);
+            if let Some(run) = self.current.take() {
+                drop(run);
+                finish_both(Finish::Aborted);
+                let _ = CALLBACKS.take_ready(&mut self.samples);
+                let _ = super::api_trace::TRACE.take_ready(&mut self.events);
+                self.samples = Vec::new();
+                self.events = Vec::new();
+                MATCH_ACTIVE.store(false, Ordering::Release);
+                let phase = if super::logging::enabled() {
+                    PHASE_EXPORT_ERROR
+                } else {
+                    PHASE_IDLE
+                };
+                STATUS.store(phase, Ordering::Release);
+            }
+            return;
         }
         let Some(run) = self.current.as_mut() else {
             self.intake();
@@ -513,22 +575,24 @@ impl Service {
         // Clock state at arm time (0.5.3): the ledger refuses an `oc` capture.
         let clock =
             crate::clock_probe::header_lines(super::clock_probe::mhz(), super::clock_probe::hoc());
-        let mut files: [Option<BufWriter<File>>; 2] = [None, None];
+        let mut files: [Option<BufferedCsv>; 2] = [None, None];
         for stream in [API, TIMING] {
             let path = Path::new(DATA_DIR).join(format!("{}-{id}.csv", FILE_STEMS[stream]));
-            let opened = create_new(&path).and_then(|file| {
-                let mut out = BufWriter::with_capacity(EXPORT_BUFFER_BYTES, file);
-                capture::header(
-                    &mut out,
-                    STREAMS[stream],
-                    id,
-                    duration,
-                    build,
-                    &label,
-                    &clock,
-                )?;
-                Ok(out)
-            });
+            let opened = CSV
+                .run(|| {
+                    let mut out = BufferedCsv::new(create_new(&path)?);
+                    capture::header(
+                        out.out(),
+                        STREAMS[stream],
+                        id,
+                        duration,
+                        build,
+                        &label,
+                        &clock,
+                    )?;
+                    Ok(out)
+                })
+                .ok_or_else(|| "capture output disabled".to_owned())?;
             match opened {
                 Ok(out) => files[stream] = Some(out),
                 Err(error) => {
