@@ -435,7 +435,7 @@ fn entry(label: &str, value: &str, selected: bool) -> Row {
 /// adaptive detail, backoff, memory and clock) and the in-match strip (`strip`
 /// true: short labels and one `Adp` field) read from the same sources.
 fn perf_facts(width: f32, height: f32, strip: bool) -> Facts {
-    let on_off = |on: bool| if on { "On" } else { "Off" };
+    use crate::config::on_off;
     let label = |long: &'static str, short: &'static str| if strip { short } else { long };
     let resolution = crate::resolution::status()
         .unwrap_or_else(|| crate::resolution::Policy::initial().status());
@@ -747,7 +747,11 @@ fn window_rows(frame: &Frame, menu: &crate::menu::Menu, rows: &mut Rows) {
             selected == ROW_PERF_VIEW,
         ),
         entry("Hints", page(!config.hints), selected == ROW_HINTS),
-        entry("Logging", page(!config.logging), selected == ROW_LOGGING),
+        entry(
+            "Logging",
+            crate::config::on_off(config.logging),
+            selected == ROW_LOGGING,
+        ),
     ]);
     mark_editing(rows, frame.editing);
 }

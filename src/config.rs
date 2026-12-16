@@ -355,6 +355,15 @@ pub const fn page_label(hidden: bool) -> &'static str {
     }
 }
 
+/// Label for a boolean setting.
+pub const fn on_off(on: bool) -> &'static str {
+    if on {
+        "On"
+    } else {
+        "Off"
+    }
+}
+
 /// Console LLUltra base resolution (`ultra_resolution`). `1080` (0.5.6) is
 /// the game's native level: LLUltra then renders full size and only the
 /// dynamic-resolution triggers step it down. The operator's console with
@@ -871,6 +880,12 @@ mod tests {
             parse("version=1\nvanilla_plus=true\nvanilla_plus=true").unwrap_err(),
             "line 3: duplicate key 'vanilla_plus'"
         );
+    }
+
+    #[test]
+    fn logging_labels_match_the_setting() {
+        assert_eq!(on_off(Config::default().logging), "On");
+        assert_eq!(on_off(false), "Off");
     }
 
     #[test]

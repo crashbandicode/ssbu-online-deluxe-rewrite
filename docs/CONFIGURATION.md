@@ -9,7 +9,7 @@ sd:/ultimate/ssbu_online_deluxe_rewrite/config.ini
 Set `logging=off` to disable Deluxe's diagnostic files, including events,
 install, hang traces, panic reports, renderer status, fighter ticks, match
 logs, timing captures and coverage files. The default is `logging=on`.
-You can also switch it in **Window Options → Logging**. Existing files stay
+In **Window Options → Logging**, select **On** or **Off**. Existing files stay
 on the card. Menu changes still save to `config.ini` with logging off.
 
 Default configuration:
