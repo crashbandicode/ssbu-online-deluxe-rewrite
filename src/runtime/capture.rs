@@ -368,7 +368,7 @@ impl Running {
             };
             CSV.run(|| {
                 let out = out.out();
-                capture::footer(out, STREAMS[stream], engine, &summary)?;
+                capture::footer(&mut *out, STREAMS[stream], engine, &summary)?;
                 out.flush()?;
                 out.get_ref().sync_all()
             })
