@@ -24,6 +24,10 @@ Nintendo Switch across four boots in 8.5 hours with no crash or hang. [Release n
 
 **Update.** Replace the same NRO and keep your settings. **Uninstall.** Remove the rewrite NRO.
 
+To disable diagnostic files, set `logging=off` in
+`sd:/ultimate/ssbu_online_deluxe_rewrite/config.ini` before launching Smash,
+or use **Window Options → Logging**. Settings still save with logging off.
+
 [Install guide](docs/INSTALL.md) ·
 [Earlier releases](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/releases)
 
