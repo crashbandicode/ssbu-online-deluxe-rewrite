@@ -4,9 +4,9 @@ A Rust/Skyline rebuild of Online Deluxe for **Super Smash Bros. Ultimate 13.0.5*
 players lower-latency rendering, a small in-game **Player Info** window and the fork's character-select
 and network display. No overclocking.
 
-**[Download Online Deluxe 0.10.9](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/releases/tag/v0.10.9).**
+**[Download Online Deluxe 0.10.12](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/releases/tag/v0.10.12).**
 
-Pre-release: [v0.10.10](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/releases/tag/v0.10.10) · Eden tested, not yet booted on a Switch.
+0.10.12 fixes a memory error that could cause rare random crashes. Features and settings are as in 0.10.11. [Changelog](CHANGELOG.md)
 
 ![The Player Info Settings window: the You row with eye and TV icons, NetLatency and NetProfile](docs/media/settings-window.png)
 
