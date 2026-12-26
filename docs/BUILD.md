@@ -6,6 +6,16 @@ build uses cargo-skyline and its `skyline-v3` toolchain, which the package
 manifest records as `compiler`. Native ImGui preparation and provenance are
 documented in [IMGUI_DEPENDENCY.md](IMGUI_DEPENDENCY.md).
 
+Since v0.10.12 the release is built with the `tools-condvar32-v2` toolchain: the
+same `skyline-v3` with its Switch std patched so `Condvar` reserves the SDK's
+32-byte `pthread_cond_t` (`sys/pal/switch/sync/condvar.rs` sha256
+`88c391a41209085153d4397276a5ea3d486ee107c34d9a06fcd7669f9e1374e5`,
+`sys/pal/switch/time.rs` sha256
+`267b4e066f2571452a3bd98097ee454460596e2122845a0d00e8fb2f42910a76`). The stock
+std reserved 8 bytes, so every thread handle or condition variable it created
+overran the heap by 24 bytes. Select it with `RUSTUP_HOME` pointing at that
+toolchain's rustup home; `rust-toolchain.toml` is unchanged.
+
 Run each host check separately from the repository root:
 
 ```powershell
