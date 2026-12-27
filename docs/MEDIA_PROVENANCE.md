@@ -4,6 +4,8 @@
 Where the images in [Screenshots](SCREENSHOTS.md) come from, including their
 builds, source intervals and transforms.
 
+**Edited demonstration clips (2026-12-27):** the ten README clips `overlay-cycle.mp4`, `settings-edit.mp4`, `privacy-shortcuts.mp4`, `oc-indicator.mp4`, `game-speed.mp4`, `fx-control-edit.mp4` and the four `toggles-*.mp4` now carry a value card and an enlarged inset drawn afterwards, with each value read from that frame of the film; the untouched films, which the tables below describe, are kept byte for byte as `*-original.mp4`.
+
 ## Online match strip (0.10.8 candidate, 2026-11-16 UTC)
 
 **Eden LAN Online Quickplay.** `match-strip-0108-observer.mp4` (published as
@@ -153,7 +155,7 @@ Online Quickplay battle; no UI is redrawn or composited. The clips of the
 | File | Length | Film seconds | Frame | Distinct frames per film second | SHA-256 |
 | --- | --- | --- | --- | --- | --- |
 | `match-strip.mp4` | 6.00 s | 1.0–7.0 | whole screen, reduced to 1280×720 (Lanczos) | 59 60 60 60 60 60 | `fb05e0389da4c4ea98eaa9f70dcf153668b90dd152f2854de78b3f0e9aa3ace4` |
-| `game-speed.mp4` | 15.00 s | 9.0–24.0 | upper left 1280×720 at the film's own pixels | 60 in seconds 9 to 14, then 59, 57, and 60 in seconds 17 to 23 | `b635e5575a903c0666d40582d59c966ab71cf7bfe0a21582f06402f976a1e020` |
+| `game-speed-original.mp4` | 15.00 s | 9.0–24.0 | upper left 1280×720 at the film's own pixels | 60 in seconds 9 to 14, then 59, 57, and 60 in seconds 17 to 23 | `b635e5575a903c0666d40582d59c966ab71cf7bfe0a21582f06402f976a1e020` |
 
 The raw film, its receipts and the review frames are kept outside the
 repository in the operator's evidence folder `phase23/refilm/`
@@ -242,12 +244,12 @@ from the Horizon-OC stand-in run described [below](#horizon-oc-indicator-media-0
 
 | File | Size | Length | Shows |
 | --- | --- | --- | --- |
-| <video width="640" src="media/overlay-cycle.mp4" aria-label="overlay-cycle.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/overlay-cycle.mp4) | 1280×720 | 11.5 s | L+R+Down page cycle (0.10.8, main menu) |
-| <video width="640" src="media/settings-edit.mp4" aria-label="settings-edit.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/settings-edit.mp4) | 1280×720 | 9.5 s | ZR-guarded NetLatency edit (0.10.8, Training, with the OC clock) |
-| <video width="640" src="media/privacy-shortcuts.mp4" aria-label="privacy-shortcuts.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/privacy-shortcuts.mp4) | 1280×720 | 13 s | L+R+X on the framed You-row icon: Stealth and Streamer (0.10.8, Training, with the OC clock) |
-| <video width="640" src="media/oc-indicator.mp4" aria-label="oc-indicator.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/oc-indicator.mp4) | 1280×720 | 14 s | L+R+X on the framed clock: always (white) and online (grey) (0.10.8, Training) |
+| <video width="640" src="media/overlay-cycle-original.mp4" aria-label="overlay-cycle-original.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/overlay-cycle-original.mp4) | 1280×720 | 11.5 s | L+R+Down page cycle (0.10.8, main menu) |
+| <video width="640" src="media/settings-edit-original.mp4" aria-label="settings-edit-original.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/settings-edit-original.mp4) | 1280×720 | 9.5 s | ZR-guarded NetLatency edit (0.10.8, Training, with the OC clock) |
+| <video width="640" src="media/privacy-shortcuts-original.mp4" aria-label="privacy-shortcuts-original.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/privacy-shortcuts-original.mp4) | 1280×720 | 13 s | L+R+X on the framed You-row icon: Stealth and Streamer (0.10.8, Training, with the OC clock) |
+| <video width="640" src="media/oc-indicator-original.mp4" aria-label="oc-indicator-original.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/oc-indicator-original.mp4) | 1280×720 | 14 s | L+R+X on the framed clock: always (white) and online (grey) (0.10.8, Training) |
 | [performance-window-oc.png](media/performance-window-oc.png) | 300×336 | | Performance close-up, Clock row with `OC online: idle` (0.8.1) |
-| <video width="640" src="media/fx-control-edit.mp4" aria-label="fx-control-edit.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/fx-control-edit.mp4) | 1280×720 | 7 s | Companion fighter-row edit (0.10.8 with FX Control 0.3.1, main menu) |
+| <video width="640" src="media/fx-control-edit-original.mp4" aria-label="fx-control-edit-original.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/fx-control-edit-original.mp4) | 1280×720 | 7 s | Companion fighter-row edit (0.10.8 with FX Control 0.3.1, main menu) |
 | <video width="640" src="media/training-strip.mp4" aria-label="training-strip.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/training-strip.mp4) | 1280×720 | 6 s | Training with Settings open (0.10.8, whole screen, with two card mods in frame) |
 | <video width="640" src="media/match-strip-v070-offline.mp4" aria-label="match-strip-v070-offline.mp4" autoplay muted loop playsinline controls></video> [Open the clip](media/match-strip-v070-offline.mp4) | 1280×720 | 6 s | Match with the Settings strip |
 | [main-menu.png](media/main-menu.png) | 1280×720 | | Main menu, window hidden |
@@ -305,11 +307,11 @@ Each is one continuous take; no UI is redrawn or composited.
 
 | File | Length | Inputs in the take | Source | Frame | Distinct frames per second; length ratio | SHA-256 |
 | --- | --- | --- | --- | --- | --- | --- |
-| `overlay-cycle.mp4` | 11.50 s | L+R+Down from hidden through Settings, FX Control, Stages, Performance, Window Options, hidden | `x2-03-overlay-cycle` of `filmx2-b-rc16-yoga-1`, 0.5–12.0 s | upper left | 60; 1.000 | `24521faa1be7abb6c6869aea2df156395423187ecf5df6ea52e040a3a01cb73b` |
-| `settings-edit.mp4` | 9.50 s | Down to NetLatency, ZR+Right (Auto to 0), ZR+Left (Auto), Up to You | `x2-02-settings-edit` of `filmx2-a-rc16-yoga-1`, 1.0–10.5 s | upper right | 60 in the cut; 1.003 | `975467c0a61f6e56d584bf1776c1aa085e76f86df83b3b1bef100937233bae1c` |
-| `privacy-shortcuts.mp4` | 13.00 s | L+R+X (Stealth off), ZR+Right, L+R+X twice (Streamer on, off), ZR+Left, L+R+X (Stealth on) | `x2-05-you-modes` of `filmx2-a-rc16-yoga-1`, 1.0–14.0 s | upper right | 60; 1.002 | `7e2799c0e6b11b3aecda3e514b755a3456ee4ea1826096a923e45c80d77ed091` |
-| `oc-indicator.mp4` | 14.00 s | ZR+Right twice to the clock, L+R+X (always), L+R+X (online), ZR+Left twice | `x2-06-oc-clock` of `filmx2-a-rc16-yoga-1`, 1.0–15.0 s | upper right | 57 to 60; 1.002 | `579e4edbbded6077da1cd49128fddc65e72446981b1a84fea26fbffd928cf059` |
-| `fx-control-edit.mp4` | 7.00 s | ZR+Right three times on Captain Falcon: Off, Reduced, On | `x2-04-fx-control-edit` of `filmx2-b-rc16-yoga-1`, 0.5–7.5 s | upper left | 60; 1.001 | `18b579e706d6188b8b5748ea1542634609a8a47fdfa056be0d62cf8fc0b8e18d` |
+| `overlay-cycle-original.mp4` | 11.50 s | L+R+Down from hidden through Settings, FX Control, Stages, Performance, Window Options, hidden | `x2-03-overlay-cycle` of `filmx2-b-rc16-yoga-1`, 0.5–12.0 s | upper left | 60; 1.000 | `24521faa1be7abb6c6869aea2df156395423187ecf5df6ea52e040a3a01cb73b` |
+| `settings-edit-original.mp4` | 9.50 s | Down to NetLatency, ZR+Right (Auto to 0), ZR+Left (Auto), Up to You | `x2-02-settings-edit` of `filmx2-a-rc16-yoga-1`, 1.0–10.5 s | upper right | 60 in the cut; 1.003 | `975467c0a61f6e56d584bf1776c1aa085e76f86df83b3b1bef100937233bae1c` |
+| `privacy-shortcuts-original.mp4` | 13.00 s | L+R+X (Stealth off), ZR+Right, L+R+X twice (Streamer on, off), ZR+Left, L+R+X (Stealth on) | `x2-05-you-modes` of `filmx2-a-rc16-yoga-1`, 1.0–14.0 s | upper right | 60; 1.002 | `7e2799c0e6b11b3aecda3e514b755a3456ee4ea1826096a923e45c80d77ed091` |
+| `oc-indicator-original.mp4` | 14.00 s | ZR+Right twice to the clock, L+R+X (always), L+R+X (online), ZR+Left twice | `x2-06-oc-clock` of `filmx2-a-rc16-yoga-1`, 1.0–15.0 s | upper right | 57 to 60; 1.002 | `579e4edbbded6077da1cd49128fddc65e72446981b1a84fea26fbffd928cf059` |
+| `fx-control-edit-original.mp4` | 7.00 s | ZR+Right three times on Captain Falcon: Off, Reduced, On | `x2-04-fx-control-edit` of `filmx2-b-rc16-yoga-1`, 0.5–7.5 s | upper left | 60; 1.001 | `18b579e706d6188b8b5748ea1542634609a8a47fdfa056be0d62cf8fc0b8e18d` |
 | `training-strip.mp4` | 6.00 s | none on Deluxe: Settings stays open while Player 1 walks right, jabs twice and walks left | `x2-01-training-strip` of `filmx2-c-rc16-yoga-1`, 1.0–7.0 s | whole screen, reduced | 59 to 60 (60 in the cut); 1.004 | `295ccfb226fdd703fdb0711826948c8b61069d56b17f84f286e41dbc130b3615` |
 
 Raw takes, receipts and review frames are kept outside the repository in the operator's evidence folder `phase23/refilm/film-x2/`.

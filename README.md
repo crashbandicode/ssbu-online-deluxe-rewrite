@@ -52,7 +52,7 @@ a taunt or menu navigation never changes a setting.
 
 | Page cycle | Edit NetLatency |
 | --- | --- |
-| <video width="640" src="docs/media/overlay-cycle.mp4" aria-label="L+R+Down cycling Settings, the FX Control companion&#x27;s two pages, Performance and Window Options, then hiding the window" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/overlay-cycle.mp4) | <video width="640" src="docs/media/settings-edit.mp4" aria-label="Selecting NetLatency, then ZR+Right changing Auto to 0 and ZR+Left restoring Auto" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/settings-edit.mp4) |
+| <video width="640" src="docs/media/overlay-cycle.mp4" aria-label="L+R+Down cycling Settings, the FX Control companion&#x27;s two pages, Performance and Window Options, then hiding the window" autoplay muted loop playsinline controls></video><br>*Watch the card: it names the page now on screen · 0.10.8*<br>[Open the clip](docs/media/overlay-cycle.mp4) | <video width="640" src="docs/media/settings-edit.mp4" aria-label="Selecting NetLatency, then ZR+Right changing Auto to 0 and ZR+Left restoring Auto" autoplay muted loop playsinline controls></video><br>*Watch the card: NetLatency goes from Auto to 0 and back while ZR is held · 0.10.8*<br>[Open the clip](docs/media/settings-edit.mp4) |
 
 ## Player Info and companion plugins
 
@@ -62,13 +62,13 @@ choose when Smash's saved profile applies with the game-aware fork's
 
 <video width="640" src="docs/media/privacy-shortcuts.mp4" aria-label="L+R+X opening the Stealth eye, ZR+Right framing the TV, L+R+X turning Streamer on and off, then ZR+Left and L+R+X closing the eye again" autoplay muted loop playsinline controls></video>
 
-*Stealth and Streamer · 2026-11-28 · 0.10.8*
+*Watch the enlarged You row: the eye opens when Stealth turns off, the TV turns green while Streamer is on · 2026-11-28 · 0.10.8*
 
 [Open the clip](docs/media/privacy-shortcuts.mp4)
 
 <video width="640" src="docs/media/oc-indicator.mp4" aria-label="L+R+X on the framed clock switching to always, where the clock turns white, and back to online, where it is grey" autoplay muted loop playsinline controls></video>
 
-*Horizon-OC clock · 2026-11-28 · 0.10.8*
+*Watch the enlarged clock: white means OC always, grey means OC online · 2026-11-28 · 0.10.8*
 
 [Open the clip](docs/media/oc-indicator.mp4)
 
@@ -81,7 +81,7 @@ In ordinary matches, the compact **Settings** strip shows ping and input buffer,
 
 <video width="640" src="docs/media/game-speed.mp4" aria-label="Real online game speed near 100%, a 92% peer throttle with the delay-too-low hint, then recovery" autoplay muted loop playsinline controls></video>
 
-*[Game speed · 2026-11-29 UTC · 0.10.8](docs/MEDIA_PROVENANCE.md#re-shot-online-clips-2026-11-29)*
+*Watch the percentage: below 100% the game runs slower and the strip adds "delay too low" · [2026-11-29 UTC · 0.10.8](docs/MEDIA_PROVENANCE.md#re-shot-online-clips-2026-11-29)*
 
 [Open the clip](docs/media/game-speed.mp4)
 
@@ -96,7 +96,7 @@ The [exported API](docs/PLUGINS.md) and [Rust SDK](sdk/README.md) let other mods
 
 <video width="640" src="docs/media/fx-control-edit.mp4" aria-label="Stepping a Captain Falcon row in FX Control&#x27;s page from On to Off to Reduced and back to On with ZR+Right" autoplay muted loop playsinline controls></video>
 
-*FX Control edit · 2026-11-28 · 0.10.8*
+*Watch the card: Captain Falcon's effects go Off, Reduced and back On · 2026-11-28 · 0.10.8*
 
 [Open the clip](docs/media/fx-control-edit.mp4)
 
@@ -126,7 +126,8 @@ response in Eden. Earlier builds gave the same normal-phase counts.
 | LLUltra | **Textures** 2<br>**Presentation** Immediate, earlier flush, presents at the flush<br>**Console** 576p, DRS on; `ultra_resolution` raises it to 720p or 1080p (0.7.0 menu labels: LLUltra+ / LLUltra++)<br>**Emulator** 1080p, DRS off | **Normal phase** 2, 2, 2<br>**Later phase** 2, 3, 3<br>**Frames saved vs Vanilla** **4** normal, **3–4** later | **LLUltra, 0.5.2**<br>Down pressed → crouch on screen after **2 frames**<br><video width="640" src="docs/media/latency-llultra-v052.mp4" aria-label="LLUltra: Down pressed, the fighter crouches on frame 2" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-llultra-v052.mp4)<br><br>**LLUltra, button pressed late in the frame, 0.5.2**<br>Down pressed → crouch on screen after **3 frames**<br><video width="640" src="docs/media/latency-llultra-later.mp4" aria-label="LLUltra, button pressed late in the frame: Down pressed, the fighter crouches on frame 3" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-llultra-later.mp4) |
 | LLDoubles | **Textures** 3<br>**Presentation** OneBehind, presents at the flush<br>**Console** 1080p, DRS on<br>**Emulator** 1080p, DRS on | **Normal phase** 4, 4, 4<br>**Later phase** 4, 4, 5<br>**Frames saved vs Vanilla** **2** normal, **1–2** later | No clip. |
 
-How to read a clip: the big number counts frames from the moment Down is pressed, and the green
+How to read a clip: the big number counts frames from the moment Down is pressed. The red INPUT
+badge means Down is pressed, and the yellow dot means the plugin has read the press. The green
 frame marked CROUCH is the first one where the fighter reacts. The clips are slowed down so you can
 see each frame. They were recorded on version 0.5.2. Films of the 0.10.8 release show the same gaps
 between profiles, give or take one frame; they and their measurements are in
@@ -164,25 +165,25 @@ The [2026-11-29 Eden emulator captures](docs/EMULATOR_METHOD.md) on 0.10.8 show 
 
 <video width="640" src="docs/media/toggles-css-off.mp4" aria-label="Character select, switches off" autoplay muted loop playsinline controls></video>
 
-*Hand sweep · switches off · 45 to 51 fps*
+*Hand sweep, switches off: the fps card stays between 44 and 50 and the hand moves less smoothly*
 
 [Open the clip](docs/media/toggles-css-off.mp4)
 
 <video width="640" src="docs/media/toggles-css-on.mp4" aria-label="Character select, switches on" autoplay muted loop playsinline controls></video>
 
-*Hand sweep · switches on · 60 fps*
+*Hand sweep, switches on: the fps card reads 59, then 60*
 
 [Open the clip](docs/media/toggles-css-on.mp4)
 
 <video width="640" src="docs/media/toggles-effects-off.mp4" aria-label="Training, switches off" autoplay muted loop playsinline controls></video>
 
-*Blazing End · switches off · 56 to 59 fps*
+*Blazing End, switches off: the fps card reads 55 to 59*
 
 [Open the clip](docs/media/toggles-effects-off.mp4)
 
 <video width="640" src="docs/media/toggles-effects-on.mp4" aria-label="Training, switches on" autoplay muted loop playsinline controls></video>
 
-*Blazing End · switches on · 59 to 60 fps*
+*Blazing End, switches on: the fps card stays at 60*
 
 [Open the clip](docs/media/toggles-effects-on.mp4)
 

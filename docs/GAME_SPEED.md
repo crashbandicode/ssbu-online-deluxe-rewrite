@@ -106,7 +106,9 @@ See [VALIDATION.md](VALIDATION.md) and [media provenance](MEDIA_PROVENANCE.md).
 The clip below is one continuous 15-second film of the 0.10.8 release at
 60 frames/s (2026-11-29 UTC, Eden LAN Online Quickplay): normal speed, the 92%
 peer throttle with its delay hint, and recovery. The release build logs no
-speed value, so the film shows the feature and measures nothing. The measured
+speed value, so the film shows the feature and measures nothing. The card and the
+enlarged strip are drawn onto the film afterwards from the strip's own reading in each
+frame; the untouched film is [game-speed-original.mp4](media/game-speed-original.mp4). The measured
 cuts of the 2026-11-16 observer run are kept as
 [game-speed-0108-observer.mp4](media/game-speed-0108-observer.mp4).
 
