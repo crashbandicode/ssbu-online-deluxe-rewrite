@@ -51,7 +51,7 @@ a taunt or menu navigation never changes a setting.
 
 | Page cycle | Edit NetLatency |
 | --- | --- |
-| <video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/c918493de1911c233d0a1837780bf344a518d11b" aria-label="L+R+Down cycling Settings, the FX Control companion&#x27;s two pages, Performance and Window Options, then hiding the window" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/overlay-cycle.mp4) | <video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/cf51fc31f25f7d325bcdd763a5b8d617f6fa8f42" aria-label="Selecting NetLatency, then ZR+Right changing Auto to 0 and ZR+Left restoring Auto" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/settings-edit.mp4) |
+| <video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/59b2f0fae85bf19fcc3235ae4a568591fa63c715" aria-label="L+R+Down cycling Settings, the FX Control companion&#x27;s two pages, Performance and Window Options, then hiding the window" autoplay muted loop playsinline controls></video><br>*Watch the card: it names the page now on screen · 0.10.8*<br>[Open the clip](docs/media/overlay-cycle.mp4) | <video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/17a993208ad05c963f3e606c480bf3806f89abae" aria-label="Selecting NetLatency, then ZR+Right changing Auto to 0 and ZR+Left restoring Auto" autoplay muted loop playsinline controls></video><br>*Watch the card: NetLatency goes from Auto to 0 and back while ZR is held · 0.10.8*<br>[Open the clip](docs/media/settings-edit.mp4) |
 
 ## Player Info and companion plugins
 
@@ -59,15 +59,15 @@ On the **You** row, use the [Stealth eye and Streamer TV](docs/CONTROLS.md#setti
 choose when Smash's saved profile applies with the game-aware fork's
 [Horizon-OC clock and online-only mode](docs/CONTROLS.md#settings-page).
 
-<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/d162d2d44b6a12910d9a55c3b639f47f75ebbf24" aria-label="L+R+X opening the Stealth eye, ZR+Right framing the TV, L+R+X turning Streamer on and off, then ZR+Left and L+R+X closing the eye again" autoplay muted loop playsinline controls></video>
+<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/8727335fb8a60bb644b33052422babc11ef344d6" aria-label="L+R+X opening the Stealth eye, ZR+Right framing the TV, L+R+X turning Streamer on and off, then ZR+Left and L+R+X closing the eye again" autoplay muted loop playsinline controls></video>
 
-*Stealth and Streamer · 2026-11-28 · 0.10.8*
+*Watch the enlarged You row: the eye opens when Stealth turns off, the TV turns green while Streamer is on · 2026-11-28 · 0.10.8*
 
 [Open the clip](docs/media/privacy-shortcuts.mp4)
 
-<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/53c7961fce22484fcd30027af651cb05f0d0eef2" aria-label="L+R+X on the framed clock switching to always, where the clock turns white, and back to online, where it is grey" autoplay muted loop playsinline controls></video>
+<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/9b5208506330f95b0fc06a5b3f8e5dbc2e5e6e09" aria-label="L+R+X on the framed clock switching to always, where the clock turns white, and back to online, where it is grey" autoplay muted loop playsinline controls></video>
 
-*Horizon-OC clock · 2026-11-28 · 0.10.8*
+*Watch the enlarged clock: white means OC always, grey means OC online · 2026-11-28 · 0.10.8*
 
 [Open the clip](docs/media/oc-indicator.mp4)
 
@@ -78,9 +78,9 @@ In ordinary matches, the compact **Settings** strip shows ping and input buffer,
 
 *[Online match strip](docs/SCREENSHOTS.md).*
 
-<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/ff8c0e8a5e88b6524f97072b8476d5bc9521350d" aria-label="Real online game speed near 100%, a 92% peer throttle with the delay-too-low hint, then recovery" autoplay muted loop playsinline controls></video>
+<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/30bd89137e90de4c307d24e027c812ec0fe8af95" aria-label="Real online game speed near 100%, a 92% peer throttle with the delay-too-low hint, then recovery" autoplay muted loop playsinline controls></video>
 
-*[Game speed · 2026-11-29 UTC · 0.10.8](docs/MEDIA_PROVENANCE.md#re-shot-online-clips-2026-11-29)*
+*Watch the percentage: below 100% the game runs slower and the strip adds "delay too low" · [2026-11-29 UTC · 0.10.8](docs/MEDIA_PROVENANCE.md#re-shot-online-clips-2026-11-29)*
 
 [Open the clip](docs/media/game-speed.mp4)
 
@@ -93,9 +93,9 @@ The [exported API](docs/PLUGINS.md) and [Rust SDK](sdk/README.md) let other mods
 [CPU Pilot (ssbu-cpu-pilot)](docs/PLUGINS.md#companion-plugins), and
 [TrainingRooms](https://git.syntaxbyexample.com/intpa/TrainingRoomsForUltimate) do.
 
-<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/f4c35348b2c251117c00f4cefe6ced4be20be067" aria-label="Stepping a Captain Falcon row in FX Control&#x27;s page from On to Off to Reduced and back to On with ZR+Right" autoplay muted loop playsinline controls></video>
+<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/9630b55a396e41aee097f24196726b19dd99dd3d" aria-label="Stepping a Captain Falcon row in FX Control&#x27;s page from On to Off to Reduced and back to On with ZR+Right" autoplay muted loop playsinline controls></video>
 
-*FX Control edit · 2026-11-28 · 0.10.8*
+*Watch the card: Captain Falcon's effects go Off, Reduced and back On · 2026-11-28 · 0.10.8*
 
 [Open the clip](docs/media/fx-control-edit.mp4)
 
@@ -125,7 +125,8 @@ response in Eden. Earlier builds gave the same normal-phase counts.
 | LLUltra | **Textures** 2<br>**Presentation** Immediate, earlier flush, presents at the flush<br>**Console** 576p, DRS on; `ultra_resolution` raises it to 720p or 1080p (0.7.0 menu labels: LLUltra+ / LLUltra++)<br>**Emulator** 1080p, DRS off | **Normal phase** 2, 2, 2<br>**Later phase** 2, 3, 3<br>**Frames saved vs Vanilla** **4** normal, **3–4** later | **LLUltra, 0.5.2**<br>Down pressed → crouch on screen after **2 frames**<br><video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/211b76ffe9088e4f2c02ca8c62515ecada5d41e5" aria-label="LLUltra: Down pressed, the fighter crouches on frame 2" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-llultra-v052.mp4)<br><br>**LLUltra, button pressed late in the frame, 0.5.2**<br>Down pressed → crouch on screen after **3 frames**<br><video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/65447ae76114740622756a97983f5c7d94db97ee" aria-label="LLUltra, button pressed late in the frame: Down pressed, the fighter crouches on frame 3" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-llultra-later.mp4) |
 | LLDoubles | **Textures** 3<br>**Presentation** OneBehind, presents at the flush<br>**Console** 1080p, DRS on<br>**Emulator** 1080p, DRS on | **Normal phase** 4, 4, 4<br>**Later phase** 4, 4, 5<br>**Frames saved vs Vanilla** **2** normal, **1–2** later | No clip. |
 
-How to read a clip: the big number counts frames from the moment Down is pressed, and the green
+How to read a clip: the big number counts frames from the moment Down is pressed. The red INPUT
+badge means Down is pressed, and the yellow dot means the plugin has read the press. The green
 frame marked CROUCH is the first one where the fighter reacts. The clips are slowed down so you can
 see each frame. They were recorded on version 0.5.2. Films of the 0.10.8 release show the same gaps
 between profiles, give or take one frame; they and their measurements are in
@@ -161,27 +162,27 @@ On the console, the character-select hand sweep went from 49.9 to 59.85 fps with
 
 The [2026-11-29 Eden emulator captures](docs/EMULATOR_METHOD.md) on 0.10.8 show the mechanism in LessLag during the hand sweep and Pyra's Blazing End in Training, with the [console figure measured separately](docs/RENDERING.md#measured-results).
 
-<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/792a07e07b1c7be24834c0defcaa679e63b4f43b" aria-label="Character select, switches off" autoplay muted loop playsinline controls></video>
+<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/266ea6b4c214cff840301d2ceb9d9327556f0ad3" aria-label="Character select, switches off" autoplay muted loop playsinline controls></video>
 
-*Hand sweep · switches off · 45 to 51 fps*
+*Hand sweep, switches off: the fps card stays between 44 and 50 and the hand moves less smoothly*
 
 [Open the clip](docs/media/toggles-css-off.mp4)
 
-<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/c0cbb96ee8390c1649d7336c6332f442950f6011" aria-label="Character select, switches on" autoplay muted loop playsinline controls></video>
+<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/1edf7e486713fab55a2db1fc3fe6ebfc821ebf7e" aria-label="Character select, switches on" autoplay muted loop playsinline controls></video>
 
-*Hand sweep · switches on · 60 fps*
+*Hand sweep, switches on: the fps card reads 59, then 60*
 
 [Open the clip](docs/media/toggles-css-on.mp4)
 
-<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/1c10ad9c9957a5f8da5a98fe74f32119768eb683" aria-label="Training, switches off" autoplay muted loop playsinline controls></video>
+<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/d8212e39036365b1f64f450af209282423207af2" aria-label="Training, switches off" autoplay muted loop playsinline controls></video>
 
-*Blazing End · switches off · 56 to 59 fps*
+*Blazing End, switches off: the fps card reads 55 to 59*
 
 [Open the clip](docs/media/toggles-effects-off.mp4)
 
-<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/83f5036f6331bdc9f2a64012dab9fba48ad85ee3" aria-label="Training, switches on" autoplay muted loop playsinline controls></video>
+<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/4265e38ad9219b349fcd28170bf4d67475a72ad7" aria-label="Training, switches on" autoplay muted loop playsinline controls></video>
 
-*Blazing End · switches on · 59 to 60 fps*
+*Blazing End, switches on: the fps card stays at 60*
 
 [Open the clip](docs/media/toggles-effects-on.mp4)
 

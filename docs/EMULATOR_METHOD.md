@@ -235,10 +235,10 @@ Backoff row is read in one frame of each clip.
 
 | File | Length | Film seconds in the clip | Distinct frames in each film second | Film length / take length | Eden `game_fps` during the take | Backoff row | SHA-256 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `toggles-css-off.mp4` | 9.50 s | 0.5–10.0 | 48 45 50 49 49 51 49 48 49 45 50 45 47 | 1.003 | once a second from 1.0 s to 9.0 s: 48 46 50 49 49 51 49 48 49; 47 at 10.5 s | `Off (ini)` | `7295e100afd8f623d77ab91fb8cbdb0d57430af0a6eba866a964f7fdd91d5d47` |
-| `toggles-css-on.mp4` | 9.50 s | 0.5–10.0 | 60 in all thirteen | 1.002 | 56 at 1.0 s; once a second from 2.0 s to 7.0 s: 60 60 60 59.9 60.1 60; 60 at 8.5 s | `2184/s 50 us` | `b10796269cee0263b457ed367e45d9a6baac324d59d608184cbe5f15fa11765b` |
-| `toggles-effects-off.mp4` | 6.45 s | 0.50–6.95 | 58 59 56 59 58 58 59 57 59 60 59 59 | 1.002 | 13 readings from 1.0 s to 7.6 s: 54 59 57.9 55.9 57.1 60 59 58 57 57 58 60 59 | `Off (ini)` | `9e437f6b5eface5e5e874874bcb6c95ebe2b596038ee8639ed9306ef7a72312a` |
-| `toggles-effects-on.mp4` | 7.50 s | 0.5–8.0 | 60 60 60 60 60 59 60 60 60 60 60 60 | 1.002 | 13 readings from 1.0 s to 7.6 s: 59 60 60 60 60.1 60 60 60 60 59 59 60 60 | `1216/s 50 us` | `49e0780499dc0dda69c8cbc50cc88baa7bfced9cb0415f981970d8762dcd4d02` |
+| `toggles-css-off-original.mp4` | 9.50 s | 0.5–10.0 | 48 45 50 49 49 51 49 48 49 45 50 45 47 | 1.003 | once a second from 1.0 s to 9.0 s: 48 46 50 49 49 51 49 48 49; 47 at 10.5 s | `Off (ini)` | `7295e100afd8f623d77ab91fb8cbdb0d57430af0a6eba866a964f7fdd91d5d47` |
+| `toggles-css-on-original.mp4` | 9.50 s | 0.5–10.0 | 60 in all thirteen | 1.002 | 56 at 1.0 s; once a second from 2.0 s to 7.0 s: 60 60 60 59.9 60.1 60; 60 at 8.5 s | `2184/s 50 us` | `b10796269cee0263b457ed367e45d9a6baac324d59d608184cbe5f15fa11765b` |
+| `toggles-effects-off-original.mp4` | 6.45 s | 0.50–6.95 | 58 59 56 59 58 58 59 57 59 60 59 59 | 1.002 | 13 readings from 1.0 s to 7.6 s: 54 59 57.9 55.9 57.1 60 59 58 57 57 58 60 59 | `Off (ini)` | `9e437f6b5eface5e5e874874bcb6c95ebe2b596038ee8639ed9306ef7a72312a` |
+| `toggles-effects-on-original.mp4` | 7.50 s | 0.5–8.0 | 60 60 60 60 60 59 60 60 60 60 60 60 | 1.002 | 13 readings from 1.0 s to 7.6 s: 59 60 60 60 60.1 60 60 60 60 59 59 60 60 | `1216/s 50 us` | `49e0780499dc0dda69c8cbc50cc88baa7bfced9cb0415f981970d8762dcd4d02` |
 
 What these clips show, and what they do not:
 

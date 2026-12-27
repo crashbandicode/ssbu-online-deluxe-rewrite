@@ -30,7 +30,7 @@ The window has a few pages, and one chord steps through them.
    0.10.5 (not released yet) only with `debug_view=on` in `config.ini`; it is
    off by default.
 
-<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/c918493de1911c233d0a1837780bf344a518d11b" aria-label="Cycling the window pages with L+R+Down" autoplay muted loop playsinline controls></video> [Open the clip](media/overlay-cycle.mp4)
+<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/59b2f0fae85bf19fcc3235ae4a568591fa63c715" aria-label="Cycling the window pages with L+R+Down" autoplay muted loop playsinline controls></video> [Open the clip](media/overlay-cycle.mp4)
 
 FX Control and Stages are pages of the companion plugin, not Deluxe; without a
 plugin the cycle is Settings → Performance → Window Options → hidden.
@@ -46,7 +46,7 @@ navigation cannot change a setting.
    returns to You (since 0.10.5 Up and Down move nothing while ZR, ZL, L or R
    is held).
 
-<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/cf51fc31f25f7d325bcdd763a5b8d617f6fa8f42" aria-label="Editing NetLatency with the ZR guard" autoplay muted loop playsinline controls></video> [Open the clip](media/settings-edit.mp4)
+<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/17a993208ad05c963f3e606c480bf3806f89abae" aria-label="Editing NetLatency with the ZR guard" autoplay muted loop playsinline controls></video> [Open the clip](media/settings-edit.mp4)
 
 Inputs also reach the game: in Training ZR shields and Up/Down taunt. The clip
 shows the upper right of the screen at its own pixels; Player 1 stands at its
@@ -65,7 +65,7 @@ of them:
 3. Press **L+R+X** to toggle the framed mode. The eye closes for Stealth and
    the TV screen turns green for Streamer. Press it again to turn it off.
 
-<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/d162d2d44b6a12910d9a55c3b639f47f75ebbf24" aria-label="L+R+X toggling the framed You-row icon: Stealth off, Streamer on and off, Stealth on" autoplay muted loop playsinline controls></video> [Open the clip](media/privacy-shortcuts.mp4)
+<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/8727335fb8a60bb644b33052422babc11ef344d6" aria-label="L+R+X toggling the framed You-row icon: Stealth off, Streamer on and off, Stealth on" autoplay muted loop playsinline controls></video> [Open the clip](media/privacy-shortcuts.mp4)
 
 This offline Training clip is from the 0.10.8 release. It shows the saved icon
 states only. It does not test network suppression or reconnect behavior.
@@ -81,7 +81,7 @@ third player mode.
 - In `always` it is white with a hub (since 0.9.0; 0.8.1 drew no clock in
   `always`).
 
-<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/53c7961fce22484fcd30027af651cb05f0d0eef2" aria-label="Switching the Horizon-OC mode with L+R+X on the framed clock" autoplay muted loop playsinline controls></video> [Open the clip](media/oc-indicator.mp4)
+<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/9b5208506330f95b0fc06a5b3f8e5dbc2e5e6e09" aria-label="Switching the Horizon-OC mode with L+R+X on the framed clock" autoplay muted loop playsinline controls></video> [Open the clip](media/oc-indicator.mp4)
 
 The clip is from the 0.10.8 release, offline in Training.
 
@@ -105,7 +105,7 @@ A plugin NRO can add its own page, edited with the same ZR guard.
 3. Hold **ZR** and tap **Right** for each step: On → Off → Reduced → On. The All row
    reads `Unavailable` while fighter settings differ.
 
-<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/f4c35348b2c251117c00f4cefe6ced4be20be067" aria-label="Editing a companion fighter setting" autoplay muted loop playsinline controls></video> [Open the clip](media/fx-control-edit.mp4)
+<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/9630b55a396e41aee097f24196726b19dd99dd3d" aria-label="Editing a companion fighter setting" autoplay muted loop playsinline controls></video> [Open the clip](media/fx-control-edit.mp4)
 
 This shows the menu edits, not their gameplay effects. See [Plugins](PLUGINS.md).
 
@@ -131,7 +131,7 @@ below retain their original labels and do not demonstrate online Game speed.
 
 ## Live online Game speed
 
-<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/ff8c0e8a5e88b6524f97072b8476d5bc9521350d" aria-label="Live online Game speed: normal, delay dip, recovered" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed.mp4)
+<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/30bd89137e90de4c307d24e027c812ec0fe8af95" aria-label="Live online Game speed: normal, delay dip, recovered" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed.mp4)
 
 2026-11-29 UTC · 0.10.8 release, build `0.10.8-e7720fd64c92-1794800172` ·
 Eden LAN Online Quickplay. The real paired match shows normal speed,

@@ -105,11 +105,13 @@ See [VALIDATION.md](VALIDATION.md) and [media provenance](MEDIA_PROVENANCE.md).
 The clip below is one continuous 15-second film of the 0.10.8 release at
 60 frames/s (2026-11-29 UTC, Eden LAN Online Quickplay): normal speed, the 92%
 peer throttle with its delay hint, and recovery. The release build logs no
-speed value, so the film shows the feature and measures nothing. The measured
+speed value, so the film shows the feature and measures nothing. The card and the
+enlarged strip are drawn onto the film afterwards from the strip's own reading in each
+frame; the untouched film is [game-speed-original.mp4](media/game-speed-original.mp4). The measured
 cuts of the 2026-11-16 observer run are kept as
 [game-speed-0108-observer.mp4](media/game-speed-0108-observer.mp4).
 
-<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/ff8c0e8a5e88b6524f97072b8476d5bc9521350d" aria-label="Online game speed near 100%, then a throttle dip with delay hint, then recovery" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed.mp4)
+<video width="640" src="https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/media/blob/30bd89137e90de4c307d24e027c812ec0fe8af95" aria-label="Online game speed near 100%, then a throttle dip with delay hint, then recovery" autoplay muted loop playsinline controls></video> [Open the clip](media/game-speed.mp4)
 
 ## Diagnostic trace
 
