@@ -121,18 +121,19 @@ response in Eden. Earlier builds gave the same normal-phase counts.
 
 | Profile | Rendering | Input delay | Clips |
 | --- | --- | --- | --- |
-| Vanilla | **Textures** 3<br>**Presentation** TwoBehind; Vanilla+ (the default) presents at the flush<br>**Console** 1080p, DRS off<br>**Emulator** 1080p, DRS off | **Normal phase** 6, 6, 6<br>**Later phase** 6, 6, 6<br>**Frames saved vs Vanilla** — | **Plain Vanilla, 0.10.8**<br>`D` 3, cue + 10<br><video width="640" src="docs/media/latency-vanilla.mp4" aria-label="Vanilla first visible Down to first visible crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-vanilla.mp4) |
-| LessLag | **Textures** 2<br>**Presentation** OneBehind, presents at the flush<br>**Console** 1080p, DRS on<br>**Emulator** 1080p, DRS off | **Normal phase** 3, 3, 3<br>**Later phase** 3, 3, 3<br>**Frames saved vs Vanilla** **3** | **LessLag, 0.10.8**<br>`D` 0, cue + 7<br><video width="640" src="docs/media/latency-lesslag.mp4" aria-label="LessLag first visible Down to first visible crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-lesslag.mp4) |
-| LLUltra | **Textures** 2<br>**Presentation** Immediate, earlier flush, presents at the flush<br>**Console** 576p, DRS on; `ultra_resolution` raises it to 720p or 1080p (0.7.0 menu labels: LLUltra+ / LLUltra++)<br>**Emulator** 1080p, DRS off | **Normal phase** 2, 2, 2<br>**Later phase** 2, 3, 3<br>**Frames saved vs Vanilla** **4** normal, **3–4** later | **LLUltra, 0.10.8**<br>`D` 0, cue + 6<br><video width="640" src="docs/media/latency-llultra.mp4" aria-label="LLUltra first visible Down to first visible crouch" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-llultra.mp4)<br><br>**LLUltra, late press, 0.5.2**<br>3 frames<br><video width="640" src="docs/media/latency-llultra-later.mp4" aria-label="LLUltra input to crouch, input late in the frame" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-llultra-later.mp4) |
+| Vanilla | **Textures** 3<br>**Presentation** TwoBehind; Vanilla+ (the default) presents at the flush<br>**Console** 1080p, DRS off<br>**Emulator** 1080p, DRS off | **Normal phase** 6, 6, 6<br>**Later phase** 6, 6, 6<br>**Frames saved vs Vanilla** — | **Vanilla, 0.5.2**<br>Down pressed → crouch on screen after **6 frames**<br><video width="640" src="docs/media/latency-vanilla-v052.mp4" aria-label="Vanilla: Down pressed, the fighter crouches on frame 6" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-vanilla-v052.mp4) |
+| LessLag | **Textures** 2<br>**Presentation** OneBehind, presents at the flush<br>**Console** 1080p, DRS on<br>**Emulator** 1080p, DRS off | **Normal phase** 3, 3, 3<br>**Later phase** 3, 3, 3<br>**Frames saved vs Vanilla** **3** | **LessLag, 0.5.2**<br>Down pressed → crouch on screen after **3 frames**<br><video width="640" src="docs/media/latency-lesslag-v052.mp4" aria-label="LessLag: Down pressed, the fighter crouches on frame 3" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-lesslag-v052.mp4) |
+| LLUltra | **Textures** 2<br>**Presentation** Immediate, earlier flush, presents at the flush<br>**Console** 576p, DRS on; `ultra_resolution` raises it to 720p or 1080p (0.7.0 menu labels: LLUltra+ / LLUltra++)<br>**Emulator** 1080p, DRS off | **Normal phase** 2, 2, 2<br>**Later phase** 2, 3, 3<br>**Frames saved vs Vanilla** **4** normal, **3–4** later | **LLUltra, 0.5.2**<br>Down pressed → crouch on screen after **2 frames**<br><video width="640" src="docs/media/latency-llultra-v052.mp4" aria-label="LLUltra: Down pressed, the fighter crouches on frame 2" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-llultra-v052.mp4)<br><br>**LLUltra, button pressed late in the frame, 0.5.2**<br>Down pressed → crouch on screen after **3 frames**<br><video width="640" src="docs/media/latency-llultra-later.mp4" aria-label="LLUltra, button pressed late in the frame: Down pressed, the fighter crouches on frame 3" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/latency-llultra-later.mp4) |
 | LLDoubles | **Textures** 3<br>**Presentation** OneBehind, presents at the flush<br>**Console** 1080p, DRS on<br>**Emulator** 1080p, DRS on | **Normal phase** 4, 4, 4<br>**Later phase** 4, 4, 5<br>**Frames saved vs Vanilla** **2** normal, **1–2** later | No clip. |
 
-The first three clips are 60 frames/s films of the 0.10.8 release (2026-11-29), with each film frame
-held for half a second. `D` counts present intervals from the first visible Down marker to the first
-visible crouch. Cue offsets count film frames from the test cue to the first crouch and are indications
-only because the cue-to-injection time is unknown. The fourth clip is the 0.5.2 capture.
-[What the films measure](docs/LATENCY_METHODOLOGY.md#films-0108).
+How to read a clip: the big number counts frames from the moment Down is pressed, and the green
+frame marked CROUCH is the first one where the fighter reacts. The clips are slowed down so you can
+see each frame. They were recorded on version 0.5.2. Films of the 0.10.8 release show the same gaps
+between profiles, give or take one frame; they and their measurements are in
+[Latency methodology](docs/LATENCY_METHODOLOGY.md#films-0108).
 
-These are emulator captures with synthetic input, not Switch input-to-photon measurements.
+These are emulator captures with simulated button presses, not button-to-screen measurements on a
+Switch.
 
 ## Settings and troubleshooting
 
