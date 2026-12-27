@@ -350,9 +350,12 @@ the operator's evidence directory `horizon-oc-game-aware-tangent-20261027/eden-m
 
 These are kept unchanged and are not part of the 0.7.0 UI session.
 
-- **Latency clips:** the four Sephiroth `latency-*.mp4` clips belong to the
-  0.5.2 synthetic-input experiment in
-  [Latency methodology](LATENCY_METHODOLOGY.md).
+- **Latency clips:** the four Sephiroth clips `latency-*-v052.mp4` and
+  `latency-llultra-later.mp4`, shown in the README, belong to the 0.5.2
+  synthetic-input experiment in [Latency methodology](LATENCY_METHODOLOGY.md).
+  The three 0.10.8 screen films `latency-vanilla.mp4`, `latency-lesslag.mp4`
+  and `latency-llultra.mp4` are shown in its
+  [0.10.8 section](LATENCY_METHODOLOGY.md#films-0108).
 - **Feature-toggle comparisons:** the two `toggles-css-perf-*.png` images and
   the four 0.5.3 clips, now named `toggles-*-v053.mp4`, keep their original
   comparison scope in [Emulator method](EMULATOR_METHOD.md). The four current
